@@ -118,6 +118,12 @@ func update_view(state: Dictionary, delta: float, samples: WorldMotion=null, ble
 		contact_cue.emit(str(local.contact_kind))
 	var point: Vector2 = _render_contact(player)
 	var map_bounds: Rect2 = Rect2(Vector2.ZERO,Vector2(zone.width,zone.height)*32.0)
+	var focus: Vector2 = point
+	if zone.has("interior"):
+		var available: Vector2 = (get_viewport_rect().size/camera.zoom-Vector2(72,88)).max(Vector2.ZERO)
+		var roaming: Vector2 = ((map_bounds.size-available)*0.5).max(Vector2.ZERO)
+		var midpoint: Vector2 = map_bounds.get_center()-Vector2(0,18)
+		focus = midpoint+(point-midpoint).clamp(-roaming,roaming)
 	var shifted: bool = zone_id!=zone.id
 	footing_refresh -= delta
 	if shifted or footing_refresh<=0.0 or not zone.get("frontier",false):
@@ -130,12 +136,12 @@ func update_view(state: Dictionary, delta: float, samples: WorldMotion=null, ble
 			AssetLoader.wide_chart.request(zone)
 		set_meta("last_asset_forecast","")
 		zone_id = zone.id
-		camera_pos = point
+		camera_pos = focus
 		cabin_opacity = 1.0
 		_clear_zone_drawings()
 		ZoneManager.set_active(zone_id)
 	else:
-		camera_pos = camera_pos.lerp(point,1.0-exp(-delta*8.8))
+		camera_pos = camera_pos.lerp(focus,1.0-exp(-delta*8.8))
 	var hit: bool = float(player.get("impact",0.0))>0
 	if hit and not previous_hit and animators.has(str(player.id)):
 		animators[player.id].hit()
@@ -147,6 +153,8 @@ func update_view(state: Dictionary, delta: float, samples: WorldMotion=null, ble
 	grass_material.set_shader_parameter("actor_pos",point)
 	var t: float = float(state.clock.elapsed)
 	var night: float = smoothstep(705.0,950.0,t)*(1.0-smoothstep(1290.0,1438.0,t))
+	if zone.has("interior"):
+		night = 0.0
 	var material: ShaderMaterial = vignette.material
 	material.set_shader_parameter("dusk",maxf(night,0.1 if zone.biome in ["fungal","void"] else 0.0))
 	material.set_shader_parameter("brightness",brightness)
@@ -155,6 +163,10 @@ func update_view(state: Dictionary, delta: float, samples: WorldMotion=null, ble
 	var visible_bounds: Rect2 = _camera_bounds()
 	live.clear()
 	visible_art.clear()
+	if zone.has("interior"):
+		var threshold: Vector2 = WorldMap.array_point(zone.interior.exit)+Vector2(0,23)
+		_sprite("room-exit","res://assets/sprites/tiles/interiors/doorway.png",threshold,70.0,Color.WHITE,63.0)
+		visible_art["room-exit"] = {"patch":Rect2(threshold-Vector2(22,4),Vector2(44,8))}
 	var outcomes: Dictionary = zone.get("outcomes",{})
 	var landmark: Vector2i = IslandLandmark.tile(zone)
 	if landmark.x>=0:
@@ -217,21 +229,8 @@ func update_view(state: Dictionary, delta: float, samples: WorldMotion=null, ble
 				var contact: Vector2 = p+Vector2(0,9)
 				_present_crop("farm:"+key,str(plant.id),stage,contact,size)
 				visible_art["farm:"+key] = {"p":contact,"width":minf(11.0,size*0.35),"depth":0.28}
-	var docked: bool = WorldMap.harbor_tile(zone).x>=0
-	if docked:
+	if WorldMap.harbor_tile(zone).x>=0:
 		_moored_skiff(zone,visible_bounds)
-	for key: String in zone.portals if not docked else []:
-		var p: Vector2 = ZoneManager.center(ZoneManager.unkey(key))
-		if visible_bounds.has_point(p):
-			var biome: Dictionary = ConfigDB.entry("biomes",str(zone.portals[key]))
-			var needed: Variant = biome.get("unlock_key_item")
-			var active: bool = needed==null or state.unlocks.has(needed)
-			var glow: Color = Color.WHITE if active else Color("#7f8b83")
-			var gate_position: Vector2 = p+Vector2(0,10)
-			_sprite("portal:"+key,"res://assets/sprites/tiles/portal.png",gate_position,108.0,glow,80.0)
-			visible_art["portal:"+key] = {"patch":Rect2(gate_position-Vector2(26,4.5),Vector2(52,6.2))}
-			if active:
-				_effect("gate-haze:"+key,"portal",gate_position+Vector2(0,-8),55.0,36.0,5.0,0.37)
 	var busy_fixtures: Dictionary = {}
 	if zone.id==ZoneManager.HOME:
 		for actor: Dictionary in zone.visitors.values()+state.market.clerks.values():
@@ -264,6 +263,10 @@ func update_view(state: Dictionary, delta: float, samples: WorldMotion=null, ble
 		var key: String = ZoneManager.key(ZoneManager.tile_at(p))
 		var bare_ground: bool = WorldMap.surface(zone,ZoneManager.unkey(key)) in ["grass","path","sand"] and not zone.buildings.has("floor:"+key)
 		visible_art["building:"+str(b.id)] = {"patch":patch,"pad":bool(spec.free_place) and bare_ground}
+		if b.has("npc_shop"):
+			var plaque: Vector2 = contact+Vector2(-17,8)
+			_sprite("npc-trade:"+str(b.id),"res://assets/sprites/tiles/interiors/profession-sign.png",plaque,20.0,Color.WHITE,22.0)
+			visible_art["npc-trade:"+str(b.id)] = {"patch":Rect2(plaque-Vector2(9,2),Vector2(18,4))}
 	if zone.id==ZoneManager.HOME:
 		_present_cabin(zone,point,visible_bounds,delta)
 		for house: Dictionary in zone.get("town_houses",{}).values():
@@ -745,6 +748,11 @@ func _draw() -> void:
 			var estate: Rect2 = Construction.plot_rect(plot)
 			if visible_bounds.intersects(estate):
 				draw_rect(estate,Color(0.99,0.73,0.26,0.56),false,1.5)
+	elif zone.has("interior"):
+		var exit: Vector2 = WorldMap.array_point(zone.interior.exit)
+		var distance: float = exit.distance_to(IslandPlayer.point(player))
+		if distance>=62.0 and distance<114.0:
+			_sign(exit+Vector2(0,36),"出口")
 	for b: Dictionary in zone.buildings.values():
 		var p: Vector2 = IslandPlayer.point(b)
 		if visible_bounds.has_point(p):
@@ -761,20 +769,11 @@ func _draw() -> void:
 		if position.distance_to(IslandPlayer.point(player))<112.0:
 			var place: Dictionary = IslandLandmark.PLACES[zone.biome]
 			_sign(position-Vector2(0,float(place.size.y)+12.0),str(place.name))
-	for key: String in zone.portals:
-		var p: Vector2 = ZoneManager.center(ZoneManager.unkey(key))
-		if not visible_bounds.has_point(p):
-			continue
-		if WorldMap.harbor_tile(zone).x>=0:
-			if p.distance_to(IslandPlayer.point(player))<145.0:
-				_sign(p+Vector2(0,-76),"灰帆渡口 · 出航" if zone.id==ZoneManager.HOME else "灰帆渡口 · 返航")
-			continue
-		var id: String = zone.portals[key]
-		var model: Dictionary = ConfigDB.entry("biomes",id)
-		var needed: Variant = model.get("unlock_key_item")
-		var locked: bool = needed!=null and not view.unlocks.has(needed)
-		if p.distance_to(IslandPlayer.point(player))<145.0:
-			_sign(p+Vector2(0,-108),str(model.get("name","返回家园")) + (" · 锁定" if locked else ""))
+	var harbor: Vector2i = WorldMap.harbor_tile(zone)
+	if harbor.x>=0:
+		var quay: Vector2 = ZoneManager.center(harbor)
+		if visible_bounds.has_point(quay) and quay.distance_to(IslandPlayer.point(player))<145.0:
+			_sign(quay+Vector2(0,-76),"灰帆渡口 · 出航" if zone.id==ZoneManager.HOME else "灰帆渡口 · 返航")
 	for mob: Dictionary in zone.enemies.values():
 		var p: Vector2 = _render_contact(mob)
 		if not visible_bounds.has_point(p):
@@ -957,10 +956,6 @@ func _founded_terrain(zone: Dictionary,bounds: Rect2) -> Dictionary:
 			var finish: String = WorldArt.foundation_surface(spec,old,zone.buildings.has("floor:"+key),str(building.get("art_style","")))
 			if finish!=old:
 				result[key] = finish
-	if WorldMap.harbor_tile(zone).x<0:
-		for key: String in zone.portals:
-			if bounds.has_point(ZoneManager.center(ZoneManager.unkey(key))) and zone.terrain.get(key,"grass")!="water":
-				result[key] = "footing_stone"
 	return result
 
 func _night_lights(state: Dictionary,paper: ShaderMaterial,night: float) -> void:

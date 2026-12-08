@@ -2,6 +2,8 @@ class_name WorldSession
 extends Node
 
 const IslandSettlement = preload("res://src/systems/market/settlement.gd")
+const Interiors = preload("res://src/core/building_interiors.gd")
+const ProfessionShops = preload("res://src/systems/market/profession_shops.gd")
 
 signal message(player_id: String, text: String)
 signal joined_zone(player_id: String)
@@ -32,6 +34,8 @@ var prepared_zone: Dictionary = {}
 var running: bool = false
 var autosave: float = 0.0
 var active_slot: String = SaveManager.DEFAULT_SLOT
+var slot_title: String = "灰帆岛"
+var occupation_quotes: Dictionary = {}
 var building_uses: Dictionary = {}
 var use_serial: int = 0
 const TOOL_SPANS: Dictionary = {"axe":1.04,"pick":0.98,"hand":0.76,"hoe":0.83,
@@ -45,6 +49,8 @@ func begin(config: WorldRulesConfig, world_seed: int, previous: Dictionary = {},
 	_finish_zone_work(true)
 	prepared_zone = {}
 	rules = config
+	slot_title = str(previous.get("slot_title","灰帆岛"))
+	occupation_quotes.clear()
 	seed_value = int(previous.get("seed",world_seed))
 	if previous.has("rules"):
 		rules.apply(previous.rules)
@@ -113,7 +119,7 @@ func begin(config: WorldRulesConfig, world_seed: int, previous: Dictionary = {},
 	for zone: Dictionary in ZoneManager.zones.values():
 		zone.erase("outcomes")
 		zone.erase("stream_chunks")
-		if voyage_mode:
+		if voyage_mode and not zone.has("interior"):
 			_register_harbor(zone)
 		Construction.reindex(zone)
 		for building: Dictionary in zone.buildings.values():
@@ -223,9 +229,27 @@ func viewport_state(uuid: String) -> Dictionary:
 		"visitor_cap":market.data.get("visitor_cap",0),"demand":market.data.get("demand",[]),
 		"order_progress":market.order_progress(player),"stocked_shelves":market.stocked_shelves,
 		"total_shelves":market.shelves.size()}
+	stats.professions = _workshop_quotes(uuid,zone)
 	return {"zone":zone,"self":player,"actors":visible,"clock":TimeManager.serialize(),
 		"unlocks":unlocks,"market":stats,"raid":raid.state,"rules":rules.to_dict(),"campaign":campaign_view,
 		"ready_count":TimeManager.ready_leases.size(),"online_count":online.size()}
+
+func _workshop_quotes(uuid: String,zone: Dictionary) -> Dictionary:
+	var selections: Dictionary = {}
+	var occupations: Dictionary = market.data.get("professions",{})
+	var fingerprint: Array = [zone.id,TimeManager.day]
+	for resident: String in occupations:
+		if zone.id==ZoneManager.HOME or zone.get("interior",{}).get("resident","")==resident:
+			selections[resident] = occupations[resident]
+			fingerprint.append([resident,occupations[resident].get("revision",0)])
+	var cached: Dictionary = occupation_quotes.get(uuid,{})
+	if cached.get("signature",[])==fingerprint:
+		return cached.rows
+	var result: Dictionary = {}
+	for resident: String in selections:
+		result[resident] = ProfessionShops.quote_shop(selections[resident],uuid,TimeManager.day)
+	occupation_quotes[uuid] = {"signature":fingerprint,"rows":result}
+	return result
 
 func tick(delta: float) -> void:
 	if not running:
@@ -301,7 +325,8 @@ func _simulate_settlement(home: Dictionary,delta: float) -> void:
 	for uuid: String in online:
 		attendees[uuid] = players[uuid]
 	RoamingMerchant.tick(merchant,seed_value,TimeManager.day,delta,ZoneManager.zones,attendees.values(),int(campaign.get("chapter",0)))
-	settlement.tick(home,market.data,combat,delta)
+	settlement.tick(home,market.data,combat,delta,attendees)
+	ProfessionShops.work(home,market.data,TimeManager.day,TimeManager.elapsed,seed_value,int(campaign.get("chapter",0)),attendees,delta)
 	discovery_elapsed += delta
 	if discovery_elapsed>=1.0:
 		discovery_elapsed = 0.0
@@ -407,7 +432,7 @@ func _walkable(zone_id: String, p: Vector2) -> bool:
 	return WorldMap.walkable(ZoneManager.zones[zone_id],p)
 
 func _weather(player: Dictionary, zone: Dictionary, hours: float) -> void:
-	if zone.id==ZoneManager.HOME or float(player.downed)>0.0:
+	if zone.id==ZoneManager.HOME or zone.has("interior") or float(player.downed)>0.0:
 		return
 	var hazard: String = ConfigDB.entry("biomes",zone.biome).ambient_hazard
 	var tile: String = ZoneManager.key(ZoneManager.tile_at(IslandPlayer.point(player)))
@@ -461,6 +486,14 @@ func command(uuid: String, action: String, args: Dictionary) -> String:
 		if model.is_empty() or BuildingUse.distance_to(model,building,p)>120.0:
 			return "离交互设施太远"
 	match action:
+		"enter_room":
+			return _enter_room(player,zone,str(args.get("id","")))
+		"exit_room":
+			return _exit_room(player,zone)
+		"interior_staff":
+			return _ask_guild_staff(player,zone,str(args.get("id","")))
+		"profession_buy","profession_greet":
+			return _profession_trade(player,zone,action,args)
 		"quest":
 			return QuestJournal.update(viewport_state(uuid),args)
 		"claim_plot":
@@ -507,6 +540,8 @@ func command(uuid: String, action: String, args: Dictionary) -> String:
 		"npc_chat":
 			return _chat_with(player,zone,str(args.get("id","")))
 		"attack":
+			if zone.has("interior"):
+				return "请在室外使用武器"
 			_leave_seat(player)
 			return combat.attack(zone,player,point,bool(args.get("heavy",false)))
 		"roll":
@@ -570,9 +605,15 @@ func command(uuid: String, action: String, args: Dictionary) -> String:
 			if not held.is_empty() and Time.get_ticks_msec()<=int(held.deadline):
 				return "设施正在使用，请稍后再移动"
 			var old: Dictionary = zone.buildings.get(id,{})
+			if _occupied_room(old):
+				return "室内有人，请等他们离开"
 			var spec: Dictionary = ConfigDB.entry("buildings",str(old.get("kind","")))
 			var error: String = Construction.relocate(zone,player,id,point,int(args.get("rot",0)),zone_players(str(zone.id)),
 				{"shared":market.shared(),"plots":market.data.plots})
+			if error.is_empty() and old.has("room_key") and ZoneManager.zones.has(old.room_key):
+				var linked: Dictionary = ZoneManager.zones[old.room_key].interior
+				linked.site = old.id
+				linked["return"] = [old.x,old.y]
 			return "已移动 "+str(spec.name) if error.is_empty() else error
 		"demolish":
 			if p.distance_to(point)>126.0:
@@ -595,6 +636,9 @@ func command(uuid: String, action: String, args: Dictionary) -> String:
 				return "先清空容器或取走工坊成品"
 			if not str(chosen.get("seated_by","")).is_empty():
 				return "请等座位上的人起身"
+			if _occupied_room(chosen):
+				return "室内有人，请等他们离开"
+			_retire_room(chosen,zone)
 			zone.buildings.erase(chosen.id)
 			Construction.reindex(zone)
 			for cost: Dictionary in spec.build_cost:
@@ -674,20 +718,36 @@ func command(uuid: String, action: String, args: Dictionary) -> String:
 				return market.price(building,player,item,ratio,unit_price)
 			return market.transfer(player,building,item,clampi(int(args.get("count",1)),1,99),ratio,action=="put",unit_price)
 		"hire","order","plot","upgrade","reset_biome","supplies":
-			if zone.id!=ZoneManager.HOME or not _at_board(zone,p):
-				return "请前往家园中央的商会招募板"
+			if not _at_board(zone,p):
+				return "请前往潮汐商会或招募板"
+			var home: Dictionary = ZoneManager.zones[ZoneManager.HOME]
 			var model: String = str(args.get("id",""))
 			match action:
-				"hire": return market.hire(player,model,zone)
+				"hire": return market.hire(player,model,home)
 				"order":
+					if zone.has("interior") and int(player.get("accepted_orders",{}).get(model,0))!=TimeManager.day:
+						return "请先在委托板接取今日订单"
 					var receipt: String = market.complete_order(player,model)
 					if voyage_mode and receipt.begins_with("商会结算"):
 						campaign.orders = int(campaign.orders)+1
 					return receipt
-				"plot": return market.acquire(zone,player)
+				"plot": return market.acquire(home,player)
 				"upgrade": return market.upgrade(player)
 				"reset_biome": return reset_biome(model)
 				"supplies": return _supplies(player,model)
+		"guild_accept":
+			if not _at_board(zone,p):
+				return "请靠近商会委托板"
+			var id: String = str(args.get("id",""))
+			if not market.data.orders.has(id):
+				return "该委托今天未发布"
+			if not player.has("accepted_orders"):
+				player.accepted_orders = {}
+			player.accepted_orders[id] = TimeManager.day
+			var journal: Dictionary = player.get("quest_log",{"entries":{}})
+			journal.tracking = "order_%s/%d" % [id,TimeManager.day]
+			player.quest_log = journal
+			return "已接取并追踪 · "+str(ConfigDB.entry("npcs",id).name)
 		"haggle":
 			if zone.id==ZoneManager.HOME:
 				return market.haggle(zone,players,player,str(args.get("id","")),str(args.get("choice","")))
@@ -704,6 +764,8 @@ func command(uuid: String, action: String, args: Dictionary) -> String:
 	return ""
 
 func _at_board(zone: Dictionary,p: Vector2) -> bool:
+	if zone.id!=ZoneManager.HOME and zone.get("interior",{}).get("theme","")!="guild":
+		return false
 	var capital: Dictionary = zone.get("capital",{})
 	if expansion_mode and not capital.is_empty() and IslandPlayer.point(capital).distance_to(p)<132.0:
 		return true
@@ -711,6 +773,94 @@ func _at_board(zone: Dictionary,p: Vector2) -> bool:
 		if building.kind=="noticeboard" and IslandPlayer.point(building).distance_to(p) < 135:
 			return true
 	return false
+
+func _enter_room(player: Dictionary,zone: Dictionary,id: String) -> String:
+	if zone.id!=ZoneManager.HOME:
+		return "请从灰帆岛的建筑门口进入"
+	var site: Dictionary = Interiors.entry(zone,id)
+	if site.is_empty() or IslandPlayer.point(player).distance_to(site.door)>124.0:
+		return "请靠近建筑入口"
+	var key: String = Interiors.room_key(site)
+	var room: Dictionary = ZoneManager.zones.get(key,{})
+	if room.is_empty():
+		room = Interiors.layout(zone,site)
+		if room.is_empty():
+			return "先建好围墙、窗户和门，围出一间房"
+		ZoneManager.zones[key] = room
+		site.origin.room_key = key
+	_enter_zone_at(player,room.id,WorldMap.spawn_point(room))
+	return "进入 "+str(room.interior.title)
+
+func _enter_zone_at(player: Dictionary,id: String,at: Vector2) -> void:
+	NetworkManager.release_player_leases(str(player.id))
+	_leave_seat(player)
+	_cancel_field_action(player)
+	player.zone = id
+	player.move = [0.0,0.0]
+	player.sprint = false
+	IslandPlayer.move_to(player,at)
+	joined_zone.emit(player.id)
+
+func _exit_room(player: Dictionary,zone: Dictionary) -> String:
+	var data: Dictionary = zone.get("interior",{})
+	if data.is_empty() or IslandPlayer.point(player).distance_to(WorldMap.array_point(data.exit))>86.0:
+		return "请靠近室内出口"
+	var home: Dictionary = ZoneManager.zones[ZoneManager.HOME]
+	var door: Vector2 = WorldMap.array_point(data["return"])
+	var at: Vector2 = WorldMap.spawn_point(home)
+	for offset: Vector2 in [Vector2(0,28),Vector2(32,0),Vector2(-32,0),Vector2(0,-32),Vector2.ZERO]:
+		var candidate: Vector2 = door+offset
+		if WorldMap.walkable(home,candidate):
+			at = candidate
+			break
+	_enter_zone_at(player,home.id,at)
+	return "返回灰帆岛"
+
+func _occupied_room(building: Dictionary) -> bool:
+	return not building.get("room_key","").is_empty() and not zone_players(str(building.room_key)).is_empty()
+
+func _retire_room(building: Dictionary,home: Dictionary) -> void:
+	var id: String = str(building.get("room_key",""))
+	var area: Dictionary = ZoneManager.zones.get(id,{})
+	if area.is_empty() or not area.has("interior"):
+		return
+	for member: Dictionary in players.values():
+		if member.zone==id:
+			member.zone = home.id
+			IslandPlayer.move_to(member,WorldMap.spawn_point(home))
+	ZoneManager.zones.erase(id)
+
+func _ask_guild_staff(player: Dictionary,zone: Dictionary,id: String) -> String:
+	var staff: Dictionary = zone.get("settlers",{}).get(id,{})
+	if staff.get("role","")!="guild_staff" or IslandPlayer.point(staff).distance_to(IslandPlayer.point(player))>108.0:
+		return "请走到商会人员面前"
+	_pose_for_building(player,staff,"talk",1.2)
+	if staff.service=="chair":
+		return "商会会长：潮汐城以商铺成交和航线开拓评定声望。委托板上有今日的订单。"
+	return "商会接待员：欢迎。请在右侧委托板查阅委托、交货和补给。"
+
+func _profession_trade(player: Dictionary,zone: Dictionary,action: String,args: Dictionary) -> String:
+	var id: String = str(args.get("id",""))
+	var occupation: Dictionary = market.data.get("professions",{}).get(id,{})
+	if occupation.is_empty():
+		return "这一处货架尚未营业"
+	var matching: bool = zone.id==ZoneManager.HOME or zone.get("interior",{}).get("resident","")==id
+	if not matching:
+		return "请到对应店铺或住民身边"
+	var person: Dictionary = zone.get("settlers",{}).get(id,{})
+	var near_person: bool = not person.is_empty() and IslandPlayer.point(player).distance_to(IslandPlayer.point(person))<=ProfessionShops.REACH
+	var shelf: Dictionary = {}
+	for fixture: Dictionary in zone.buildings.values():
+		if fixture.get("npc_shop","")==id:
+			shelf = fixture
+			break
+	var near_shelf: bool = not shelf.is_empty() and IslandPlayer.point(player).distance_to(IslandPlayer.point(shelf))<=ProfessionShops.REACH
+	var rare: bool = bool(args.get("rare",false))
+	if action=="profession_greet":
+		return ProfessionShops.greet(occupation,str(player.id),TimeManager.day) if near_person else "请靠近这位住民打招呼"
+	if (rare and not near_person) or (not rare and not near_shelf):
+		return "请靠近送货的住民" if rare else "请靠近职业货架"
+	return ProfessionShops.buy(occupation,player,market.account(player),str(args.get("key","")),rare,TimeManager.day)
 
 func _supplies(player: Dictionary,id: String) -> String:
 	var item: Dictionary = ConfigDB.entry("items",id)
@@ -784,9 +934,9 @@ func _interact(player: Dictionary,zone: Dictionary,point: Vector2,target_id: Str
 			return "拾取 %s ×%d" % [ConfigDB.entry("items",loot.item).name,amount]
 	var tile: Vector2i = ZoneManager.tile_at(point)
 	var key: String = ZoneManager.key(tile)
-	if zone.portals.has(key):
-		if voyage_mode:
-			return "在码头选择船只航线"
+	if voyage_mode and tile==WorldMap.harbor_tile(zone):
+		return "在码头选择船只航线"
+	if not voyage_mode and zone.portals.has(key):
 		return _travel(player,str(zone.portals[key]))
 	var building: Dictionary = _near_building(zone,point,23.0)
 	if not building.is_empty():
@@ -1045,6 +1195,13 @@ func _work_farm(zone: Dictionary,player: Dictionary,tile: Vector2i,action: Strin
 		return ""
 	var key: String = ZoneManager.key(tile)
 	var before: Dictionary = zone.farms.get(key,{})
+	var reserved: String = Construction.public_ground_error(zone,tile)
+	if not reserved.is_empty():
+		return reserved
+	if action in ["till","plant"] and str(before.get("seed","")).is_empty():
+		var violation: String = Construction.plot_build_error(zone,player,market.data.plots,[tile])
+		if not violation.is_empty():
+			return violation
 	if player.has("held_slot"):
 		var held: Dictionary = Inventory.held(player)
 		var crop: Dictionary = ConfigDB.entry("crops",str(player.seed if action=="plant" else before.get("seed","")))
@@ -1284,7 +1441,7 @@ func _travel(player: Dictionary, target: String,land_at_harbor: bool=false) -> S
 		if biome.is_empty():
 			return "无人知晓的区域"
 		if biome.unlock_key_item!=null and not unlocks.has(biome.unlock_key_item):
-			return "需要前一副本领主的通行印"
+			return "需要上一座岛的领主通行印"
 		if not ZoneManager.zones.has(id):
 			_finish_zone_work(zone_work_id==target)
 			var created: Dictionary = prepared_zone if prepared_zone.get("id","")==id and int(prepared_zone.generated_day)==TimeManager.day else {}
@@ -1338,9 +1495,9 @@ func _exit_tree() -> void:
 func reset_biome(id: String) -> String:
 	var key: String = "biome_%s_1" % id
 	if not ZoneManager.zones.has(key):
-		return "该副本尚未探索"
+		return "该岛尚未探索"
 	if not zone_players(key).is_empty():
-		return "请等所有玩家离开副本"
+		return "请等所有玩家离岛"
 	var cycle: int = int(ZoneManager.zones[key].cycle)+1
 	var zone: Dictionary = WorldMap.generate(id,seed_value,cycle,TimeManager.day,expanded_maps,voyage_mode,rules.map_scale)
 	if voyage_mode:
@@ -1440,7 +1597,7 @@ func _new_day(day: int,forced: bool) -> void:
 	market.new_day(day,players)
 	if rules.dungeon_reset_days>0:
 		for zone: Dictionary in ZoneManager.zones.values():
-			if zone.id!=ZoneManager.HOME and day-int(zone.generated_day)>=rules.dungeon_reset_days:
+			if zone.id!=ZoneManager.HOME and not zone.has("interior") and day-int(zone.generated_day)>=rules.dungeon_reset_days:
 				reset_biome(str(zone.biome))
 	_queue_autosave()
 
@@ -1478,6 +1635,6 @@ func _save_snapshot() -> Dictionary:
 			saved_zones[id] = persisted
 	var merchant_save: Dictionary = merchant.duplicate()
 	merchant_save.erase("path")
-	return {"rules":rules.to_dict(),"seed":seed_value,"clock":TimeManager.serialize(),
+	return {"rules":rules.to_dict(),"seed":seed_value,"clock":TimeManager.serialize(),"slot_title":slot_title,
 		"players":players,"zones":saved_zones,"unlocks":unlocks,"market":market.data,"raid":raid.state,"campaign":campaign,
 		"serial":combat.serial,"rng_state":str(rng.state),"expansion":expansion_mode,"merchant":merchant_save}

@@ -41,10 +41,33 @@ func _test() -> void:
 	var other: Dictionary = {"id":"other","x":player.x,"y":player.y,"gold":900,"bag":{}}
 	_expect(not str(market.call("acquire",home,other,point)).begins_with("已"),"plot claims cannot overlap the owner's territory")
 	_expect(home.terrain["46,41"]=="path","placement, bonuses and repair preserve the underlying terrain")
+	_test_build_boundary(builder,home,land,player,expanded)
 	_test_settlement(settlement,home,land,player,plot,rng)
 	if failures==0:
 		print("PASS plot selection, doubled durability, repairs, capital parcels and guard recruitment")
 	quit(failures)
+
+func _test_build_boundary(builder: Script,home: Dictionary,land: Dictionary,player: Dictionary,lot: Rect2) -> void:
+	var db: Node = root.get_node("ConfigDB")
+	var ordinary: Dictionary = db.call("entry","buildings","wood_floor")
+	var station: Dictionary = db.call("entry","buildings","workbench").duplicate(true)
+	station.grid_size = [2,1]
+	var last: Vector2 = Vector2(lot.end.x-16.0,lot.get_center().y)
+	var outside: Vector2 = last+Vector2(32,0)
+	var former := Vector2(player.x,player.y)
+	player.x = last.x
+	player.y = last.y+32.0
+	var permissions: Dictionary = {"shared":true,"plots":land.plots}
+	_expect(str(builder.call("placement_error",home,player,ordinary,outside,0,[],permissions)).contains("地皮"),
+		"shared treasury does not allow construction outside an owned plot")
+	_expect(str(builder.call("placement_error",home,player,station,last,0,[],permissions)).contains("地皮"),
+		"the entire footprint must fit inside the same owned plot")
+	home.town_reserved = {"%d,%d" % [int(outside.x/32.0),int(outside.y/32.0)]:true}
+	_expect(str(builder.call("placement_error",home,player,ordinary,outside,0,[],permissions)).contains("公共"),
+		"public town grounds reject player flooring independently of the economy mode")
+	home.erase("town_reserved")
+	player.x = former.x
+	player.y = former.y
 
 func _test_settlement(settlement: Script, home: Dictionary, land: Dictionary, player: Dictionary, plot: String, rng: RandomNumberGenerator) -> void:
 	settlement.call("install_capital",home)

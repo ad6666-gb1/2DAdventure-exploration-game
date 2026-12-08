@@ -87,6 +87,8 @@ static func update(state: Dictionary,args: Dictionary) -> String:
 	return "任务已失效或尚未解锁"
 
 static func marker(state: Dictionary) -> Dictionary:
+	if state.zone.has("interior"):
+		return {}
 	var track: String = str(state.self.get("quest_log",{}).get("tracking",""))
 	if track.begins_with("order_") and track.ends_with("/%d" % int(state.clock.day)) and state.zone.id==ZoneManager.HOME:
 		for fixture: Dictionary in state.zone.buildings.values():

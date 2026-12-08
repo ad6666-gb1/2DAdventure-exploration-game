@@ -1,5 +1,19 @@
 # 更新记录 · Changelog
 
+## 1.18.0 · 界面与潮汐城 / Interface and Tidemark
+
+- **界面 / Interface**　统一低纹理纸面、标题层级及按钮焦点、按下和禁用状态。打开的面板会随窗口调整，减少动态设置同样适用于界面过渡。 / Refined parchment panels, heading hierarchy and button states. Open panels adapt as the window changes, and reduced motion also applies to transitions.
+- **实机 HUD / Gameplay HUD**　增强生命、体力、饥饿、任务与快捷栏的辨识度，选中的槽位保留高亮。删除存档采用独立的警示样式。 / Clearer vital bars, quest guidance and quick slots, with persistent selection and distinct styling for save deletion.
+- **码头航线 / Sail routes**　探索岛屿统一从码头乘船往返。旧档载入时清除传送门标记，保留岛屿与家园布置。 / Reach exploration islands by boat. Loading older saves removes portal markers while preserving islands and homesteads.
+- 此次公开版也包含下列 1.17.0 的家园存档、建筑内室、施工边界和职业经营更新。 / This public release also includes the 1.17.0 updates below for world saves, interiors, construction boundaries, and working residents.
+
+## 1.17.0 · 家园档案与职业街坊 / World Saves and Working Town
+
+- **家园存档 / World saves**　主菜单和游戏内均可管理档案。新家园使用独立档位，支持手动保存、另存、读取和删除归档，并可打开实际目录。 / Manage separate worlds from the title or pause menu, with manual saves, Save As, load, and recoverable deletion.
+- **建筑内室 / Building interiors**　城市八处职业建筑、工坊、塔楼和玩家围合房间有可进入的独立内室。商会内设接待员、会长与委托板。 / Enter town buildings, workshops, towers, and player-built rooms. The guild has a receptionist, chair, and commission board.
+- **地皮与贸易 / Plots and trades**　施工占地须完整落在自有地皮，保留公共建筑通道。住民按职业工作并给自家货架补货，价格随好感变化，访客每天有随影响力变化的消费上限。 / Footprints must fit within an owned plot. Residents work and stock their shops, relationships affect prices, and customer spending is capped each day.
+- **人物与室内美术 / Character and interior art**　对话面板与实机共用人物原画，新增室内门框和职业货架标识。 / Dialogue portraits use the same figure art as gameplay. New doorway and shop-sign sprites identify interiors and resident shops.
+
 ## 1.16.0 · 地皮与潮汐城 / Homesteads and Tidemark
 
 - **快捷栏与动作 / Quick slots and actions**　五格可放入任意行囊物品。选中后显示在手中，工具按接触方向出手，食物有进食过程，未持武器时可用拳头攻击。 / Carry any inventory item in the five quick slots, with directional tool strikes, timed eating and unarmed attacks.

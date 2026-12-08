@@ -38,6 +38,7 @@ func clear() -> void:
 	applied_stream.clear()
 
 func display(zone: Dictionary, footings: Dictionary, focus: Vector2=Vector2.ZERO) -> void:
+	material.set_shader_parameter("interior",zone.has("interior"))
 	if zone.has("wide"):
 		_display_stream(zone,footings,focus)
 		return

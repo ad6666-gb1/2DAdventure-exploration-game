@@ -100,7 +100,7 @@ func _sailing_maps(maps: Script,db: Node) -> bool:
 		var area: int = int(voyage.width)*int(voyage.height)
 		var harbor: Vector2i = maps.call("harbor_tile",voyage)
 		var berth: Vector2i = Vector2i(int(voyage.anchorage[0]),int(voyage.anchorage[1]))
-		if area<int(legacy.width)*int(legacy.height)*10 or not voyage.voyage or voyage.portals.size()!=1:
+		if area<int(legacy.width)*int(legacy.height)*10 or not voyage.voyage or not voyage.portals.is_empty():
 			printerr("FAIL sailing zone area or harbor layout: ",id)
 			return false
 		if voyage.terrain.get(_key(harbor))!="boards" or voyage.terrain.get(_key(berth))!="water" or not voyage.dock_tiles.has(_key(harbor)):
@@ -134,7 +134,7 @@ func _sailing_maps(maps: Script,db: Node) -> bool:
 			var protected: Array[Dictionary] = [previous.props.duplicate(),previous.farms.duplicate(),previous.buildings.duplicate()]
 			maps.call("register_legacy_harbor",previous)
 			var dock: Vector2i = maps.call("harbor_tile",previous)
-			if dock.x<0 or previous.props!=protected[0] or previous.farms!=protected[1] or previous.buildings!=protected[2] or not maps.call("walkable",previous,manager.call("center",dock)):
+			if dock.x<0 or not previous.portals.is_empty() or previous.props!=protected[0] or previous.farms!=protected[1] or previous.buildings!=protected[2] or not maps.call("walkable",previous,manager.call("center",dock)):
 				printerr("FAIL legacy harbor migration blocked or otherwise overwrote settlement: ",id," frontier=",expanded," ",dock)
 				return false
 	if json_bytes>=32*1024*1024 or largest_packet>=16*1024*1024:

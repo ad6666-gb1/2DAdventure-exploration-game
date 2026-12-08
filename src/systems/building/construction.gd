@@ -110,6 +110,29 @@ static func plot_for_building(plots: Dictionary, building: Dictionary) -> String
 			return ""
 	return plot_id
 
+static func public_ground_error(zone: Dictionary,cell: Vector2i) -> String:
+	var key: String = ZoneManager.key(cell)
+	if zone.get("dock_tiles",{}).has(key) or zone.get("portals",{}).has(key):
+		return "请留出公共码头和通道"
+	if zone.get("town_reserved",{}).has(key) or zone.get("town_solids",{}).has(key) or IslandLandmark.reserves(zone,cell):
+		return "请留出主城和地标的公共用地"
+	return ""
+
+static func plot_build_error(zone: Dictionary,player: Dictionary,plots: Dictionary,cells: Array[Vector2i]) -> String:
+	if not zone.get("expansion_enabled",false):
+		return ""
+	var selected: String = ""
+	for cell: Vector2i in cells:
+		var plot: String = plot_at(plots,ZoneManager.center(cell))
+		if plot.is_empty():
+			return "只能在自己的地皮内施工 · 按 F2 管理地皮"
+		if plots[plot].owner!=player.id:
+			return "此处属于另一位店主"
+		if not selected.is_empty() and selected!=plot:
+			return "整件建筑必须落在同一块地皮内"
+		selected = plot
+	return ""
+
 static func max_hp(building: Dictionary) -> float:
 	var spec: Dictionary = ConfigDB.entry("buildings",str(building.get("kind","")))
 	return float(spec.get("max_hp",0.0)) * (2.0 if not str(building.get("plot_id","")).is_empty() else 1.0)
@@ -133,7 +156,9 @@ static func _apply_plot_bonus(building: Dictionary, plots: Dictionary) -> void:
 
 static func placement_error(zone: Dictionary, player: Dictionary, spec: Dictionary, point: Vector2, rotation: int,
 		actors: Array=[],market: Dictionary={},moving_id: String="",copies: int=1) -> String:
-	if zone.get("id",ZoneManager.HOME)!=ZoneManager.HOME:
+	var room: Dictionary = zone.get("interior",{})
+	var personal: bool = room.get("theme","")=="cabin" and room.get("owner","")==player.id
+	if zone.get("id",ZoneManager.HOME)!=ZoneManager.HOME and not personal:
 		return "请在家园岛建造"
 	if spec.is_empty() or not point.is_finite() or point.distance_to(IslandPlayer.point(player))>REACH+32.0:
 		return "请靠近有效建造位置"
@@ -151,21 +176,25 @@ static func placement_error(zone: Dictionary, player: Dictionary, spec: Dictiona
 	var solid: bool = not spec.free_place and not floor_layer
 	var exclusive: bool = not market.get("shared",true)
 	var plots: Dictionary = market.get("plots",{})
-	for cell: Vector2i in footprint(spec, tile, rotation):
+	var cells: Array[Vector2i] = footprint(spec,tile,rotation)
+	for cell: Vector2i in cells:
+		var reserved: String = public_ground_error(zone,cell)
+		if not reserved.is_empty():
+			return reserved
+	var ownership: String = plot_build_error(zone,player,plots,cells)
+	if not ownership.is_empty():
+		return ownership
+	for cell: Vector2i in cells:
 		var key: String = ZoneManager.key(cell)
 		if not bounds(zone, cell) or WorldMap.surface(zone,cell) == "water":
 			return "这里无法建造"
-		if zone.get("dock_tiles",{}).has(key):
-			return "请留出公共码头的通道"
-		if zone.get("town_reserved",{}).has(key):
-			return "请留出主城的公共用地"
-		if exclusive or zone.get("expansion_enabled",false):
+		if exclusive and not zone.get("expansion_enabled",false):
 			var plot: String = plot_at(plots,anchor if spec.free_place else ZoneManager.center(cell))
 			if exclusive and spec.get("category","")=="market" and spec.kind!="board" and (plot.is_empty() or plots[plot].owner!=player.id):
 				return "商铺设施必须建在自己的地皮"
 			if not plot.is_empty() and plots[plot].owner!=player.id:
 				return "此处属于另一位店主"
-		if zone.get("props", {}).has(key) or zone.get("portals", {}).has(key) or IslandLandmark.reserves(zone,cell):
+		if zone.get("props", {}).has(key):
 			return "先清理地块上的障碍"
 		if floor_layer:
 			if zone.buildings.has("floor:"+key) and "floor:"+key!=moving_id:

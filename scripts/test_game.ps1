@@ -14,6 +14,7 @@ try {
     $suite += "plant_motion","livestock_authored","drawn_creature_poses","painted_terrain","world_motion","construction_layout","frontier_market","avatar_motion_stability"
     $suite += "creature_ecology","voyage_pricing","voyage_campaign"
     $suite += "expanded_world","held_actions","roaming_gear","territory_settlement"
+    $suite += "save_slots","building_interiors","profession_shops"
     foreach ($test in $suite) {
         $results = & $engine --headless --path . --script "tests/$test.gd" 2>&1
         $results

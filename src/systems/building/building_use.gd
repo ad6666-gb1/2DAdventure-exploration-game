@@ -29,7 +29,7 @@ const DECOR: Dictionary = {
 	"carpet":["拍掉地毯灰尘","surface","operate",1.03,"掸掉了地毯上的碎草。"],
 	"runner":["抚平长毯","fabric","operate",1.08,"抚平了磨卷的毯边。"],
 	"canvas":["欣赏挂画","study","inspect",1.15,"海风从画里的白帆间穿过。"],
-	"map":["查看拓荒地图","study","inspect",1.15,"图上标出了灰帆岛与六座传送门。"],
+	"map":["查看拓荒地图","study","inspect",1.15,"图上标出了灰帆岛码头与六条航线。"],
 	"framed_leaf":["查看压叶","study","inspect",1.03,"压干的蕨叶间还藏着一点青绿。"],
 	"books":["翻阅旅行手记","study","inspect",1.25,"书页记着商船穿过雾礁的航线。"],
 	"desk":["翻开账簿","study","operate",1.21,"摊开的账簿列着近日的进货账目。"],

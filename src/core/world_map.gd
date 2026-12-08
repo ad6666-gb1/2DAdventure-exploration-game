@@ -153,7 +153,6 @@ static func _voyage(id: String,data: Dictionary,size: Vector2i,seed: int,cycle: 
 	var spawn: Vector2i = Vector2i(mid,shore-(25 if home else 5))
 	zone.spawn = [spawn.x,spawn.y]
 	zone.harbor = [quay.x,quay.y]
-	zone.portals[ZoneManager.key(quay)] = "meadow" if home else ZoneManager.HOME
 	var road_end: int = roundi(size.y*0.15)
 	if wide:
 		zone.wide.road = [road_end,shore]
@@ -544,6 +543,7 @@ static func harbor_tile(zone: Dictionary) -> Vector2i:
 	return Vector2i(int(at[0]),int(at[1])) if at.size()==2 else Vector2i(-1,-1)
 
 static func register_legacy_harbor(zone: Dictionary) -> void:
+	zone.portals = {}
 	if harbor_tile(zone).x>=0 and zone.has("anchorage"):
 		return
 	var occupied: Dictionary = {}
@@ -573,7 +573,6 @@ static func register_legacy_harbor(zone: Dictionary) -> void:
 		zone.harbor = [quay.x,quay.y]
 		zone.anchorage = [berth.x,berth.y]
 		zone.dock_tiles = dock
-		zone.portals = {ZoneManager.key(quay): "meadow" if zone.id==ZoneManager.HOME else ZoneManager.HOME}
 		return
 
 static func _legacy_dock_space(zone: Dictionary,coast: Vector2i,occupied: Dictionary) -> Dictionary:

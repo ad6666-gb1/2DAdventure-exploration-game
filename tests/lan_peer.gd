@@ -260,6 +260,8 @@ func _host_voyage() -> void:
 	var placed: bool = false
 	var left: bool = false
 	var returned: bool = false
+	var saw_room: bool = false
+	var exited_room: bool = false
 	var saw_cabin: bool = false
 	var reached_eight: bool = false
 	var expanded_capital: bool = false
@@ -281,14 +283,20 @@ func _host_voyage() -> void:
 				left = true
 				var landing: Vector2 = Vector2(captain.x,captain.y)
 				game.get("combat").call("create_enemy",zones.biome_meadow_1,"hare",landing+Vector2(0,-62))
-			returned = returned or (left and captain.zone==home.id)
+			if left and captain.zone==home.id and not returned:
+				returned = true
+				var entrance: Dictionary = home.town_houses["capital:merchant"]
+				captain.x = entrance.x
+				captain.y = float(entrance.y)+20.0
+			saw_room = saw_room or str(captain.zone).begins_with("interior:")
+			exited_room = exited_room or (saw_room and captain.zone==home.id)
 		game.call("tick",0.017)
-		if returned and roster.size()==1:
+		if exited_room and roster.size()==1:
 			break
-	if not (left and saw_cabin and returned and reached_eight) or game.call("save")!=OK:
-		_fail("voyage authority left=%s cabin=%s returned=%s peak_eight=%s" % [left,saw_cabin,returned,reached_eight])
+	if not (left and saw_cabin and returned and exited_room and reached_eight) or game.call("save")!=OK:
+		_fail("voyage authority left=%s cabin=%s returned=%s indoor=%s peak_eight=%s" % [left,saw_cabin,returned,exited_room,reached_eight])
 		return
-	print("PASS host: eight peers, campaign authority, dock crossing both ways, save")
+	print("PASS host: eight peers, campaign authority, dock crossing, guild interior and save")
 	net.call("disconnect_game")
 	quit(0)
 
@@ -328,7 +336,23 @@ func _client_voyage(index: int) -> void:
 		if not await _until(func() -> bool: return status.zone.id=="home_island" and not status.self.has("voyage_trip"),9.0):
 			_fail("voyage return did not replicate")
 			return
-		print("PASS client 1: charter, embarkation, %dx%d sailing destination, ecology, return" % [364*factor,294*factor])
+		if not await _until(func() -> bool:
+			var guild: Dictionary = status.zone.get("town_houses",{}).get("capital:merchant",{})
+			return not guild.is_empty() and is_equal_approx(float(status.self.y),float(guild.y)+20.0),4.0):
+			_fail("guild entrance position was not synchronized")
+			return
+		net.call("act","enter_room",{"id":"capital:merchant"})
+		if not await _until(func() -> bool: return status.zone.get("interior",{}).get("theme","")=="guild" and status.zone.get("settlers",{}).size()==2,4.0):
+			_fail("the guild layout and service staff did not arrive")
+			return
+		if status.actors.size()!=1 or not status.market.get("professions",{}).has("capital:merchant"):
+			_fail("guild isolation or resident shop metadata was missing")
+			return
+		net.call("act","exit_room",{})
+		if not await _until(func() -> bool: return status.zone.id=="home_island",4.0):
+			_fail("guild exit did not synchronize")
+			return
+		print("PASS client 1: charter, %dx%d sailing destination, ecology, guild layout, shop and exit" % [364*factor,294*factor])
 	else:
 		await create_timer(11.4).timeout
 		if status.zone.id!="home_island" or status.self.has("voyage_trip"):

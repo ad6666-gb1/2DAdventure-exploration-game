@@ -27,6 +27,15 @@ func run(game: Node,report_path: String) -> void:
 		"hz":DisplayServer.screen_get_refresh_rate(),"vsync":DisplayServer.window_get_vsync_mode(),"limit":Engine.max_fps,
 		"driver":RenderingServer.get_video_adapter_name(),"version":ProjectSettings.get_setting("application/config/version"),
 		"start_command_ms":start_ms,"home_tiles":[home.width,home.height],"cases":{}}
+	if "--interior-only" in OS.get_cmdline_user_args():
+		game.ui.close_panel()
+		if not await _indoor_trade_and_saves(home):
+			_fail("interior visits, commission acceptance, profession shelf or save menu failed")
+			return
+		report["interior_trade_and_saves"] = true
+		print("PASS Windows guild visit, commission, profession purchase and Save As")
+		_finish_report(report,report_path)
+		return
 	var player_buildings: bool = home.buildings.values().any(func(site: Dictionary)->bool: return not str(site.owner).is_empty())
 	if not home.get("voyage",false) or int(home.width)*int(home.height)<104*84*10 or home.get("town_houses",{}).size()<3 or player_buildings or not home.farms.is_empty() or not home.visitors.is_empty() or int(session.market.data.gold)!=0:
 		_fail("new home must start undeveloped")
@@ -43,7 +52,7 @@ func run(game: Node,report_path: String) -> void:
 	if not QuestJournal.owns_plot(session.viewport_state(str(local.id))):
 		_fail("the landing camp could not be claimed")
 		return
-	var workbench_at: Vector2 = spawn+Vector2(64,32)
+	var workbench_at: Vector2 = spawn+Vector2(32,32)
 	var locked: String = session.command(str(local.id),"place",{"id":"workbench","x":workbench_at.x,"y":workbench_at.y})
 	if not locked.contains("潮线上的第一单"):
 		_fail("the first chapter did not lock the workbench blueprint")
@@ -229,6 +238,10 @@ func run(game: Node,report_path: String) -> void:
 		_fail("capital art or torch lighting was missing")
 		return
 	report["capital_art_and_torch_checked"] = true
+	if not await _indoor_trade_and_saves(home):
+		_fail("interior visits, commission acceptance, profession shelf or save menu failed")
+		return
+	report["interior_trade_and_saves"] = true
 	if "--playtest-soak" in OS.get_cmdline_user_args():
 		report["zone_texture_samples"] = await _texture_tour(home)
 	if not game.get_node("/root/AssetLoader").fallback_hits.is_empty():
@@ -239,14 +252,17 @@ func run(game: Node,report_path: String) -> void:
 		printerr("FAIL diagnostic could not save the live world")
 		scene.quit(1)
 		return
+	print("PASS Windows gameplay frame capture ",JSON.stringify(report))
+	_finish_report(report,report_path)
+
+func _finish_report(report: Dictionary,report_path: String) -> void:
 	var file: FileAccess = FileAccess.open(report_path,FileAccess.WRITE)
 	if file==null:
-		scene.quit(1)
+		window_game.get_tree().quit(1)
 		return
 	file.store_string(JSON.stringify(report,"\t")+"\n")
 	file.close()
-	print("PASS Windows gameplay frame capture ",JSON.stringify(report))
-	game.call("_quit")
+	window_game.call("_quit")
 
 func _gather(home: Dictionary,spawn: Vector2,resource: String,count: int) -> bool:
 	var slot: int = 1 if resource=="wood" else (2 if resource=="stone" else -1)
@@ -368,6 +384,81 @@ func _capital_and_lighting(home: Dictionary) -> bool:
 	var after: Array = Array(lanterns.get_shader_parameter("flames"))
 	var is_light := func(light: Vector3)->bool: return light.z>0.0
 	return after.filter(is_light).size()>before.filter(is_light).size()
+
+func _indoor_trade_and_saves(home: Dictionary) -> bool:
+	var scene: SceneTree = window_game.get_tree()
+	var interface: Node = window_game.ui
+	var calendar: Node = window_game.get_node("/root/TimeManager")
+	calendar.set("elapsed",212.0)
+	var hall: Dictionary = home.town_houses["capital:merchant"]
+	var guild: Dictionary = home.settlers["capital:merchant"]
+	_set_contact(Vector2(guild.home_x,guild.home_y+64.0))
+	await scene.create_timer(3.8).timeout
+	var professions: Dictionary = session.market.data.get("professions",{})
+	var business: Dictionary = professions.get(guild.id,{})
+	if business.get("pending",{}).is_empty() and business.get("stock",{}).is_empty():
+		return false
+	calendar.set("elapsed",900.0)
+	var door := Vector2(hall.x,hall.y+20.0)
+	_set_contact(door)
+	await scene.create_timer(.16).timeout
+	network.act("enter_room",{"id":hall.id})
+	await scene.create_timer(.7).timeout
+	var room: Dictionary = maps.zones[local.zone]
+	if room.get("interior",{}).get("theme","")!="guild" or room.settlers.size()!=2:
+		return false
+	await _capture("16-guild-interior")
+	interface.show_panel("map")
+	await _capture("17-guild-floor-plan")
+	interface.close_panel()
+	var notice: Dictionary = {}
+	var shelf: Dictionary = {}
+	for site: Dictionary in room.buildings.values():
+		if site.kind=="noticeboard":
+			notice = site
+		elif site.get("npc_shop","")==guild.id:
+			shelf = site
+	if notice.is_empty() or shelf.is_empty():
+		return false
+	_set_contact(IslandPlayer.point(notice)+Vector2(0,18))
+	var order: String = str(session.market.data.orders.keys()[0])
+	network.act("guild_accept",{"id":order})
+	if int(local.get("accepted_orders",{}).get(order,0))!=int(calendar.day):
+		return false
+	await scene.process_frame
+	interface.show_panel("board")
+	await _capture("18-guild-commissions")
+	interface.close_panel()
+	session.market.data.gold = 250
+	_set_contact(IslandPlayer.point(shelf)+Vector2(0,18))
+	await scene.create_timer(.56).timeout
+	interface.show_panel("profession",str(guild.id))
+	await _capture("19-profession-stock")
+	var description: Control = interface.service_rows.get_child(0).get_child(1)
+	if description.size.x<250.0 or description.size.y>180.0:
+		printerr("职业货架的介绍文字未能水平排版")
+		return false
+	var quoted: Array = session.viewport_state(str(local.id)).market.professions[guild.id].rows
+	if quoted.is_empty():
+		return false
+	network.act("profession_buy",{"id":guild.id,"key":quoted[0].key})
+	if int(session.market.data.gold)>=250:
+		return false
+	interface.close_panel()
+	var exit: Vector2 = WorldMap.array_point(room.interior.exit)
+	_set_contact(exit)
+	network.act("exit_room",{})
+	await scene.create_timer(.28).timeout
+	if local.zone!=home.id or IslandPlayer.point(local).distance_to(door)>92.0:
+		return false
+	window_game.call("_saved_game_action","save_as",{"title":"室内与存档实机验收"})
+	await scene.create_timer(.22).timeout
+	var slot: String = str(interface.current_save)
+	if slot.is_empty() or interface.panel!="saves" or int(SaveManager.read_world(SaveManager.slot_path(slot)).clock.day)!=int(calendar.day):
+		return false
+	await _capture("20-in-game-save-manager")
+	interface.close_panel()
+	return true
 
 func _capture(name: String) -> void:
 	var args: PackedStringArray = OS.get_cmdline_user_args()

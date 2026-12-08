@@ -8,6 +8,8 @@ func _test() -> void:
 	root.add_child(main)
 	await process_frame
 	var ui: Node = main.get("ui")
+	var options: Dictionary = ui.get("options")
+	options.reduced_motion = true
 	ui.call("open_setup","host")
 	await process_frame
 	var fields: Dictionary = ui.get("rules_fields")
@@ -15,7 +17,19 @@ func _test() -> void:
 		printerr("FAIL host screen must offer all rules and the full map size range")
 		quit(1)
 		return
+	var canvas: Control = ui.get("root")
+	var full_size: Vector2 = canvas.size
+	var paper: Control = ui.get("frame")
+	canvas.size = Vector2(700,420)
+	await process_frame
+	var visible: Rect2 = Rect2(paper.position,paper.size*paper.scale)
+	if not Rect2(Vector2.ZERO,canvas.size).encloses(visible) or paper.modulate.a!=1.0:
+		printerr("FAIL the open setup panel must fit a resized canvas and respect reduced motion")
+		quit(1)
+		return
+	canvas.size = full_size
 	ui.call("close_panel")
+	options.reduced_motion = false
 	main.get("session").set("active_slot","user://test-interface.save")
 	main.call("_start","solo",{"name":"界面验收","enable_raid":false,"legacy_fixture":true})
 	await process_frame
@@ -56,6 +70,11 @@ func _test() -> void:
 	main.call("_activate_quick_slot",4)
 	if player.quick_slots[4]!=pick or ui.get("active_quick")!=4:
 		printerr("FAIL quick slot assignment or live highlight")
+		quit(1)
+		return
+	var quick: Array = ui.get("quick_buttons")
+	if quick[4].get_theme_stylebox("hover_pressed")!=IslandTheme.selection():
+		printerr("FAIL the selected shortcut must keep its highlight while pressed")
 		quit(1)
 		return
 	for page: String in ["video","audio","access"]:

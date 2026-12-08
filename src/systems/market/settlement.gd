@@ -1,5 +1,7 @@
 extends RefCounted
 
+const ProfessionShops = preload("res://src/systems/market/profession_shops.gd")
+
 const HOUSE_ART: String = "res://assets/sprites/buildings/capital-"
 const CITY_NAME: String = "潮汐城"
 const CITY_SIZE := Vector2i(29,23)
@@ -171,20 +173,47 @@ func discover(home: Dictionary, zones: Dictionary, players: Dictionary, land: Di
 		row.max_hp = row.hp
 		people[id] = row
 
-func tick(home: Dictionary,land: Dictionary,combat: IslandCombat,delta: float) -> void:
+func tick(home: Dictionary,land: Dictionary,combat: IslandCombat,delta: float,attendees: Dictionary={}) -> void:
 	clock += delta
 	var capital: Dictionary = home.get("capital",{})
 	if not capital.is_empty():
-		var plaza: Vector2 = IslandPlayer.point(capital)
 		for resident: Dictionary in home.settlers.values():
 			var rank: int = int(resident.district_index)
-			var offset: Vector2 = Vector2((rank%3-1)*38,(rank/3)*27)
 			var home_at: Vector2 = Vector2(resident.home_x,resident.home_y)
-			var phase: int = posmod(floori(clock/17.0)+rank,4)
-			var aim: Vector2 = home_at if phase in [0,3] or TimeManager.elapsed>1120.0 else plaza+offset
-			if _move(resident,home,aim,45.0+float(rank%3)*4.0,delta):
-				continue
-			resident.action = "rest" if TimeManager.elapsed>1120.0 else ("look" if phase==2 else "idle")
+			var shop: Dictionary = land.get("professions",{}).get(str(resident.id),{})
+			var offer: Dictionary = shop.get("offer",{})
+			var offered: Dictionary = attendees.get(str(offer.get("target","")),{})
+			if not offered.is_empty() and offered.zone==home.id and TimeManager.elapsed<860.0:
+				var customer: Vector2 = IslandPlayer.point(offered)
+				if customer.distance_to(home_at)<1440.0:
+					resident.purpose = "送来稀有商品"
+					var gap: float = IslandPlayer.point(resident).distance_to(customer)
+					if gap<=88.0:
+						resident.action = "greet"
+						_person_heading(resident,IslandPlayer.point(resident).direction_to(customer))
+						continue
+					var position: Vector2 = customer.move_toward(IslandPlayer.point(resident),54.0)
+					if _move(resident,home,position,54.0,delta):
+						continue
+			var elapsed: float = TimeManager.elapsed
+			var aim: Vector2 = home_at
+			var duty: String = "idle"
+			resident.purpose = "返回住处"
+			if elapsed>=38.0+float(rank%4)*6.0 and elapsed<750.0:
+				var workstation: Vector2 = home_at+Vector2(-44.0 if rank%2==0 else 42.0,29.0)
+				if WorldMap.walkable(home,workstation):
+					aim = workstation
+				duty = "work"
+				resident.purpose = str(ProfessionShops.CAREERS.get(resident.kind,{}).get("work","处理职业事务"))
+			elif elapsed>=750.0 and elapsed<1030.0:
+				aim = Vector2(resident.get("shop_x",home_at.x),resident.get("shop_y",home_at.y))
+				duty = "operate"
+				resident.purpose = "在自家货架整理库存"
+			elif elapsed>=1030.0:
+				duty = "rest"
+				resident.purpose = "在住处歇息"
+			if not _move(resident,home,aim,45.0+float(rank%3)*4.0,delta):
+				resident.action = duty if IslandPlayer.point(resident).distance_to(aim)<12.0 else "look"
 	var living: Dictionary = land.get("refugees",{})
 	for person: Dictionary in living.values():
 		if person.role=="guard" and person.zone==home.id:

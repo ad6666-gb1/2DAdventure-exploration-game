@@ -25,7 +25,7 @@ static func tick(zone: Dictionary, hours: float) -> void:
 
 static func operate(zone: Dictionary, player: Dictionary, tile: Vector2i, action: String, rng: RandomNumberGenerator) -> String:
 	var key: String = ZoneManager.key(tile)
-	if not Construction.bounds(zone, tile) or WorldMap.surface(zone,tile) == "water" or zone.props.has(key) or zone.portals.has(key) or zone.get("town_reserved",{}).has(key):
+	if not Construction.bounds(zone, tile) or WorldMap.surface(zone,tile) == "water" or zone.props.has(key) or zone.portals.has(key) or zone.get("dock_tiles",{}).has(key) or zone.get("town_reserved",{}).has(key):
 		return "请选择可耕作的地面"
 	if ZoneManager.center(tile).distance_to(IslandPlayer.point(player)) > 126.0:
 		return "离地块太远"

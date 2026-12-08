@@ -1,5 +1,7 @@
 extends Node2D
 
+const Interiors = preload("res://src/core/building_interiors.gd")
+
 var session: WorldSession
 var painter: IslandView
 var ui: IslandUI
@@ -25,6 +27,7 @@ var world_guides: Node2D
 var goal_marker: Dictionary = {}
 var next_goal_check: int = 0
 var patrol_points: Array = []
+var hosting_rules: Dictionary = {}
 
 func _ready() -> void:
 	get_tree().auto_accept_quit = false
@@ -63,6 +66,7 @@ func _ready() -> void:
 	ui.selection_changed.connect(_select)
 	ui.quick_selected.connect(_activate_quick_slot)
 	ui.lock_closed.connect(_release_lock)
+	SaveManager.write_failed.connect(_autosave_failed)
 	NetworkManager.snapshot_received.connect(_received)
 	NetworkManager.lock_result.connect(_lock_reply)
 	NetworkManager.notified.connect(ui.message)
@@ -179,44 +183,61 @@ func _screenshot(args: PackedStringArray) -> void:
 	_quit()
 
 func _start(mode: String, options: Dictionary) -> void:
-	NetworkManager.disconnect_game()
-	NetworkManager.stop_discovery()
 	var old: Dictionary = {}
 	var saved: bool = mode in ["resume","resume_host"]
+	var slot: String = session.active_slot
+	if saved and options.has("slot"):
+		slot = SaveManager.slot_path(str(options.slot))
+	elif not saved and (not SaveManager.slot_id(slot).is_empty() or options.get("new_slot",false)):
+		slot = SaveManager.new_slot()
+	if slot.is_empty():
+		ui.message("无法找到有效的存档位置")
+		return
 	if saved:
-		old = SaveManager.read_world(session.active_slot)
-		if old.is_empty():
-			ui.message("存档不存在或无法读取。")
+		old = SaveManager.read_world(slot)
+		if not old.get("zones",{}).has(ZoneManager.HOME):
+			ui.message("存档与恢复备份都无法读取")
+			return
+	if session.running and (not saved or slot!=session.active_slot):
+		var previous_save: Error = session.save()
+		if previous_save!=OK:
+			ui.message("当前家园保存失败 · "+error_string(previous_save))
 			return
 	var config: WorldRulesConfig = WorldRulesConfig.new()
 	config.apply(options)
 	var supplied_name: String = str(options.get("name","")).strip_edges()
 	if supplied_name.is_empty():
 		supplied_name = str(old.get("players",{}).get(profile.sha256_text().left(32),{}).get("name","岛主"))
+	NetworkManager.disconnect_game()
+	NetworkManager.stop_discovery()
 	NetworkManager.attach(session,profile,supplied_name)
+	hosting_rules.clear()
 	if mode in ["host","resume_host"]:
-		var error: Error = NetworkManager.host_game(int(options.get("port",41235)),str(options.get("room","灰帆岛")),int(options.get("discovery",41234)))
+		hosting_rules = {"port":int(options.get("port",41235)),"room":str(options.get("room","灰帆岛")),
+			"discovery":int(options.get("discovery",41234))}
+		var error: Error = NetworkManager.host_game(hosting_rules.port,hosting_rules.room,hosting_rules.discovery)
 		if error!=OK:
 			ui.message("无法监听该端口 · %s" % error_string(error))
-			return
-	if not saved and FileAccess.file_exists(session.active_slot):
-		var backup: Error = DirAccess.copy_absolute(session.active_slot,session.active_slot+".bak")
-		if backup!=OK:
-			ui.message("旧存档备份失败 · %s" % error_string(backup))
-			NetworkManager.disconnect_game()
+			hosting_rules.clear()
 			return
 	var current_world: bool = not bool(options.get("legacy_fixture",false))
+	session.active_slot = slot
 	session.begin(config,int(options.get("seed",randi_range(10,2_000_000_000))),old,current_world,current_world,current_world)
+	if not saved:
+		session.slot_title = str(options.get("world_name","灰帆岛")).strip_edges().left(28)
+		if session.slot_title.is_empty():
+			session.slot_title = "灰帆岛"
 	session.add_player(NetworkManager.local_id,NetworkManager.player_name,{} if saved else ui.appearance)
 	client = false
 	painter.local_id = NetworkManager.local_id
+	ui.current_save = SaveManager.slot_id(session.active_slot)
 	ui.show_world()
 	sound.play_cue("travel")
 	_reset_tool()
 	if not saved:
 		var result: Error = session.save()
 		if result!=OK:
-			ui.message("已打开新家园 · 初次保存失败")
+			ui.message("新家园暂未保存 · "+error_string(result))
 	presenter = session.viewport_state(NetworkManager.local_id)
 	next_goal_check = 0
 	if not saved and not bool(options.get("legacy_fixture",false)):
@@ -268,6 +289,8 @@ func _return() -> bool:
 	world_motion.clear()
 	painter.update_view({},0.0)
 	last_zone = ""
+	ui.current_save = ""
+	hosting_rules.clear()
 	ui.show_title()
 	return true
 
@@ -316,6 +339,7 @@ func _process(delta: float) -> void:
 	if last_zone!=presenter.zone.id:
 		if not last_zone.is_empty():
 			ui.close_panel()
+			_reset_tool()
 			sound.play_cue("travel")
 		last_zone = presenter.zone.id
 	var trip: Dictionary = presenter.self.get("voyage_trip",{})
@@ -341,21 +365,19 @@ func _process(delta: float) -> void:
 	if now>=next_goal_check:
 		next_goal_check = now+180
 		goal_marker = QuestJournal.marker(presenter) if presenter.self.has("held_slot") else FrontierGuide.marker(presenter)
-		if goal_marker.is_empty():
+		if goal_marker.is_empty() and not presenter.zone.has("interior"):
 			goal_marker = VoyageCampaign.marker(presenter)
 		ui.guide_marker = goal_marker
 	var free_cursor: bool = ui.panel.is_empty() and chosen.is_empty()
 	world_guides.update_marks(goal_marker if ui.panel.is_empty() else {},
 		target if free_cursor and not target.is_empty() else {},delta,bool(ui.options.get("reduced_motion",false)))
 	painter.combat_aim = mouse if free_cursor and ui.options.get("aim_preview",true) else Vector2.INF
-	if target.get("kind","")=="portal":
-		_prepare_portal(str(target.get("biome","")))
-	elif target.get("kind","")=="harbor" and not client and presenter.zone.id==ZoneManager.HOME:
+	if target.get("kind","")=="harbor" and not client and presenter.zone.id==ZoneManager.HOME:
 		var chapter: int = int(presenter.get("campaign",{}).get("chapter",0))
 		var next_route: int = clampi(chapter-2,0,VoyageCampaign.ROUTES.size()-1)
 		var destination: String = VoyageCampaign.ROUTES[next_route]
 		if VoyageCampaign.route_open(presenter.campaign,presenter.unlocks,destination):
-			_prepare_portal(destination)
+			_prepare_destination(destination)
 	ui.status(presenter,delta)
 	var tip: String = str(target.get("name",""))
 	if not tip.is_empty(): tip = "E  " + tip
@@ -390,6 +412,12 @@ func _target(p: Vector2,mouse: Vector2) -> Dictionary:
 	var best: Dictionary = {}
 	var score: float = 128.0
 	var max_range: float = 120.0
+	var room: Dictionary = zone.get("interior",{})
+	if not room.is_empty():
+		var exit: Vector2 = WorldMap.array_point(room.exit)
+		if p.distance_to(exit)<62.0:
+			score = -10.0 if p.distance_to(exit)<=36.0 else _target_score(p,mouse,exit)-9.0
+			best = {"pos":exit,"kind":"room_exit","name":"离开内室"}
 	var ground_layer: bool = Input.is_physical_key_pressed(KEY_SHIFT)
 	var marker: Vector2i = IslandLandmark.tile(zone)
 	if marker.x>=0:
@@ -399,22 +427,13 @@ func _target(p: Vector2,mouse: Vector2) -> Dictionary:
 			var aim: Vector2 = Vector2(position.x,clampf(mouse.y,position.y-float(place.size.y),position.y))
 			score = _target_score(p,mouse,aim)+4.0
 			best = {"pos":position,"kind":"landmark","name":"查看 · "+str(place.name)}
-	var sail_routes: bool = presenter.get("campaign",{}).get("active",false)
 	var harbor: Array = zone.get("harbor",[])
-	if sail_routes and harbor.size()==2:
+	if harbor.size()==2:
 		var shore: Vector2 = ZoneManager.center(Vector2i(int(harbor[0]),int(harbor[1])))
 		var distance: float = _target_score(p,mouse,shore)
 		if p.distance_to(shore)<120.0 and distance<score:
 			score = distance
 			best = {"pos":shore,"kind":"harbor","name":"查看航线"}
-	for id: String in ({} if sail_routes else zone.portals):
-		var point: Vector2 = ZoneManager.center(ZoneManager.unkey(id))
-		var distance: float = _target_score(p,mouse,point)
-		if p.distance_to(point)<max_range and distance<score:
-			var biome: Dictionary = ConfigDB.entry("biomes",str(zone.portals[id]))
-			var name: String = str(biome.get("name","返回家园"))
-			best = {"pos":point,"kind":"portal","name":name,"biome":str(zone.portals[id])}
-			score = distance
 	for obj: Dictionary in zone.buildings.values():
 		var spec: Dictionary = ConfigDB.entry("buildings",obj.kind)
 		if spec.is_empty():
@@ -431,7 +450,14 @@ func _target(p: Vector2,mouse: Vector2) -> Dictionary:
 			distance += -48.0 if ground_layer and mouse.distance_to(foot)<23.0 else 7.0
 		var role: String = str(spec.get("kind",""))
 		if reach<max_range and distance<score:
-			best = {"pos":point,"kind":role,"name":BuildingUse.prompt(spec,obj,str(presenter.self.id)),"id":obj.id,"building":true}
+			var label: String = BuildingUse.prompt(spec,obj,str(presenter.self.id))
+			if obj.has("npc_shop"):
+				best = {"pos":point,"kind":"profession","name":"选购 · "+str(presenter.market.get("professions",{}).get(obj.npc_shop,{}).get("title","职业货架")),"id":obj.npc_shop}
+				score = distance
+				continue
+			if zone.id==ZoneManager.HOME and not Interiors.entry_kind(obj).is_empty():
+				label += " · Enter 进屋"
+			best = {"pos":point,"kind":role,"name":label,"id":obj.id,"building":true}
 			score = distance
 	var neighbours: Array = zone.visitors.values()
 	for npc: Dictionary in zone.get("field_visitors",{}).values()+zone.get("settlers",{}).values():
@@ -442,7 +468,11 @@ func _target(p: Vector2,mouse: Vector2) -> Dictionary:
 		if p.distance_to(at)>reach or dist>=score:
 			continue
 		var kind: String = "merchant" if npc.id==RoamingMerchant.ID else ("guard" if role=="guard" and npc.owner==presenter.self.id else ("refugee" if role=="candidate" and npc.owner==presenter.self.id else "settler"))
-		var verb: String = {"merchant":"交易","guard":"警卫","refugee":"交谈","settler":"查看"}[kind]
+		if role=="guild_staff":
+			kind = "guild_staff"
+		elif presenter.market.get("professions",{}).has(str(npc.id)):
+			kind = "profession"
+		var verb: String = {"merchant":"交易","guard":"警卫","refugee":"交谈","settler":"查看","guild_staff":"交谈","profession":"交谈与交易"}[kind]
 		best = {"pos":at,"kind":kind,"name":verb+" · "+str(npc.name),"id":npc.id}
 		score = dist
 	var capital: Dictionary = zone.get("capital",{})
@@ -459,7 +489,7 @@ func _target(p: Vector2,mouse: Vector2) -> Dictionary:
 		var face: Vector2 = Vector2(at.x,clampf(mouse.y,at.y-float(house.height)*.7,at.y))
 		var distance: float = _target_score(p,mouse,face)+8.0
 		if distance<score:
-			best = {"pos":at,"kind":"town_house","name":"查看 · "+str(house.name),"id":house.id}
+			best = {"pos":at,"kind":"town_house","name":"进入 · "+str(house.name),"id":house.id}
 			score = distance
 	if zone.id==ZoneManager.HOME:
 		neighbours.append_array(presenter.market.clerks.values())
@@ -515,7 +545,7 @@ func _target(p: Vector2,mouse: Vector2) -> Dictionary:
 				score = distance
 	return best
 
-func _prepare_portal(biome_id: String) -> void:
+func _prepare_destination(biome_id: String) -> void:
 	var biome: Dictionary = ConfigDB.entry("biomes",biome_id)
 	if biome_id!=ZoneManager.HOME and (biome.is_empty() or biome.unlock_key_item!=null and not presenter.unlocks.has(biome.unlock_key_item)):
 		return
@@ -532,8 +562,7 @@ func _prepare_portal(biome_id: String) -> void:
 	AssetLoader.animation_atlases.request(EncounterMotion.texture_path(str(biome.boss_id),"idle"),0)
 
 func _prepare_landscape(biome: String) -> void:
-	var paths: Dictionary = {"res://assets/sprites/tiles/portal.png":true,
-		"res://assets/sprites/effects/portal_motion.png":true,IslandLandmark.ART+biome+".png":true}
+	var paths: Dictionary = {IslandLandmark.ART+biome+".png":true}
 	if biome==ZoneManager.HOME:
 		paths[WorldArt.HOME_SHELTER_ART] = true
 	var resources: Dictionary = ConfigDB.entry("biomes",biome).get("ore_weights",{})
@@ -558,12 +587,63 @@ func _target_score(p: Vector2,mouse: Vector2,point: Vector2) -> float:
 func _interaction(action: String,args: Dictionary) -> void:
 	if action=="use":
 		_use()
-	elif action=="save":
-		if session.running:
-			ui.message("家园已保存" if session.save()==OK else "保存失败")
+	elif action in ["save","save_as","save_load","save_delete","save_folder"]:
+		_saved_game_action(action,args)
 	else:
 		NetworkManager.act(action,args)
 		sound.play_cue("click")
+
+func _autosave_failed(path: String,status: int) -> void:
+	if session.running and path==session.active_slot:
+		ui.message("自动保存失败 · "+error_string(status))
+
+func _saved_game_action(action: String,args: Dictionary) -> void:
+	if action=="save_folder":
+		var opened: Error = OS.shell_open(SaveManager.directory_path())
+		if opened!=OK:
+			ui.message("请按面板显示的路径打开存档目录")
+		return
+	if client:
+		ui.message("联机世界由房主保存和管理")
+		return
+	var id: String = str(args.get("slot",""))
+	match action:
+		"save","save_as":
+			if not session.running:
+				return
+			var former: String = session.active_slot
+			var title: String = session.slot_title
+			if action=="save_as":
+				session.active_slot = SaveManager.new_slot()
+				session.slot_title = str(args.get("title",title+"的副本")).strip_edges().left(28)
+				if session.slot_title.is_empty():
+					session.slot_title = title+"的副本"
+			var result: Error = session.save()
+			if result!=OK:
+				session.active_slot = former
+				session.slot_title = title
+				ui.message("保存失败 · "+error_string(result))
+				return
+			ui.current_save = SaveManager.slot_id(session.active_slot)
+			ui.open_saves()
+			ui.message("已保存 · "+session.slot_title)
+		"save_load":
+			var settings: Dictionary = args.get("host_options",{}).duplicate()
+			if settings.is_empty() and NetworkManager.host:
+				settings = hosting_rules.duplicate()
+			var as_host: bool = not settings.is_empty()
+			settings.slot = id
+			_start("resume_host" if as_host else "resume",settings)
+		"save_delete":
+			var result: Error = SaveManager.archive_slot(id)
+			if result!=OK:
+				ui.message("删除失败 · "+error_string(result))
+				return
+			if id==ui.current_save and session.running:
+				session.running = false
+				_return()
+			ui.open_saves(args.get("host_options",{}))
+			ui.message("已移至 deleted-saves")
 
 func _use() -> void:
 	if target.is_empty() or not ui.panel.is_empty():
@@ -576,19 +656,20 @@ func _use() -> void:
 	match kind:
 		"board": ui.show_panel("board")
 		"capital": ui.show_panel("board")
-		"merchant","guard","refugee": ui.show_panel(kind,str(target.id))
+		"merchant","guard","refugee","profession": ui.show_panel(kind,str(target.id))
 		"settler":
 			if str(target.id).begins_with("capital:"):
 				NetworkManager.act("npc_chat",{"id":target.id})
 			else:
 				ui.message(str(target.name).trim_prefix("查看 · "))
-		"town_house": NetworkManager.act("interact",{"x":point.x,"y":point.y,"target_id":target.id})
+		"town_house": NetworkManager.act("enter_room",{"id":target.id})
+		"room_exit": NetworkManager.act("exit_room",{})
+		"guild_staff": NetworkManager.act("interior_staff",{"id":target.id})
 		"visitor": ui.show_panel("haggle",target.id)
 		"npc_chat": NetworkManager.act("npc_chat",{"id":target.id})
 		"shelf","storage","station":
 			lock_panel = {"shelf":"shop","storage":"storage","station":"craft"}[kind]
 			NetworkManager.request_lock(target.id)
-		"portal": NetworkManager.act("travel",{"x":point.x,"y":point.y})
 		"harbor": ui.show_panel("sail")
 		"landmark": NetworkManager.act("interact",{"x":point.x,"y":point.y,"target_id":IslandLandmark.TARGET})
 		"gather":
@@ -747,6 +828,11 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.echo:
 		match event.physical_keycode:
 			KEY_E: _use()
+			KEY_ENTER,KEY_KP_ENTER:
+				if presenter.zone.has("interior"):
+					NetworkManager.act("exit_room",{})
+				else:
+					NetworkManager.act("enter_room",{"id":str(target.get("id",""))})
 			KEY_I,KEY_TAB: ui.show_panel("bag")
 			KEY_B: ui.show_panel("build")
 			KEY_M: ui.show_panel("map")

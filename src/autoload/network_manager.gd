@@ -3,7 +3,7 @@ extends Node
 const GAME_PORT: int = 41235
 const DISCOVERY_PORT: int = 41234
 const MAX_PLAYERS: int = 8
-const VERSION: String = "1.16.0"
+const VERSION: String = "1.18.0"
 const SNAPSHOT_CHUNK_SIZE: int = 1160
 const MAX_SNAPSHOT_CHUNKS: int = 128
 
@@ -363,7 +363,7 @@ func _send_view(peer: int,uuid: String) -> void:
 	var lesson: int = int(self_data.get("frontier_lesson",FrontierGuide.COMPLETE))
 	var quick_slots: Array = self_data.get("quick_slots",[])
 	var campaign: Dictionary = view.get("campaign",{})
-	var personal: Dictionary = {"quest_log":self_data.get("quest_log",{}),"mastery":self_data.get("mastery",{}),
+	var personal: Dictionary = {"quest_log":self_data.get("quest_log",{}),"accepted_orders":self_data.get("accepted_orders",{}),"mastery":self_data.get("mastery",{}),
 		"craft_mastery":self_data.get("craft_mastery",{}),"reforge_pity":self_data.get("reforge_pity",{})}
 	var signature: int = hash([self_data.bag,self_data.equipment,self_data.seed,self_data.buffs,self_data.stamina_cap,lesson,quick_slots,market_summary,view.unlocks,view.rules,campaign,personal])
 	if int(known_inventory.get(peer,0))!=signature and (changed_zone or frame_number%3==0):

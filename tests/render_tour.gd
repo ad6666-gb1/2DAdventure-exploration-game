@@ -91,8 +91,8 @@ func _tour() -> void:
 	ui.call("show_panel","haggle","qa_buyer")
 	var paper: Control = ui.get("frame")
 	var portrait: TextureRect = paper.find_child("DialoguePortrait",true,false) as TextureRect
-	if portrait==null or portrait.texture==null or portrait.texture.resource_path!=WorldArt.catalog_path("npcs",{"id":"merchant"}):
-		printerr("FAIL seated dialogue is missing the buyer's full portrait")
+	if portrait==null or portrait.texture!=AvatarArtwork.dialogue_portrait("merchant"):
+		printerr("FAIL seated dialogue does not use the merchant's live actor artwork")
 		quit(1)
 		return
 	await _capture("15-haggle")

@@ -12,8 +12,9 @@
 - **地皮与成长**　认领并扩建家园，招募警卫巡逻。在潮汐城和行商处寻找委托与图纸，制作、重铸和强化装备。
 - **探索与战斗**　资源按地貌分布。生物会巡游、休息与觅食，领主有分阶段招式。玩家可以移动中挥砍或引弓。
 - **局域网合作**　可独自游玩，也可由一位玩家开房，最多 8 人同房。房主保存世界和玩家进度。
+- **家园与街坊**　可在标题和暂停菜单管理多个档位，进入城镇建筑接委托或采购。居民按职业生产并经营自己的货架。
 
-**开发中。** 当前公开版本为 **1.16.0**。新世界最高可选原默认地图面积的 100 倍。[更新记录](CHANGELOG.md)
+**开发中。** 当前公开版本为 **1.18.0**。新世界最高可选原默认地图面积的 100 倍。[更新记录](CHANGELOG.md)
 
 ### 下载与开发
 
@@ -21,6 +22,7 @@
 - **运行源码**　用 [Godot 4.7.2 Standard](https://godotengine.org/download/archive/4.7.2-stable/) 导入 `project.godot`，等待资源导入，按 **F5**。运行游戏无需 Python。
 - **快捷键**　WASD 移动，Shift 奔跑，E 互动，B 建造，I 行囊，M 海图，F1 查看任务。1.16 版按 1–5 选择手持物品，Q 使用，F2 管理地皮。左键轻击，右键重击，空格翻滚。[完整玩家手册](docs/玩家手册.md)
 - **验证与发布**　查看[开发与发布说明](docs/DEVELOPMENT.md)，其中有 Windows 导出、无头测试和八人局域网测试命令。
+- **美术与界面**　查看[美术与前端交接](docs/美术与前端交接.md)和[美术资源清单](docs/美术资源清单.csv)。
 
 ## English
 
@@ -30,8 +32,9 @@
 - **Grow a homestead.** Claim and expand a plot, recruit guards, find commissions and blueprints in Tidemark, and craft, reforge, and upgrade your gear.
 - **Explore and fight.** Terrain shapes where resources appear. Wildlife patrols, rests, and forages. Bosses change tactics between phases, and players can swing a weapon or draw a bow while moving.
 - **Play solo or over LAN.** A player can host a room for up to eight people. The host saves the world and player progress.
+- **Manage worlds and visit the town.** Switch between save slots from the title or pause menu, enter town buildings for commissions and supplies, and buy goods that residents produce and stock.
 
-**In active development.** The current public version is **1.16.0**. New worlds can be up to 100 times the previous default map area. [Changelog](CHANGELOG.md)
+**In active development.** The current public version is **1.18.0**. New worlds can be up to 100 times the previous default map area. [Changelog](CHANGELOG.md)
 
 ### Download and development
 
@@ -39,6 +42,7 @@
 - **Run from source.** Import `project.godot` in [Godot 4.7.2 Standard](https://godotengine.org/download/archive/4.7.2-stable/), let the editor import assets, and press **F5**. Python is optional for packaging and art tools.
 - **Controls.** WASD to move, Shift to run, E to interact, B to build, I for inventory, M for the chart, and F1 for quests. In 1.16, press 1–5 to hold a quick-slot item, Q to use it, and F2 to manage your homestead. Left-click to attack, right-click for a heavy attack, and Space to dodge.
 - **Build and test.** See the [development and release guide](docs/DEVELOPMENT.md) for the Windows export, headless test suite, and eight-player LAN checks.
+- **Art and UI.** See the [art and UI handoff](docs/美术与前端交接.md) and the [asset inventory](docs/美术资源清单.csv).
 
 ![主角边跑边引弓 / Drawing a bow while running](docs/media/running-bow.png)
 

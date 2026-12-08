@@ -6,6 +6,7 @@ uniform sampler2D materials : source_color, filter_linear, repeat_disable;
 uniform vec2 dimensions = vec2(1.0);
 uniform vec2 map_origin = vec2(0.0);
 uniform int biome = 0;
+uniform bool interior = false;
 varying vec2 world;
 
 void vertex() {
@@ -32,6 +33,9 @@ float pigment(vec2 at) {
 }
 
 vec3 ground(int kind, vec2 at, float wash) {
+	if (interior && kind == 5) {
+		return vec3(0.105, 0.088, 0.075) + wash * 0.008;
+	}
 	float period = 133.0;
 	int selected = biome;
 	if (kind == 1 || kind == 8) {
@@ -87,6 +91,9 @@ vec3 ground(int kind, vec2 at, float wash) {
 	} else if (kind == 10) {
 		painted = painted * vec3(0.68, 0.67, 0.69);
 	}
+	if (interior && (kind == 2 || kind == 9)) {
+		painted = mix(painted,vec3(0.51,0.44,0.37),0.26);
+	}
 	return painted + wash * (kind == 5 ? 0.026 : 0.039);
 }
 
@@ -114,7 +121,7 @@ void fragment() {
 		color = mix(mix(color, right, blend.x), mix(bottom, corner, blend.x), blend.y);
 		vec4 water = vec4(float(a == 5), float(b == 5), float(c == 5), float(d == 5));
 		float wet = mix(mix(water.x, water.y, blend.x), mix(water.z, water.w, blend.x), blend.y);
-		if (wet > 0.01 && wet < 0.99) {
+		if (!interior && wet > 0.01 && wet < 0.99) {
 			float wash_up = smoothstep(0.05, 0.45, wet) * (1.0 - smoothstep(0.45, 0.90, wet));
 			color = mix(color, swatch(8, world * 0.011), wash_up * (biome == 5 ? 0.21 : 0.39));
 			float pace = sin((world.x + world.y) * 0.094 - TIME * 1.92);

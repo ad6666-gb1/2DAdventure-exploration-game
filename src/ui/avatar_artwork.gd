@@ -20,6 +20,7 @@ static var order: Array[String] = []
 static var landmarks: Dictionary = {}
 static var fittings: Dictionary = {}
 static var head_bounds: Dictionary = {}
+static var portraits: Dictionary = {}
 
 static func motion_actor(data: Dictionary, person: String) -> String:
 	return person if not person.is_empty() else "%d_%d" % [int(data.outfit),int(data.hair)]
@@ -63,6 +64,21 @@ static func figure(data: Dictionary, direction: int, person: String) -> Texture2
 	if order.size()>CACHE_LIMIT:
 		palettes.erase(order.pop_front())
 	return texture
+
+static func dialogue_portrait(person: String) -> Texture2D:
+	if portraits.has(person):
+		return portraits[person]
+	var style: Dictionary = AvatarArt.npc_style(person)
+	var identity: String = person if AvatarArt.ISLANDERS.has(person) else ""
+	var master: Texture2D = figure(style,0,identity)
+	if master==null:
+		return null
+	var bust: AtlasTexture = AtlasTexture.new()
+	bust.atlas = master
+	bust.region = Rect2(0,0,master.get_width(),roundf(float(master.get_height())*.65))
+	bust.filter_clip = true
+	portraits[person] = bust
+	return bust
 
 static func custom_motion_cel(data: Dictionary, image: Image, mask: Image, direction: int, authored: Dictionary) -> Image:
 	var fit: Dictionary = motion_fitting(data,direction,authored,image)

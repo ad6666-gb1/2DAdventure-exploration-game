@@ -12,6 +12,8 @@ func _initialize() -> void:
 func _test() -> void:
 	var catalog: Node = root.get_node("ConfigDB")
 	var assets: Node = root.get_node("AssetLoader")
+	for id: String in ["doorway","profession-sign"]:
+		required[SPRITES+"tiles/interiors/"+id+".png"] = 1
 	for table: String in ["items","buildings","enemies","crops","npcs"]:
 		for entry: Dictionary in catalog.call("rows",table):
 			if table=="npcs" and entry.type=="order":
@@ -33,6 +35,10 @@ func _test() -> void:
 						required[WorldArt.field_sprite(entry,portion)] = 6 if entry.husbandry else 1
 				"npcs":
 					_require_drawings(entry.id)
+					var crop: AtlasTexture = AvatarArtwork.dialogue_portrait(entry.id) as AtlasTexture
+					if crop==null or crop.atlas.resource_path!=AvatarArtwork.MASTER+"%s_0.png" % entry.id or crop.region.size.x!=float(crop.atlas.get_width()):
+						_fail("dialogue and gameplay must use the same model for "+str(entry.id))
+						return
 					if not _check_islander_stance(entry.id):
 						return
 					for direction: int in range(3):

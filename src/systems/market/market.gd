@@ -25,6 +25,7 @@ var life: RefCounted = IslandLife.new()
 var stocked_shelves: int = 0
 var progress_cache: Dictionary = {}
 var declined_offers: Dictionary = {}
+var spending_limits: bool = false
 
 func _init(config: WorldRulesConfig, generator: RandomNumberGenerator) -> void:
 	rules = config
@@ -68,7 +69,22 @@ static func favored(item: Dictionary,demand: Array) -> bool:
 	return false
 
 func allowed(building: Dictionary, player: Dictionary) -> bool:
+	if building.has("npc_shop"):
+		return false
 	return shared() or str(building.owner).is_empty() and ConfigDB.entry("buildings",building.kind).get("kind") not in ["shelf","storage","counter"] or building.owner == player.id
+
+func daily_budget(kind: String,day: int) -> int:
+	var record: Dictionary = data.get("npc_spending",{}).get(kind,{})
+	var spent: int = int(record.get("gold",0)) if int(record.get("day",0))==day else 0
+	var influence: int = clampi(int(data.get("influence",0)),0,140)
+	return maxi(0,22+influence*2-spent)
+
+func record_spending(kind: String,amount: int,day: int) -> void:
+	if not data.has("npc_spending"):
+		data.npc_spending = {}
+	var record: Dictionary = data.npc_spending.get(kind,{})
+	var spent: int = int(record.get("gold",0)) if int(record.get("day",0))==day else 0
+	data.npc_spending[kind] = {"gold":spent+amount,"day":day}
 
 func plot_at(point: Vector2) -> String:
 	return Construction.plot_at(data.plots,point)
@@ -159,8 +175,9 @@ static func _plot_error(home: Dictionary, player: Dictionary, rect: Rect2, plots
 			var key: String = ZoneManager.key(cell)
 			if not Construction.bounds(home,cell) or WorldMap.surface(home,cell) in ["water","hazard"]:
 				return "地皮必须建在完整的安全陆地上"
-			if home.get("portals",{}).has(key) or home.get("dock_tiles",{}).has(key) or home.get("town_reserved",{}).has(key) or IslandLandmark.reserves(home,cell):
-				return "请留出主城、路标和码头用地"
+			var reserved: String = Construction.public_ground_error(home,cell)
+			if not reserved.is_empty():
+				return reserved
 			var building: Dictionary = Construction.at(home,cell,true)
 			if not building.is_empty() and str(building.owner)!=str(player.id):
 				return "地皮范围内有公共或他人的设施"
@@ -404,6 +421,7 @@ func complete_order(player: Dictionary, id: String) -> String:
 func tick(home: Dictionary, players: Dictionary, delta: float) -> void:
 	var minute: int = TimeManager.minute_of_day()
 	is_frontier = IslandLife.purposeful(home)
+	spending_limits = bool(home.get("expansion_enabled",false))
 	var active: bool = minute>=(360 if is_frontier else 420) and minute<1260
 	market_time += delta
 	if market_time>=next_market_review:
@@ -484,11 +502,14 @@ func _create_customer(home: Dictionary) -> void:
 	var present: Dictionary = {}
 	for resident: Dictionary in home.visitors.values():
 		present[resident.kind] = true
-	var options: Array = ConfigDB.rows("npcs").filter(func(x: Dictionary) -> bool: return x.type=="customer" and not present.has(x.id))
+	var options: Array = ConfigDB.rows("npcs").filter(func(x: Dictionary) -> bool:
+		return x.type=="customer" and not present.has(x.id) and (not spending_limits or daily_budget(x.id,TimeManager.day)>0))
 	if options.is_empty():
 		return
 	var model: Dictionary = options[rng.randi_range(0,options.size()-1)]
 	var budget: int = rng.randi_range(int(model.budget_range[0]),int(model.budget_range[1]))
+	if spending_limits:
+		budget = mini(budget,daily_budget(str(model.id),TimeManager.day))
 	var selected: Dictionary = {}
 	var key: String = ""
 	var best: float = -INF
@@ -764,11 +785,14 @@ func _sale(customer: Dictionary, shelf: Dictionary, players: Dictionary) -> Stri
 	var bonus: float = float(customer.get("agreed_bonus",0.0)) if terms_still_valid else 0.0
 	var profile: Dictionary = _buyer_profile(model,row,int(customer.budget),bonus)
 	var approved_legacy: bool = terms_still_valid and bool(customer.get("legacy_terms",false))
-	var reason: String = _reason(amount,int(customer.budget),amount if approved_legacy else int(profile.fair))
+	var remaining: int = mini(int(customer.budget),daily_budget(str(customer.kind),TimeManager.day)) if spending_limits else int(customer.budget)
+	var reason: String = _reason(amount,remaining,amount if approved_legacy else int(profile.fair))
 	if not reason.is_empty():
 		return _decline(customer,shelf,reason)
 	var item: Dictionary = ConfigDB.entry("items",row.id)
 	Inventory.remove(shelf.goods,key,1)
+	if spending_limits:
+		record_spending(str(customer.kind),amount,TimeManager.day)
 	wallet.gold = int(wallet.gold)+amount
 	wallet.reputation = float(wallet.reputation)+0.12
 	var daily: Dictionary = data.history.get(item.category,{})

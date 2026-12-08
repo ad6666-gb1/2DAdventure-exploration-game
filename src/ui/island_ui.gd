@@ -23,6 +23,8 @@ const INK: Color = IslandTheme.INK
 const MUTED: Color = IslandTheme.SOFT_INK
 const TEAL: Color = IslandTheme.TEAL
 const RED: Color = IslandTheme.DANGER
+const RADIUS_SOFT: int = IslandTheme.RADIUS_SOFT
+const RADIUS: int = IslandTheme.RADIUS
 const BUYER_LINES: Dictionary = {
 	"farmer":"我得在回田里前买齐东西。这件还不错。",
 	"merchant":"我走过好几座港口。这一件有它的分量。",
@@ -110,6 +112,8 @@ var ip_field: LineEdit
 var discovery_field: SpinBox
 var game_port: SpinBox
 var save_available: bool = false
+var current_save: String = ""
+var world_name_field: LineEdit
 var lobby_rooms: VBoxContainer
 var last_map: Control
 var haggle_timer: Label
@@ -185,7 +189,7 @@ func _anchor_panel(parent: Control,anchor: Vector2,offsets: Rect2,style: StyleBo
 
 func _card(parent: Control,fill: Color=IslandTheme.LIGHT) -> PanelContainer:
 	var box: PanelContainer = PanelContainer.new()
-	box.add_theme_stylebox_override("panel",IslandTheme.box(fill,Color("#9d8b71"),1,7,10))
+	box.add_theme_stylebox_override("panel",IslandTheme.lifted(fill,IslandTheme.LINE_STRONG,2,RADIUS,11,3.0))
 	parent.add_child(box)
 	return box
 
@@ -215,6 +219,11 @@ func _texture(path: String,width: int,height: int) -> TextureRect:
 	icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	icon.custom_minimum_size = Vector2(width,height)
 	return icon
+
+func _canonical_portrait(person: String,width: int,height: int) -> TextureRect:
+	var image: TextureRect = _texture("",width,height)
+	image.texture = AvatarArtwork.dialogue_portrait(person)
+	return image
 
 func _icon(row: Dictionary,size: int=40) -> TextureRect:
 	var icon: TextureRect = _texture("",size,size)
@@ -256,7 +265,7 @@ func _build_title() -> void:
 	menu_heading.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	box.add_child(menu_heading)
 	_line(box)
-	resume_button = _button("继续家园",func() -> void: start_requested.emit("resume",{}),45,true)
+	resume_button = _button("存档管理 / 继续家园",func() -> void: open_saves(),45,true)
 	box.add_child(resume_button)
 	box.add_child(_button("开垦新家园",func() -> void: open_setup("solo"),43))
 	box.add_child(_button("创建局域网房间",func() -> void: open_setup("host"),43))
@@ -282,8 +291,7 @@ func show_title() -> void:
 	mode = "menu"
 	title_canvas.show()
 	hud.hide()
-	save_available = FileAccess.file_exists(SaveManager.DEFAULT_SLOT)
-	resume_button.disabled = not save_available
+	save_available = not SaveManager.slots().is_empty()
 
 func show_world() -> void:
 	_close(false)
@@ -314,79 +322,86 @@ func _build_hud() -> void:
 	hud.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	hud.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	root.add_child(hud)
-	var badge: PanelContainer = _anchor_panel(hud,Vector2(1,0),Rect2(-223,19,204,86),IslandTheme.box(IslandTheme.PAPER,INK,2,8,10))
+	var badge: PanelContainer = _anchor_panel(hud,Vector2(1,0),Rect2(-236,18,218,92),IslandTheme.lifted(IslandTheme.PAPER,IslandTheme.LINE_STRONG,2,9,13,5.0))
 	badge.name = "TimeAndGold"
-	var time: VBoxContainer = _stack(badge,3)
-	var day: HBoxContainer = _strip(time,6)
-	day.add_child(_texture("res://assets/sprites/ui/clock.png",19,21))
+	var time: VBoxContainer = _stack(badge,5)
+	var day: HBoxContainer = _strip(time,8)
+	day.add_child(_texture("res://assets/sprites/ui/clock.png",20,22))
 	clock_label = _label("",17)
 	day.add_child(clock_label)
-	var coins: HBoxContainer = _strip(time,6)
-	coins.add_child(_texture("res://assets/sprites/ui/coin.png",19,21))
-	wallet_label = _label("",18,Color("#765034"))
+	var coins: HBoxContainer = _strip(time,8)
+	coins.add_child(_texture("res://assets/sprites/ui/coin.png",20,22))
+	wallet_label = _label("",19,IslandTheme.GOLD)
+	wallet_label.add_theme_font_override("font",IslandTheme.bold())
 	coins.add_child(wallet_label)
 	fps_label = _label("",13,TEAL)
 	time.add_child(fps_label)
 	fps_label.hide()
-	var place: PanelContainer = _anchor_panel(hud,Vector2.ZERO,Rect2(19,19,154,33),IslandTheme.box(Color("#c7bc9eed"),INK,1,5,7))
+	var place: PanelContainer = _anchor_panel(hud,Vector2.ZERO,Rect2(18,18,158,36),IslandTheme.lifted(Color("#cfc4a8f2"),IslandTheme.LINE_STRONG,1,RADIUS_SOFT,9,3.0))
 	place.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	location_label = _label("",15)
+	location_label = _label("",16)
+	location_label.add_theme_font_override("font",IslandTheme.bold())
 	place.add_child(location_label)
-	guide_card = _anchor_panel(hud,Vector2.ZERO,Rect2(19,62,321,155),IslandTheme.box(IslandTheme.PAPER,Color("#7b663b"),2,7,10))
+	guide_card = _anchor_panel(hud,Vector2.ZERO,Rect2(18,64,330,158),IslandTheme.lifted(IslandTheme.PAPER,IslandTheme.LINE_STRONG,2,8,13,5.0))
 	guide_card.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var guide: VBoxContainer = _stack(guide_card,4)
-	guide_heading = _label("",16,TEAL)
+	var guide: VBoxContainer = _stack(guide_card,6)
+	guide_heading = _label("",17,TEAL,true)
+	guide_heading.add_theme_font_override("font",IslandTheme.bold())
 	guide_hint = _label("",14,INK,true)
-	guide_direction = _label("",14,Color("#775837"),true)
+	guide_direction = _label("",14,IslandTheme.GOLD,true)
 	guide.add_child(guide_heading)
 	guide.add_child(guide_hint)
 	guide.add_child(guide_direction)
-	guide_attention = _button("任务手册  F1",show_panel.bind("guide"),29)
+	guide_attention = _button("任务手册  F1",show_panel.bind("guide"),30)
 	guide_attention.focus_mode = Control.FOCUS_NONE
 	guide.add_child(guide_attention)
 	guide_card.hide()
-	var meters: PanelContainer = _anchor_panel(hud,Vector2(1,1),Rect2(-174,-133,155,113),IslandTheme.box(Color("#c9bca1f2"),INK,2,7,8))
+	var meters: PanelContainer = _anchor_panel(hud,Vector2(1,1),Rect2(-186,-141,168,123),IslandTheme.lifted(Color("#cfc2a6f5"),IslandTheme.LINE_STRONG,2,8,10,5.0))
 	meters.name = "Vitals"
-	var body: VBoxContainer = _stack(meters,6)
-	hp_meter = _meter(body,"生命","health",Color("#ad695e"))
-	stamina_meter = _meter(body,"体力","stamina",Color("#749577"))
-	food_meter = _meter(body,"饥饿","hunger",Color("#bd984f"))
-	var hotbar: PanelContainer = _anchor_panel(hud,Vector2(0.5,1),Rect2(-242,-95,484,75),IslandTheme.brush("sand",7))
+	var body: VBoxContainer = _stack(meters,8)
+	hp_meter = _meter(body,"生命","health",Color("#b0625a"))
+	stamina_meter = _meter(body,"体力","stamina",Color("#5f8f6c"))
+	food_meter = _meter(body,"饥饿","hunger",Color("#c0903c"))
+	var hotbar: PanelContainer = _anchor_panel(hud,Vector2(0.5,1),Rect2(-246,-97,492,79),IslandTheme.lifted(IslandTheme.SAND,IslandTheme.LINE_STRONG,2,9,7,5.0))
 	hotbar.name = "QuickBar"
 	var line: HBoxContainer = _strip(hotbar,5)
 	line.alignment = BoxContainer.ALIGNMENT_CENTER
 	for entry: Array in CHORES:
 		var action: String = entry[2]
-		var button: Button = _button("",_quick_action.bind(action),49)
-		button.custom_minimum_size.x = 51
+		var button: Button = _button("",_quick_action.bind(action),52)
+		button.custom_minimum_size.x = 53
 		button.tooltip_text = "%s  %s" % [entry[0],entry[1]]
 		button.focus_mode = Control.FOCUS_NONE
 		line.add_child(button)
-		var visible_icon: TextureRect = _texture("res://assets/sprites/ui/%s.png" % entry[3],31,32)
-		visible_icon.position = Vector2(10,6)
+		var visible_icon: TextureRect = _texture("res://assets/sprites/ui/%s.png" % entry[3],32,33)
+		visible_icon.position = Vector2(11,7)
 		button.add_child(visible_icon)
-		var key: Label = _label(str(entry[0]),12,MUTED)
-		key.position = Vector2(5,1)
+		var key: Label = _label(str(entry[0]),11,TEAL)
+		key.add_theme_font_override("font",IslandTheme.bold())
+		key.position = Vector2(5,2)
 		button.add_child(key)
 		var caption: Label = _label(str(entry[1]),12,INK)
-		caption.position = Vector2(13,38)
+		caption.position = Vector2(0,39)
+		caption.custom_minimum_size.x = 53
+		caption.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		button.add_child(caption)
 		tool_buttons[action] = button
-	var belt: PanelContainer = _anchor_panel(hud,Vector2(0.5,1),Rect2(-167,-156,334,56),IslandTheme.brush("sand",6))
+	var belt: PanelContainer = _anchor_panel(hud,Vector2(0.5,1),Rect2(-170,-160,340,58),IslandTheme.lifted(IslandTheme.SAND,IslandTheme.LINE_STRONG,2,9,6,5.0))
 	belt.name = "ItemSlots"
 	var item_row: HBoxContainer = _strip(belt,4)
 	item_row.alignment = BoxContainer.ALIGNMENT_CENTER
 	for index: int in range(5):
-		var button: Button = _button("",func() -> void: quick_selected.emit(index),43)
+		var button: Button = _button("",func() -> void: quick_selected.emit(index),45)
 		button.focus_mode = Control.FOCUS_NONE
-		button.custom_minimum_size.x = 58
+		button.custom_minimum_size.x = 60
 		item_row.add_child(button)
 		quick_buttons.append(button)
-		var key: Label = _label(str(index+1),14,INK)
-		key.position = Vector2(4,1)
+		var key: Label = _label(str(index+1),12,TEAL)
+		key.add_theme_font_override("font",IslandTheme.bold())
+		key.position = Vector2(5,2)
 		button.add_child(key)
 		var icon: TextureRect = TextureRect.new()
-		icon.position = Vector2(15,2)
+		icon.position = Vector2(16,3)
 		icon.size = Vector2(33,37)
 		icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
@@ -394,17 +409,20 @@ func _build_hud() -> void:
 		button.add_child(icon)
 		quick_icons.append(icon)
 		var count: Label = _label("",12,INK)
-		count.position = Vector2(42,25)
+		count.add_theme_font_override("font",IslandTheme.bold())
+		count.position = Vector2(0,28)
+		count.custom_minimum_size.x = 56
+		count.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 		button.add_child(count)
 		quick_counts.append(count)
-	var menu: Button = _button("菜单  Esc",show_panel.bind("pause"),32)
+	var menu: Button = _button("菜单  Esc",show_panel.bind("pause"),33)
 	menu.focus_mode = Control.FOCUS_NONE
-	var menu_host: PanelContainer = _anchor_panel(hud,Vector2(0,1),Rect2(19,-64,107,40),IslandTheme.box(IslandTheme.PAPER,INK,1,7,3))
+	var menu_host: PanelContainer = _anchor_panel(hud,Vector2(0,1),Rect2(18,-66,112,42),IslandTheme.lifted(IslandTheme.PAPER,IslandTheme.LINE_STRONG,1,8,3,4.0))
 	menu_host.add_child(menu)
-	hint_label = _floating_label(-205,-180,18,Color("#e3d7ba"),true)
-	action_label = _floating_label(-180,-157,14,Color("#d9d1ad"),true)
-	notice = _floating_label(29,59,17,Color("#e7d3a5"),false)
-	state_bar = _floating_label(61,88,17,Color("#ead0a8"),false)
+	hint_label = _floating_label(-208,-182,19,Color("#eee2c6"),true)
+	action_label = _floating_label(-182,-158,14,Color("#e2d9b8"),true)
+	notice = _floating_label(30,60,18,Color("#f1dfb4"),false)
+	state_bar = _floating_label(62,90,18,Color("#f0d6ae"),false)
 
 func _floating_label(top: float,bottom: float,size: int,color: Color,lower: bool) -> Label:
 	var label: Label = _label("",size,color)
@@ -417,21 +435,26 @@ func _floating_label(top: float,bottom: float,size: int,color: Color,lower: bool
 	label.offset_top = top
 	label.offset_bottom = bottom
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	label.add_theme_color_override("font_outline_color",INK)
-	label.add_theme_constant_override("outline_size",5)
+	label.add_theme_color_override("font_outline_color",Color("#1c1d18"))
+	label.add_theme_constant_override("outline_size",6)
+	label.add_theme_color_override("font_shadow_color",Color(0,0,0,0.45))
+	label.add_theme_constant_override("shadow_offset_x",0)
+	label.add_theme_constant_override("shadow_offset_y",2)
+	label.add_theme_font_override("font",IslandTheme.bold())
 	hud.add_child(label)
 	return label
 
 func _meter(row_parent: VBoxContainer,text: String,icon: String,color: Color) -> ProgressBar:
-	var row: HBoxContainer = _strip(row_parent,5)
-	row.add_child(_texture("res://assets/sprites/ui/%s.png" % icon,17,17))
-	row.add_child(_label(text,13))
+	var row: HBoxContainer = _strip(row_parent,7)
+	row.add_child(_texture("res://assets/sprites/ui/%s.png" % icon,19,19))
+	row.add_child(_label(text,14))
 	var meter: ProgressBar = ProgressBar.new()
 	meter.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	meter.custom_minimum_size = Vector2(70,11)
+	meter.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	meter.custom_minimum_size = Vector2(74,13)
 	meter.show_percentage = false
-	meter.add_theme_stylebox_override("background",IslandTheme.box(Color("#a5967d"),Color("#74654e"),1,3,0))
-	meter.add_theme_stylebox_override("fill",IslandTheme.box(color,color.darkened(0.22),1,3,0))
+	meter.add_theme_stylebox_override("background",IslandTheme.box(Color("#9c8d74"),Color("#6e5f49"),1,4,0))
+	meter.add_theme_stylebox_override("fill",IslandTheme.box(color,color.darkened(0.28),1,4,0))
 	row.add_child(meter)
 	return meter
 
@@ -445,25 +468,23 @@ func _quick_action(action: String) -> void:
 
 func set_active_tool(action: String) -> void:
 	for id: String in tool_buttons:
-		var slot: Button = tool_buttons[id]
-		if id==action:
-			slot.add_theme_stylebox_override("normal",IslandTheme.box(IslandTheme.SAGE,TEAL,2,6,4))
-		else:
-			slot.remove_theme_stylebox_override("normal")
+		_selection_style(tool_buttons[id],id==action)
 
 func hints(text: String,tool: String) -> void:
 	hint_label.text = text
 	action_label.text = tool
 
 func select_quick(index: int) -> void:
+	if index==active_quick:
+		return
 	active_quick = index
 	for i: int in range(quick_buttons.size()):
 		_selection_style(quick_buttons[i],i==index)
 
 func _selection_style(button: Button,enabled: bool) -> void:
-	for state: String in ["normal","hover","pressed"]:
+	for state: String in ["normal","hover","pressed","hover_pressed"]:
 		if enabled:
-			button.add_theme_stylebox_override(state,IslandTheme.box(Color("#b9c5a6"),Color("#426453"),3,6,3))
+			button.add_theme_stylebox_override(state,IslandTheme.selection())
 		else:
 			button.remove_theme_stylebox_override(state)
 
@@ -517,7 +538,7 @@ func status(state: Dictionary,delta: float) -> void:
 	wallet_label.tooltip_text = "声望 %.1f · %d 位旅人" % [state.market.reputation,state.online_count]
 	if settlement:
 		wallet_label.tooltip_text += "\n岛上访客 %d / %d" % [state.zone.visitors.size(),int(state.market.get("visitor_cap",0))]
-	location_label.text = str(ConfigDB.entry("biomes",str(state.zone.biome)).get("name","灰帆岛"))
+	location_label.text = str(state.zone.get("interior",{}).get("title",ConfigDB.entry("biomes",str(state.zone.biome)).get("name","灰帆岛")))
 	var p: Dictionary = state.self
 	_refresh_quick_slots(p)
 	if p.has("held_slot") and active_quick!=int(p.held_slot):
@@ -567,8 +588,8 @@ func status(state: Dictionary,delta: float) -> void:
 		if revision!=journal_signature:
 			journal_signature = revision
 			_refresh_journal()
-	if panel in ["merchant","homestead","guard","refugee"] and is_instance_valid(service_rows):
-		var updates: int = hash([panel,state.self.bag,state.market.gold,state.market.plots,state.zone.get("field_visitors",{}).get(context,{}).get("offers",[]),state.zone.get("field_visitors",{}).get(context,{}).get("equipment",{}),state.zone.get("field_visitors",{}).keys()])
+	if panel in ["merchant","homestead","guard","refugee","profession"] and is_instance_valid(service_rows):
+		var updates: int = hash([panel,state.self.bag,state.market.gold,state.market.plots,state.zone.get("field_visitors",{}).get(context,{}).get("offers",[]),state.zone.get("field_visitors",{}).get(context,{}).get("equipment",{}),state.zone.get("field_visitors",{}).keys(),state.market.get("professions",{}).get(context,{})])
 		if service_signature!=updates:
 			service_signature = updates
 			_refresh_service()
@@ -587,7 +608,7 @@ func status(state: Dictionary,delta: float) -> void:
 	if panel in ["shop","storage","craft","board","bag","build"]:
 		var stock_revision: int = hash([item.get("goods",{}),item.get("storage",{}),item.get("prices",{}),item.get("ask_prices",{}),state.clock.day])
 		var ledger_revision: int = hash([state.market.ledger,state.market.get("shop_reports",[])]) if panel=="board" and section=="ledger" else 0
-		var fingerprint: int = hash([p.bag,p.get("equipment",{}),p.get("quick_slots",[]),stock_revision,item.get("job",{}).get("seconds",0)==0,state.market.gold,state.market.orders,state.market.get("order_progress",{}),state.market.get("demand",[]),state.unlocks,route_story.get("chapter",0),ledger_revision])
+		var fingerprint: int = hash([p.bag,p.get("equipment",{}),p.get("quick_slots",[]),stock_revision,item.get("job",{}).get("seconds",0)==0,state.market.gold,state.market.orders,state.market.get("order_progress",{}),state.market.get("demand",[]),state.unlocks,route_story.get("chapter",0),ledger_revision,p.get("accepted_orders",{}),state.clock.day])
 		if fingerprint!=signature:
 			signature = fingerprint
 			_refresh_rows()
@@ -640,26 +661,30 @@ func _modal(title: String,width: int,height: int,bottom: bool=false) -> VBoxCont
 	modal.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	root.add_child(modal)
 	var fade: ColorRect = ColorRect.new()
-	fade.color = Color(0.13,0.17,0.13,0.39 if bottom else 0.58)
+	fade.color = Color(0.10,0.14,0.11,0.44 if bottom else 0.62)
 	fade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	fade.mouse_filter = Control.MOUSE_FILTER_STOP
 	modal.add_child(fade)
-	var area: Rect2 = Rect2(-float(width)*0.5,-height-31,width,height) if bottom else Rect2(-float(width)*0.5,-float(height)*0.5,width,height)
-	frame = _anchor_panel(modal,Vector2(0.5,1.0 if bottom else 0.5),area,IslandTheme.frame())
+	frame = PanelContainer.new()
 	frame.name = "PaperFrame"
+	frame.add_theme_stylebox_override("panel",IslandTheme.frame())
+	modal.add_child(frame)
+	var fit: Callable = _fit_modal.bind(frame,Vector2(width,height),bottom)
+	modal.resized.connect(fit)
+	frame.minimum_size_changed.connect(fit)
 	var shell: VBoxContainer = _stack(frame,8)
 	var banner: PanelContainer = PanelContainer.new()
 	banner.add_theme_stylebox_override("panel",IslandTheme.brush("mint",13))
 	shell.add_child(banner)
 	var heading: HBoxContainer = _strip(banner)
-	var header: Label = _label(title,29)
+	var header: Label = _label(title,28)
+	header.add_theme_font_override("font",IslandTheme.bold())
 	header.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	heading.add_child(header)
 	var close: Button = _button("关闭  Esc",close_panel,34)
 	close.custom_minimum_size.x = 101
 	heading.add_child(close)
 	close.visible = panel!="sailing"
-	_line(shell)
 	content = _stack(shell,9)
 	content.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_line(shell)
@@ -668,7 +693,23 @@ func _modal(title: String,width: int,height: int,bottom: bool=false) -> VBoxCont
 	modal_status.custom_minimum_size.y = 28
 	modal_status.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	footer.add_child(modal_status)
+	fit.call()
+	if not options.reduced_motion:
+		frame.modulate.a = 0.0
+		create_tween().bind_node(frame).tween_property(frame,"modulate:a",1.0,0.11)
 	return content
+
+func _fit_modal(paper: PanelContainer,preferred: Vector2,bottom: bool) -> void:
+	if paper!=frame:
+		return
+	var canvas: Vector2 = modal.size
+	var available: Vector2 = (canvas-Vector2(36.0,52.0 if bottom else 36.0)).max(Vector2.ONE)
+	paper.size = preferred.min(available).max(paper.get_combined_minimum_size())
+	# Rigid columns keep their minimum widths. Scale only if their layout would overflow.
+	var factor: float = minf(1.0,minf(available.x/paper.size.x,available.y/paper.size.y))
+	paper.scale = Vector2.ONE*factor
+	var space: Vector2 = canvas-paper.size*factor
+	paper.position = Vector2(space.x*0.5,space.y-31.0 if bottom else space.y*0.5)
 
 func _emit(action: String,args: Dictionary) -> void:
 	interaction.emit(action,args)
@@ -720,6 +761,7 @@ func open_setup(new_mode: String) -> void:
 	var identity: VBoxContainer = _stack(identity_card,9)
 	identity.add_child(_label("旅人",22,TEAL))
 	name_field = _field(identity,"旅人昵称","岛主")
+	world_name_field = _field(identity,"家园名称","灰帆岛")
 	if new_mode=="host":
 		room_field = _field(identity,"房间名称","灰帆岛")
 		game_port = _number(identity,"游戏端口",41235,1024,65535)
@@ -745,12 +787,11 @@ func open_setup(new_mode: String) -> void:
 	rules_fields.economy_mode = _option(settings,"经济模式",["共享金库","独立店铺"],0)
 	rules_fields.max_shops_per_player = _option(settings,"每人最多地皮",["1","3","不限"],0)
 	rules_fields.death_penalty = _option(settings,"死亡惩罚",["无惩罚","扣除 10% 金币","掉落未绑定物品","倒地待救"],3)
-	rules_fields.dungeon_reset_days = _option(settings,"副本重置间隔",["1 天","3 天","7 天","仅手动"],1)
+	rules_fields.dungeon_reset_days = _option(settings,"探索区刷新间隔",["1 天","3 天","7 天","仅手动"],1)
 	rules_fields.loot_ownership = _option(settings,"怪物掉落",["公共拾取","个人掉落"],1)
-	if save_available:
-		modal_status.text = "创建新世界时，现有家园另存为备份。"
+	modal_status.text = "新家园使用独立存档"
 	if new_mode=="host" and save_available:
-		footer.add_child(_button("用已有家园开房",func() -> void: start_requested.emit("resume_host",_setup_values()),40))
+		footer.add_child(_button("用已有家园开房",func() -> void: open_saves(_setup_values()),40))
 	footer.add_child(_button("登岛",func() -> void: start_requested.emit(setup_mode,_setup_values()),42,true))
 
 func _setup_values() -> Dictionary:
@@ -763,6 +804,8 @@ func _setup_values() -> Dictionary:
 	options.max_shops_per_player = [1,3,0][int(options.max_shops_per_player)]
 	options.dungeon_reset_days = [1,3,7,0][int(options.dungeon_reset_days)]
 	options.name = name_field.text.strip_edges()
+	options.world_name = world_name_field.text.strip_edges()
+	options.new_slot = true
 	options.room = room_field.text if room_field!=null else "灰帆岛"
 	options.port = int(game_port.value) if setup_mode=="host" else NetworkManager.GAME_PORT
 	options.discovery = int(discovery_field.value) if setup_mode=="host" else NetworkManager.DISCOVERY_PORT
@@ -773,7 +816,7 @@ var setup_draft: Dictionary = {}
 func _remember_setup() -> void:
 	if panel!="setup":
 		return
-	setup_draft = {"name":name_field.text}
+	setup_draft = {"name":name_field.text,"world_name":world_name_field.text}
 	for key: String in rules_fields:
 		var field: Control = rules_fields[key]
 		setup_draft[key] = int((field as SpinBox).value) if field is SpinBox else (field as OptionButton).selected
@@ -789,6 +832,7 @@ func _restore_page(previous: String) -> void:
 		"setup":
 			open_setup(setup_mode)
 			name_field.text = str(setup_draft.get("name",name_field.text))
+			world_name_field.text = str(setup_draft.get("world_name",world_name_field.text))
 			for key: String in rules_fields:
 				if setup_draft.has(key):
 					var field: Control = rules_fields[key]
@@ -869,7 +913,7 @@ func open_display(previous: String="title",page: String="video") -> void:
 			_setting_slider(body,"操作音效",0.0,1.0,float(options.effects),func(value: float) -> void: _set_option("effects",value))
 			_setting_slider(body,"环境声音",0.0,1.0,float(options.ambience),func(value: float) -> void: _set_option("ambience",value))
 		"access":
-			_setting_toggle(body,"减少开场和镜头动态","reduced_motion")
+			_setting_toggle(body,"减少动态效果","reduced_motion")
 			_setting_toggle(body,"显示远程瞄准线","aim_preview")
 			body.add_child(_label("WASD 移动 · Shift 跑步 · E 互动",14,INK,true))
 			body.add_child(_label("1–5 快捷栏 · I 行囊 · B 建造 · M 地图 · F1 任务",14,INK,true))
@@ -1003,7 +1047,7 @@ func show_panel(name: String,id: String="") -> void:
 	signature = 0
 	var titles: Dictionary = {"build":"建造手册","bag":"行囊","shop":"货架与定价","storage":"补货箱","guide":"任务手册","sail":"港口航线",
 		"craft":"工坊","board":"商会账册","haggle":"与顾客交谈","map":"群岛地图","pause":"家园菜单",
-		"merchant":"行脚商人","homestead":"地皮与警卫","guard":"警卫装备与巡逻","refugee":"旅途来客"}
+		"merchant":"行脚商人","homestead":"地皮与警卫","guard":"警卫装备与巡逻","refugee":"旅途来客","profession":"住民货架"}
 	match name:
 		"pause":
 			_pause(_modal(titles[name],465,588))
@@ -1012,13 +1056,13 @@ func show_panel(name: String,id: String="") -> void:
 		"sail":
 			_route_manifest(_modal(titles[name],810,591))
 		"map":
-			var zone_name: String = str(ConfigDB.entry("biomes",view.zone.biome).get("name","灰帆岛"))
+			var zone_name: String = str(view.zone.get("interior",{}).get("title",ConfigDB.entry("biomes",view.zone.biome).get("name","灰帆岛")))
 			_map(_modal(zone_name+" · 地图",953,588))
 		"haggle":
 			_haggle(_modal(titles[name],895,322,true),id)
 		"shop","storage":
 			_container(_modal(titles[name],1020,651),name=="shop")
-		"merchant","homestead","guard","refugee":
+		"merchant","homestead","guard","refugee","profession":
 			_service_panel(_modal(titles[name],820,610))
 		"build","bag","craft","board":
 			var body: VBoxContainer = _modal(titles[name],1030,652)
@@ -1030,7 +1074,7 @@ func show_panel(name: String,id: String="") -> void:
 			elif name=="bag" and view.self.has("held_slot"):
 				_tabs(body,{"all":"随身行囊","gear":"穿戴部位"})
 			elif name=="board":
-				_tabs(body,{"all":"委托","staff":"雇员","supplies":"补给","land":"地契","ledger":"账目","portals":"航线"})
+				_tabs(body,{"all":"委托","staff":"雇员","supplies":"补给","land":"地契","ledger":"账目","routes":"航线"})
 			var columns: HBoxContainer = _strip(body,12)
 			_stretch(columns)
 			rows = _scroll(columns,510)
@@ -1422,7 +1466,7 @@ func _guild_rows() -> void:
 				if actor.type=="clerk" and _matches(actor.name):
 					var id: String = str(actor.id)
 					ids.append(id)
-					_art_button(rows,str(actor.name),AssetLoader.texture(WorldArt.catalog_path("npcs",actor),id),_select_record.bind(id),0,49)
+					_art_button(rows,str(actor.name),AvatarArtwork.dialogue_portrait(id),_select_record.bind(id),0,49)
 		"supplies":
 			for item: Dictionary in ConfigDB.rows("items"):
 				if (item.category=="seed" or item.id in ["water","soil","berry","coal","fiber","wood","stone","hide"]) and _matches(item.name):
@@ -1449,7 +1493,7 @@ func _guild_rows() -> void:
 				_heading(rows,"顾客反馈")
 				for visit: Dictionary in reports:
 					rows.add_child(_label("第 %d 天 · %s %d 金币 · %s" % [visit.day,visit.item,visit.price,visit.reason],15,MUTED,true))
-		"portals":
+		"routes":
 			for zone: Dictionary in ConfigDB.rows("biomes"):
 				if _matches(zone.name):
 					ids.append(str(zone.id))
@@ -1476,14 +1520,17 @@ func _guild_detail() -> void:
 			var done: bool = progress>=maximum
 			_heading(detail,str(row.name),"%d / %d 已交付 · %s及以上" % [progress,maximum,QualityTier.NAMES[minimum]])
 			detail.add_child(_label("集齐付 %d 金币。可分批交货，每天 06:00 更新委托。" % pay,15,MUTED,true))
+			var accepted: bool = int(view.self.get("accepted_orders",{}).get(selected,0))==int(view.clock.day)
+			if not done and not accepted:
+				detail.add_child(_button("接取并追踪",func() -> void: _emit("guild_accept",{"id":selected}),39,true))
 			var caption: String = "已结算" if done else ("交付 ×%d" % ready if ready>0 else "缺少合格货物")
 			var deliver: Button = _button(caption,func() -> void: _emit("order",{"id":selected}),40,true)
-			deliver.disabled = done or ready<=0
+			deliver.disabled = done or ready<=0 or (view.zone.has("interior") and not accepted)
 			detail.add_child(deliver)
 		"staff":
 			var row: Dictionary = ConfigDB.entry("npcs",selected)
 			var roles: Dictionary = {"stock":"理货","cashier":"收银","greeter":"招揽"}
-			detail.add_child(_texture(WorldArt.catalog_path("npcs",row),198,204))
+			detail.add_child(_canonical_portrait(str(row.id),198,204))
 			_heading(detail,str(row.name),"%s · 日薪 %d" % [roles[row.role],row.daily_wage])
 			var kind: Dictionary = ConfigDB.entry("affixes",str(row.trait_ids[0]))
 			detail.add_child(_label("特长  %s" % kind.name,15,MUTED,true))
@@ -1493,7 +1540,7 @@ func _guild_detail() -> void:
 			detail.add_child(_icon({"id":row.id},91))
 			_heading(detail,str(row.name),"%d 金币" % row.base_price)
 			detail.add_child(_button("购买一件",func() -> void: _emit("supplies",{"id":selected}),40,true))
-		"portals":
+		"routes":
 			var row: Dictionary = ConfigDB.entry("biomes",selected)
 			detail.add_child(_texture("res://assets/sprites/ui/arrival_sail.png",126,102))
 			_heading(detail,str(row.name))
@@ -1514,19 +1561,22 @@ func _map(body: VBoxContainer) -> void:
 	var list: VBoxContainer = _stack(key,7)
 	list.add_child(_label("%d × %d 格" % [view.zone.width,view.zone.height],15,MUTED))
 	list.add_child(_label("滚轮缩放，以你为中心",14,MUTED))
+	if view.zone.has("interior"):
+		list.add_child(_label(str(view.zone.interior.title),19,TEAL,true))
+		list.add_child(_label("金点是你的位置，菱形标出房门。靠近门按 E 离开。",14,MUTED,true))
+		return
 	var home: bool = view.zone.id==ZoneManager.HOME
 	var campaign: Dictionary = view.get("campaign",{})
-	var sailing: bool = campaign.get("active",false)
 	if home:
-		list.add_child(_label("灰帆岛码头" if sailing else "出岛传送门",19,TEAL))
+		list.add_child(_label("灰帆岛码头",19,TEAL))
 		for route: Dictionary in ConfigDB.rows("biomes"):
-			var open: bool = VoyageCampaign.route_open(campaign,view.unlocks,str(route.id)) if sailing else (route.unlock_key_item==null or view.unlocks.has(route.unlock_key_item))
+			var open: bool = VoyageCampaign.route_open(campaign,view.unlocks,str(route.id))
 			list.add_child(_label("%s   %s" % [route.name,"通航" if open else "待开放"],14,TEAL if open else MUTED))
 	else:
 		var boss: String = str(ConfigDB.entry("biomes",view.zone.biome).boss_id)
 		list.add_child(_label("北部领主场地",19,TEAL))
 		list.add_child(_label(str(ConfigDB.entry("enemies",boss).name),15,INK))
-		list.add_child(_label("南侧码头可乘船返回灰帆岛" if sailing else "南侧传送门返回灰帆岛",14,MUTED,true))
+		list.add_child(_label("南侧码头可乘船返回灰帆岛",14,MUTED,true))
 	var place: Dictionary = IslandLandmark.PLACES.get(view.zone.biome,{})
 	if view.zone.has("landmark") and not place.is_empty():
 		_line(list)
@@ -1535,7 +1585,7 @@ func _map(body: VBoxContainer) -> void:
 		description.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		list.add_child(description)
 	_line(list)
-	list.add_child(_label("金点  你的位置    青锚  码头" if sailing else "金点  你的位置    青点  传送门",14,MUTED))
+	list.add_child(_label("金点  你的位置    青锚  码头",14,MUTED))
 	if view.zone.has("landmark"):
 		list.add_child(_label("菱形  地标",14,MUTED))
 	if view.zone.has("visitor_entry"):
@@ -1552,7 +1602,7 @@ func _haggle(body: VBoxContainer,id: String) -> void:
 	var line: HBoxContainer = _strip(body,22)
 	_stretch(line)
 	var portrait: PanelContainer = _card(line,Color("#bbbfa7"))
-	var illustration: TextureRect = _texture(WorldArt.catalog_path("npcs",npc),198,174)
+	var illustration: TextureRect = _canonical_portrait(str(person.kind),198,174)
 	illustration.name = "DialoguePortrait"
 	portrait.add_child(illustration)
 	var info: VBoxContainer = _stack(line,8)
@@ -1591,7 +1641,7 @@ func _pause(body: VBoxContainer) -> void:
 	body.add_child(_button("开拓者手册  F1",show_panel.bind("guide"),39))
 	body.add_child(_button("角色外观",open_appearance.bind("pause"),39))
 	body.add_child(_button("显示设置",open_display.bind("pause"),39))
-	var saved: Button = _button("保存家园",func() -> void: _emit("save",{}),39)
+	var saved: Button = _button("存档管理",func() -> void: open_saves(),39)
 	saved.disabled = NetworkManager.enet!=null and not NetworkManager.host
 	body.add_child(saved)
 	var leave: String = "返回标题" if NetworkManager.enet!=null and not NetworkManager.host else "保存并返回标题"
@@ -1600,6 +1650,67 @@ func _pause(body: VBoxContainer) -> void:
 	_line(body)
 	body.add_child(_label("WASD 移动 · Shift 奔跑 · 空格翻滚",14,MUTED))
 	body.add_child(_label("左键攻击 / 使用 · 右键重击 / 取消 · E 互动",14,MUTED,true))
+
+func open_saves(host_options: Dictionary={}) -> void:
+	_close()
+	panel = "saves"
+	var body: VBoxContainer = _modal("家园存档",830,575)
+	body.add_child(_label(SaveManager.directory_path().replace("/","\\") if OS.get_name()=="Windows" else SaveManager.directory_path(),14,MUTED,true))
+	var toolbar: HBoxContainer = _strip(body,7)
+	toolbar.add_child(_button("打开存档目录",func() -> void: _emit("save_folder",{}),36))
+	if mode=="world":
+		toolbar.add_child(_button("保存当前",func() -> void: _emit("save",{}),36,true))
+		toolbar.add_child(_button("另存为",_save_copy_dialog,36))
+	toolbar.add_child(_button("新建家园",open_setup.bind("host" if not host_options.is_empty() else "solo"),36))
+	var list: VBoxContainer = _scroll(body)
+	var records: Array[Dictionary] = SaveManager.slots()
+	if records.is_empty():
+		list.add_child(_label("尚无家园存档",17,MUTED))
+	for record: Dictionary in records:
+		var row: HBoxContainer = _strip(_card(list),9)
+		var identity: VBoxContainer = _stack(row,4)
+		identity.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		var label: String = str(record.title)
+		if record.id==current_save:
+			label += " · 当前家园"
+		identity.add_child(_label(label,21,TEAL,true))
+		var filename: String = str(record.path).trim_prefix("user://")
+		identity.add_child(_label(("第 %d 天 · " % int(record.day) if int(record.day)>0 else "")+filename,14,MUTED,true))
+		row.add_child(_button("读取",_load_save.bind(str(record.id),host_options),36,true))
+		var erase: Button = _button("删除",_delete_save_dialog.bind(record,host_options),36)
+		IslandTheme.danger(erase)
+		row.add_child(erase)
+
+func _load_save(id: String,host_options: Dictionary) -> void:
+	if mode=="world" and id==current_save:
+		_close()
+		panel = "save_reload"
+		var body: VBoxContainer = _modal("重新读取当前家园",590,245)
+		body.add_child(_label("继续将恢复最近已保存的进度。",17,INK,true))
+		footer.add_child(_button("返回",func() -> void: open_saves(host_options),37))
+		footer.add_child(_button("读取存档",func() -> void: _emit("save_load",{"slot":id,"host_options":host_options}),37,true))
+		return
+	_emit("save_load",{"slot":id,"host_options":host_options})
+
+func _save_copy_dialog() -> void:
+	_close()
+	panel = "save_copy"
+	var body: VBoxContainer = _modal("另存为家园",610,250)
+	var field: LineEdit = _field(body,"家园名称","灰帆岛副本")
+	field.max_length = 28
+	footer.add_child(_button("保存副本",func() -> void: _emit("save_as",{"title":field.text}),39,true))
+
+func _delete_save_dialog(record: Dictionary,host_options: Dictionary) -> void:
+	_close()
+	panel = "save_delete"
+	var body: VBoxContainer = _modal("删除家园存档",590,250)
+	var consequence: String = " 当前世界也会返回标题。" if record.id==current_save else ""
+	body.add_child(_label("将「%s」移到存档目录的 deleted-saves 文件夹。%s" % [record.title,consequence],17,INK,true))
+	footer.add_child(_button("取消",func() -> void: open_saves(host_options),38))
+	var confirm_erase: Button = _button("删除存档",func() -> void:
+		_emit("save_delete",{"slot":record.id,"host_options":host_options}),38)
+	IslandTheme.danger(confirm_erase)
+	footer.add_child(confirm_erase)
 
 func _guide_book(body: VBoxContainer) -> void:
 	if view.self.has("held_slot"):
@@ -1740,8 +1851,31 @@ func _refresh_service() -> void:
 	_clear(service_rows)
 	match panel:
 		"merchant": _merchant_service()
+		"profession": _profession_service()
 		"homestead": _homestead_service()
 		"guard","refugee": _guard_service()
+
+func _profession_service() -> void:
+	var vendor: Dictionary = view.market.get("professions",{}).get(context,{})
+	if vendor.is_empty():
+		_empty(service_rows,"住民正在布置货架。")
+		return
+	var line: HBoxContainer = _strip(service_rows,12)
+	line.add_child(_canonical_portrait(str(vendor.kind),108,104))
+	var bio: VBoxContainer = _stack(line,6)
+	bio.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_heading(bio,str(vendor.title),"%s · 好感 %d · 钱袋 %d 金币" % [vendor.name,vendor.friendship,view.market.gold])
+	bio.add_child(_label(str(vendor.work),15,INK,true))
+	service_rows.add_child(_button("与住民打招呼",_service_order.bind("profession_greet",{"id":context}),34))
+	if vendor.rows.is_empty():
+		_empty(service_rows,"今天的成品会在收工时上架。")
+	for row: Dictionary in vendor.rows:
+		var item: Dictionary = ConfigDB.entry("items",str(row.id))
+		var offer: String = "当面稀有货 · " if row.rare else ""
+		var label: String = "%s%s · %d 金币 · 剩 %d" % [offer,item.name,row.price,row.n]
+		var button: Button = _art_button(service_rows,label,AssetLoader.item_icon(row.id,int(row.q)),
+			_service_order.bind("profession_buy",{"id":context,"key":row.key,"rare":row.rare}),0,43)
+		button.disabled = int(view.market.gold)<int(row.price)
 
 func _merchant_service() -> void:
 	var trader: Dictionary = view.zone.get("field_visitors",{}).get(context,{})
@@ -1749,8 +1883,9 @@ func _merchant_service() -> void:
 		_empty(service_rows,"行脚商人已经离开。")
 		return
 	var introduction: HBoxContainer = _strip(service_rows,10)
-	introduction.add_child(_texture(WorldArt.catalog_path("npcs",{"id":"merchant"}),102,106))
+	introduction.add_child(_canonical_portrait("merchant",102,106))
 	var copy: VBoxContainer = _stack(introduction,7)
+	copy.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_heading(copy,str(trader.name),"你的钱袋 · %d 金币" % view.market.gold)
 	copy.add_child(_label("我沿着港路做生意。今天带来些补给和别处难得一见的图纸。",15,INK,true))
 	for offer: Dictionary in trader.get("offers",[]):
@@ -1805,8 +1940,9 @@ func _guard_service() -> void:
 		_empty(service_rows,"这位旅人暂时不在附近。")
 		return
 	var intro: HBoxContainer = _strip(service_rows,10)
-	intro.add_child(_texture(WorldArt.catalog_path("npcs",{"id":"guard"}),98,95))
+	intro.add_child(_canonical_portrait("guard",98,95))
 	var stats: VBoxContainer = _stack(intro,6)
+	stats.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_heading(stats,str(guest.name),"力量 %d　灵敏 %d　护甲 %d　生命 %d/%d" % [guest.power,guest.agility,guest.armor,guest.hp,guest.max_hp])
 	stats.add_child(_label(str(guest.get("purpose","")),15,INK,true))
 	if panel=="refugee":

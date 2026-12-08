@@ -25,6 +25,7 @@ func _test() -> void:
 	var bench: Vector2 = spawn+Vector2(64,32)
 	var quay: Vector2 = maps.call("center",map_script.call("harbor_tile",home))
 	var market: RefCounted = session.get("market")
+	_expect(home.portals.is_empty(),"new worlds have no travel portals")
 	_expect(not session.call("command",id,"sail",{"id":"meadow"}).is_empty() and not player.has("voyage_trip"),"remote boarding is rejected")
 	_expect(session.call("command",id,"place",{"id":"workbench","x":bench.x,"y":bench.y}).contains("潮线上的第一单"),"workbench starts locked")
 	_expect(session.call("command",id,"place_brush",{"id":"copper_floor","x":bench.x,"y":bench.y}).contains("造船凭证"),"brush building uses the same blueprint gate")
@@ -48,6 +49,8 @@ func _test() -> void:
 	_expect(placement.begins_with("已建造"),"newly unlocked carpentry can be built")
 	player.x = quay.x
 	player.y = quay.y
+	_expect(session.call("command",id,"travel",{"x":quay.x,"y":quay.y}).contains("航线") and player.zone==home.id,
+		"the old travel command cannot activate a portal at a dock")
 	_expect(session.call("command",id,"interact",{"x":quay.x,"y":quay.y}).contains("航线") and player.zone==home.id,
 		"old interaction cannot bypass the crossing")
 	_expect(session.call("command",id,"sail",{"id":"meadow"}).contains("造船凭证"),"the first route requires settlement trade")
@@ -135,6 +138,11 @@ func _test_migration(session: Node,maps: Node,rules: Resource,id: String,map_scr
 	var migrated: Dictionary = maps.get("zones").home_island
 	var campaign: Dictionary = session.get("campaign")
 	_expect(migrated.width==home.width and migrated.buildings.has(shelf.id) and migrated.has("anchorage"),"migration adds a dock without resizing or clearing the settlement")
+	_expect(migrated.portals.is_empty(),"migration retires all old portal markers")
+	var dock: Array = migrated.harbor.duplicate()
+	migrated.portals[maps.call("key",Vector2i(int(dock[0]),int(dock[1])))] = "meadow"
+	map_script.call("register_legacy_harbor",migrated)
+	_expect(migrated.harbor==dock and migrated.portals.is_empty(),"a previous sailing save retains its dock while dropping the old marker")
 	_expect(campaign.adopted and plan.call("permits",campaign,7) and plan.call("route_open",campaign,{},"meadow"),"old saves retain unlocked construction and the existing first route")
 
 func _sells(session: Node,market: RefCounted,home: Dictionary,player: Dictionary,shelf: Dictionary,count: int) -> void:

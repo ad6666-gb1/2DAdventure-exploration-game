@@ -3,7 +3,6 @@ extends Control
 var state: Dictionary = {}
 var parchment: Texture2D
 var compass: Texture2D
-var lock: Texture2D
 var terrain_image: ImageTexture
 var terrain_identity: Array = []
 var terrain_source: Dictionary = {}
@@ -16,7 +15,6 @@ const PALETTES: Array[Color] = [Color("#9fa87a"),Color("#aa98a7"),Color("#a1af93
 func _ready() -> void:
 	parchment = AssetLoader.texture("res://assets/sprites/ui/parchment.png","paper")
 	compass = AssetLoader.texture("res://assets/sprites/ui/compass.png","compass")
-	lock = AssetLoader.texture("res://assets/sprites/ui/lock.png","lock")
 
 func _process(_delta: float) -> void:
 	if not state.is_empty() and state.zone.has("wide") and terrain_image==null:
@@ -68,7 +66,9 @@ func _draw() -> void:
 	if landmark.x>=0:
 		var p: Vector2 = _tile_point(landmark,origin,spacing)
 		_marker(p,Color("#e8dcc3"),true)
-	if zone.id!=ZoneManager.HOME:
+	if zone.has("interior"):
+		_marker(origin+WorldMap.array_point(zone.interior.exit)/32.0*spacing,Color("#e8dcc3"),true)
+	elif zone.id!=ZoneManager.HOME:
 		_marker(_tile_point(WorldMap.boss_tile(zone),origin,spacing),Color("#b26a57"),false)
 	elif zone.has("visitor_entry"):
 		var entry: Array = zone.visitor_entry
@@ -76,15 +76,6 @@ func _draw() -> void:
 	var harbor: Vector2i = WorldMap.harbor_tile(zone)
 	if harbor.x>=0:
 		_harbor_marker(_tile_point(harbor,origin,spacing))
-	for gate: String in zone.portals if harbor.x<0 else []:
-		var p: Vector2 = _tile_point(ZoneManager.unkey(gate),origin,spacing)
-		var destination: Dictionary = ConfigDB.entry("biomes",str(zone.portals[gate]))
-		var key: Variant = destination.get("unlock_key_item")
-		if key!=null and not state.unlocks.has(key):
-			draw_texture_rect(lock,Rect2(p-Vector2(6,8),Vector2(12,15)),false)
-			continue
-		draw_circle(p,6.2,Color("#425449"),true,-1,true)
-		draw_circle(p,4.2,Color("#9ad1bd"),true,-1,true)
 	for actor: Dictionary in state.actors.values():
 		var p: Vector2 = origin+IslandPlayer.point(actor)/32*spacing
 		if not chart_bounds.grow(-6).has_point(p):
