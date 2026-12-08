@@ -1680,5 +1680,301 @@
     "output_count": 1,
     "craft_time_sec": 12.2,
     "unlock_blueprint_id": null
+  },
+  {
+    "id": "bronze_legs",
+    "station_type": "anvil",
+    "inputs": [
+      {
+        "item_id": "bar_bronze",
+        "count": 2
+      },
+      {
+        "item_id": "hide",
+        "count": 2
+      }
+    ],
+    "output_item_id": "bronze_legs",
+    "output_count": 1,
+    "craft_time_sec": 7.5,
+    "unlock_blueprint_id": null
+  },
+  {
+    "id": "bronze_offhand",
+    "station_type": "anvil",
+    "inputs": [
+      {
+        "item_id": "bar_bronze",
+        "count": 3
+      },
+      {
+        "item_id": "wood",
+        "count": 2
+      }
+    ],
+    "output_item_id": "bronze_offhand",
+    "output_count": 1,
+    "craft_time_sec": 7.5,
+    "unlock_blueprint_id": null
+  },
+  {
+    "id": "mycelium_legs",
+    "station_type": "anvil",
+    "inputs": [
+      {
+        "item_id": "bar_mycelium",
+        "count": 2
+      },
+      {
+        "item_id": "hide",
+        "count": 2
+      }
+    ],
+    "output_item_id": "mycelium_legs",
+    "output_count": 1,
+    "craft_time_sec": 8.3,
+    "unlock_blueprint_id": "key_meadow"
+  },
+  {
+    "id": "mycelium_offhand",
+    "station_type": "anvil",
+    "inputs": [
+      {
+        "item_id": "bar_mycelium",
+        "count": 3
+      },
+      {
+        "item_id": "wood",
+        "count": 2
+      }
+    ],
+    "output_item_id": "mycelium_offhand",
+    "output_count": 1,
+    "craft_time_sec": 8.3,
+    "unlock_blueprint_id": "key_meadow"
+  },
+  {
+    "id": "tidal_legs",
+    "station_type": "anvil",
+    "inputs": [
+      {
+        "item_id": "bar_tidal",
+        "count": 2
+      },
+      {
+        "item_id": "hide",
+        "count": 2
+      }
+    ],
+    "output_item_id": "tidal_legs",
+    "output_count": 1,
+    "craft_time_sec": 9.1,
+    "unlock_blueprint_id": "key_fungal"
+  },
+  {
+    "id": "tidal_offhand",
+    "station_type": "anvil",
+    "inputs": [
+      {
+        "item_id": "bar_tidal",
+        "count": 3
+      },
+      {
+        "item_id": "wood",
+        "count": 2
+      }
+    ],
+    "output_item_id": "tidal_offhand",
+    "output_count": 1,
+    "craft_time_sec": 9.1,
+    "unlock_blueprint_id": "key_fungal"
+  },
+  {
+    "id": "ember_legs",
+    "station_type": "anvil",
+    "inputs": [
+      {
+        "item_id": "bar_ember",
+        "count": 2
+      },
+      {
+        "item_id": "hide",
+        "count": 2
+      }
+    ],
+    "output_item_id": "ember_legs",
+    "output_count": 1,
+    "craft_time_sec": 9.9,
+    "unlock_blueprint_id": "key_ruins"
+  },
+  {
+    "id": "ember_offhand",
+    "station_type": "anvil",
+    "inputs": [
+      {
+        "item_id": "bar_ember",
+        "count": 3
+      },
+      {
+        "item_id": "wood",
+        "count": 2
+      }
+    ],
+    "output_item_id": "ember_offhand",
+    "output_count": 1,
+    "craft_time_sec": 9.9,
+    "unlock_blueprint_id": "key_ruins"
+  },
+  {
+    "id": "glacier_legs",
+    "station_type": "anvil",
+    "inputs": [
+      {
+        "item_id": "bar_glacier",
+        "count": 2
+      },
+      {
+        "item_id": "hide",
+        "count": 2
+      }
+    ],
+    "output_item_id": "glacier_legs",
+    "output_count": 1,
+    "craft_time_sec": 10.7,
+    "unlock_blueprint_id": "key_volcanic"
+  },
+  {
+    "id": "glacier_offhand",
+    "station_type": "anvil",
+    "inputs": [
+      {
+        "item_id": "bar_glacier",
+        "count": 3
+      },
+      {
+        "item_id": "wood",
+        "count": 2
+      }
+    ],
+    "output_item_id": "glacier_offhand",
+    "output_count": 1,
+    "craft_time_sec": 10.7,
+    "unlock_blueprint_id": "key_volcanic"
+  },
+  {
+    "id": "astral_legs",
+    "station_type": "anvil",
+    "inputs": [
+      {
+        "item_id": "bar_astral",
+        "count": 2
+      },
+      {
+        "item_id": "hide",
+        "count": 2
+      }
+    ],
+    "output_item_id": "astral_legs",
+    "output_count": 1,
+    "craft_time_sec": 11.5,
+    "unlock_blueprint_id": "key_winter"
+  },
+  {
+    "id": "astral_offhand",
+    "station_type": "anvil",
+    "inputs": [
+      {
+        "item_id": "bar_astral",
+        "count": 3
+      },
+      {
+        "item_id": "wood",
+        "count": 2
+      }
+    ],
+    "output_item_id": "astral_offhand",
+    "output_count": 1,
+    "craft_time_sec": 11.5,
+    "unlock_blueprint_id": "key_winter"
+  },
+  {
+    "id": "wayfarer_sabre",
+    "station_type": "anvil",
+    "inputs": [
+      {
+        "item_id": "bar_bronze",
+        "count": 3
+      },
+      {
+        "item_id": "hide",
+        "count": 2
+      },
+      {
+        "item_id": "bone",
+        "count": 2
+      }
+    ],
+    "output_item_id": "wayfarer_sabre",
+    "output_count": 1,
+    "craft_time_sec": 10,
+    "unlock_blueprint_id": "plan_wayfarer_sabre"
+  },
+  {
+    "id": "wayfarer_pick",
+    "station_type": "workbench",
+    "inputs": [
+      {
+        "item_id": "bar_bronze",
+        "count": 2
+      },
+      {
+        "item_id": "wood",
+        "count": 3
+      },
+      {
+        "item_id": "bone",
+        "count": 2
+      }
+    ],
+    "output_item_id": "wayfarer_pick",
+    "output_count": 1,
+    "craft_time_sec": 9,
+    "unlock_blueprint_id": "plan_wayfarer_pick"
+  },
+  {
+    "id": "reforging_core",
+    "station_type": "workbench",
+    "inputs": [
+      {
+        "item_id": "dust",
+        "count": 6
+      },
+      {
+        "item_id": "bone",
+        "count": 2
+      }
+    ],
+    "output_item_id": "reforging_core",
+    "output_count": 1,
+    "craft_time_sec": 7,
+    "unlock_blueprint_id": null
+  },
+  {
+    "id": "hand_torch",
+    "station_type": "workbench",
+    "inputs": [
+      {
+        "item_id": "wood",
+        "count": 2
+      },
+      {
+        "item_id": "fiber",
+        "count": 2
+      }
+    ],
+    "output_item_id": "hand_torch",
+    "output_count": 1,
+    "craft_time_sec": 3,
+    "unlock_blueprint_id": null
   }
 ]

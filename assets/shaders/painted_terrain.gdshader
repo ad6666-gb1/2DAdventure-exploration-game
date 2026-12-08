@@ -4,6 +4,7 @@ render_mode unshaded;
 uniform sampler2D cells : filter_nearest, repeat_disable;
 uniform sampler2D materials : source_color, filter_linear, repeat_disable;
 uniform vec2 dimensions = vec2(1.0);
+uniform vec2 map_origin = vec2(0.0);
 uniform int biome = 0;
 varying vec2 world;
 
@@ -11,7 +12,8 @@ void vertex() {
 	world = VERTEX;
 }
 
-ivec4 read_region(vec2 at) {
+ivec4 read_region(vec2 grid) {
+	vec2 at = grid - map_origin;
 	if (any(lessThan(at, vec2(-1.0))) || any(greaterThanEqual(at, dimensions))) {
 		return ivec4(5);
 	}

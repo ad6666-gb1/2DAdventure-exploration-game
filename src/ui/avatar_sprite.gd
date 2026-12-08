@@ -16,6 +16,7 @@ var action_clock: float = 0.0
 var flash: bool = false
 var held: Texture2D
 var held_id: String = ""
+var held_kind: String = "item"
 var person: String = ""
 var last_contact: Vector2 = Vector2.INF
 var tool_move: Dictionary = {}
@@ -27,6 +28,7 @@ var prepared_starts: int = 0
 var wardrobe_sprite: Sprite2D
 var stream_locomotion: bool = false
 var combat_steps: bool = false
+var rigged_steps: bool = false
 
 func present(row: Dictionary, delta: float, costume: Dictionary={}, contact: Vector2=Vector2.INF) -> void:
 	var elapsed: float = clampf(delta,0.0,0.10)
@@ -59,10 +61,10 @@ func present(row: Dictionary, delta: float, costume: Dictionary={}, contact: Vec
 		leg_heading = AvatarGait.direction_of(bearing,heading)
 	var next_pose: String = ("idle" if requested in ["walk","run"] else requested) if not is_step else requested
 	var sequence: int = int(row.get("action_seq",-1))
-	if next_pose!=pose or (next_pose in ["tool","attack"] and sequence!=action_seq):
+	if next_pose!=pose or (next_pose in ["tool","attack","eat"] and sequence!=action_seq):
 		action_clock = 0.0
 		pose = next_pose
-		if next_pose=="tool":
+		if next_pose in ["tool","eat"]:
 			tool_span = clampf(float(row.get("action_span",0.85)),0.2,2.5)
 			action_clock = maxf(0.0,tool_span-float(row.get("action_left",tool_span)))
 		elif next_pose=="attack":
@@ -74,7 +76,7 @@ func present(row: Dictionary, delta: float, costume: Dictionary={}, contact: Vec
 	if is_step and distance>0.06:
 		bearing = AvatarGait.steady_bearing(bearing,travel,elapsed)
 		heading = AvatarGait.direction_of(bearing,heading)
-	elif pose in ["roll","attack","tool","inspect","operate","sit"] or not person.is_empty():
+	else:
 		var action_direction: Vector2 = Vector2(float(row.get("dx",0)),float(row.get("dy",0)))
 		if action_direction.length_squared()>0.02:
 			heading = AvatarGait.direction_of(action_direction,heading)
@@ -96,34 +98,63 @@ func present(row: Dictionary, delta: float, costume: Dictionary={}, contact: Vec
 		_prepare_cel_start()
 	CelPlayer.poll_preparation()
 	flash = float(row.get("flash",0))>0.055
-	var item: String = str(row.get("actor_item",""))
+	var item: String = str(row.get("actor_item","")) if pose in ["tool","attack","eat","operate"] else str(row.get("held_item",""))
+	if held_id!=item:
+		held_id = item
+		held = AssetLoader.item_icon(item,1) if not item.is_empty() else null
+		held_kind = _held_kind(item)
 	if pose=="tool":
 		var aim: Vector2 = Vector2(float(row.get("tool_target_x",INF)),float(row.get("tool_target_y",INF)))
 		var at: Vector2 = to_local(aim) if aim.is_finite() else Vector2.INF
 		tool_move = HeroToolMotion.resolved(str(row.get("tool_kind","hand")),item,clampf(action_clock/tool_span,0.0,1.0),at)
 	elif pose=="attack" and row.has("combat_windup"):
-		tool_move = {"kind":str(row.get("attack_mode","melee")),"item":item,
+		tool_move = {"kind":"unarmed" if item.is_empty() else str(row.get("attack_mode","melee")),"item":item,
 			"elapsed":clampf(action_clock/tool_span,0.0,1.0),"contact":float(row.combat_windup)/tool_span,
 			"heavy":bool(row.get("combat_heavy",false))}
+	elif pose=="eat":
+		tool_move = {"kind":"eat","item":item,"elapsed":clampf(action_clock/tool_span,0.0,1.0)}
+	elif held!=null and pose in ["idle","walk","run"] and person.is_empty():
+		tool_move = {"kind":"carry","item":item,"elapsed":clock,"step":phase,"gait":gait}
 	else:
 		tool_move.clear()
-	if held_id!=item:
-		held_id = item
-		held = AssetLoader.item_icon(item,1) if not item.is_empty() else null
+	if not tool_move.is_empty() and tool_move.get("item","")==item:
+		tool_move.prop = held_kind
 	combat_steps = false
+	rigged_steps = false
 	if person.is_empty() and not cel_player.clip.is_empty():
 		if wardrobe_sprite==null:
 			wardrobe_sprite = Sprite2D.new()
 			add_child(wardrobe_sprite)
 		var palette: Color = Color(1.12,1.09,1.06) if flash else Color.WHITE
+		var upper_body: bool = striding_attack or tool_move.get("kind","")=="carry"
 		wardrobe_sprite.visible = CelPlayer.present_player(wardrobe_sprite,AvatarArt.normalize(appearance),
-			leg_heading if striding_attack else heading,cel_player.clip,cel_player.phase,palette,striding_attack)
+			leg_heading if striding_attack else heading,cel_player.clip,cel_player.phase,palette,upper_body)
 		combat_steps = striding_attack and wardrobe_sprite.visible
-		if combat_steps:
+		rigged_steps = upper_body and wardrobe_sprite.visible
+		if rigged_steps:
 			tool_move.striding = true
 	elif wardrobe_sprite!=null:
 		CelPlayer.release_player(wardrobe_sprite)
 	queue_redraw()
+
+func _held_kind(item_id: String) -> String:
+	if item_id=="hand_torch":
+		return "torch"
+	var item: Dictionary = ConfigDB.entry("items",item_id)
+	var tags: Array = item.get("tags",[])
+	match str(item.get("category","")):
+		"tool":
+			for tag: String in ["axe","pick","hoe","harvest"]:
+				if tag in tags:
+					return tag
+			return "water" if "can" in tags else "item"
+		"weapon":
+			if "crossbow" in tags:
+				return "crossbow"
+			if "spear" in tags:
+				return "spear"
+			return str(tags.front()) if not tags.is_empty() else "item"
+	return "item"
 
 func _prepare_cel_start() -> void:
 	if prepared_look!=appearance:
@@ -139,17 +170,17 @@ func _prepare_cel_start() -> void:
 		prepared_starts += 1
 
 func _draw() -> void:
-	if wardrobe_sprite!=null and wardrobe_sprite.visible and not combat_steps:
+	if wardrobe_sprite!=null and wardrobe_sprite.visible and not rigged_steps:
 		return
-	if not cel_player.clip.is_empty() and not person.is_empty():
+	if tool_move.is_empty() and not cel_player.clip.is_empty() and not person.is_empty():
 		var palette: Color = Color(1.12,1.09,1.06) if flash else Color.WHITE
 		if CelPlayer.draw(self,AvatarArt.normalize(appearance),person,Vector2.ZERO,AvatarArt.WORLD_SCALE,
 			heading,cel_player.clip,cel_player.phase,palette,stream_locomotion):
 			return
-	if not cel_player.clip.is_empty() and person.is_empty() and pose!="attack":
+	if not cel_player.clip.is_empty() and person.is_empty() and tool_move.is_empty():
 		AvatarArt.draw_at(self,appearance,Vector2.ZERO,AvatarArt.WORLD_SCALE,heading,phase,"idle",flash,held,person,0.0,0.0,clock)
 		return
-	if not person.is_empty():
+	if not person.is_empty() and tool_move.is_empty():
 		var motion_clock: float = clock+float(posmod(person.hash(),43))*0.07 if pose=="idle" else action_clock
 		var islander_pose: String = ("walk" if pace<0.53 else "run") if gait>0.19 and pose=="idle" else pose
 		if IslanderMotion.render(self,person,islander_pose,heading,phase,motion_clock,AvatarArt.WORLD_SCALE,gait):

@@ -24,6 +24,7 @@ var world_motion: WorldMotion = WorldMotion.new()
 var world_guides: Node2D
 var goal_marker: Dictionary = {}
 var next_goal_check: int = 0
+var patrol_points: Array = []
 
 func _ready() -> void:
 	get_tree().auto_accept_quit = false
@@ -205,7 +206,7 @@ func _start(mode: String, options: Dictionary) -> void:
 			NetworkManager.disconnect_game()
 			return
 	var current_world: bool = not bool(options.get("legacy_fixture",false))
-	session.begin(config,int(options.get("seed",randi_range(10,2_000_000_000))),old,current_world,current_world)
+	session.begin(config,int(options.get("seed",randi_range(10,2_000_000_000))),old,current_world,current_world,current_world)
 	session.add_player(NetworkManager.local_id,NetworkManager.player_name,{} if saved else ui.appearance)
 	client = false
 	painter.local_id = NetworkManager.local_id
@@ -244,7 +245,7 @@ func _received(snapshot: Dictionary) -> void:
 	presenter = snapshot
 	if client and not snapshot.is_empty():
 		var zone: Dictionary = snapshot.zone
-		world_motion.capture_network(str(zone.id),[snapshot.actors,zone.enemies,zone.visitors,snapshot.market.clerks],int(snapshot.get("frame",0)))
+		world_motion.capture_network(str(zone.id),[snapshot.actors,zone.enemies,zone.visitors,snapshot.market.clerks,zone.get("settlers",{}),zone.get("field_visitors",{})],int(snapshot.get("frame",0)))
 
 func _remote_closed(reason: String) -> void:
 	client = false
@@ -301,7 +302,7 @@ func _physics_process(delta: float) -> void:
 			for member: Dictionary in session.zone_players(str(zone.id)):
 				travellers[member.id] = member
 			var clerks: Dictionary = session.market.data.clerks if zone.id==ZoneManager.HOME else {}
-			world_motion.capture(str(zone.id),[travellers,zone.enemies,zone.visitors,clerks])
+			world_motion.capture(str(zone.id),[travellers,zone.enemies,zone.visitors,clerks,zone.get("settlers",{}),zone.get("field_visitors",{})])
 
 func _process(delta: float) -> void:
 	if ui==null or ui.mode!="world":
@@ -331,6 +332,7 @@ func _process(delta: float) -> void:
 	painter.selection_rot = rotation_index
 	painter.selection_instance = building_id if chosen=="move_building" else ""
 	painter.selection_start = brush_anchor
+	painter.patrol_preview = PackedVector2Array(patrol_points.map(func(raw: Array)->Vector2: return Vector2(raw[0],raw[1])))
 	painter.selection_spec = _selected_building()
 	var blend: float = world_motion.network_weight() if client else Engine.get_physics_interpolation_fraction()
 	painter.update_view(presenter,delta,world_motion,blend)
@@ -338,7 +340,7 @@ func _process(delta: float) -> void:
 	var now: int = Time.get_ticks_msec()
 	if now>=next_goal_check:
 		next_goal_check = now+180
-		goal_marker = FrontierGuide.marker(presenter)
+		goal_marker = QuestJournal.marker(presenter) if presenter.self.has("held_slot") else FrontierGuide.marker(presenter)
 		if goal_marker.is_empty():
 			goal_marker = VoyageCampaign.marker(presenter)
 		ui.guide_marker = goal_marker
@@ -359,7 +361,7 @@ func _process(delta: float) -> void:
 	if not tip.is_empty(): tip = "E  " + tip
 	var selected_text: String = ""
 	if not chosen.is_empty():
-		var label: String = {"plant":"播种","water":"浇水","fertilize":"施肥","harvest":"收获","demolish":"拆除"}.get(chosen,"")
+		var label: String = {"till":"耕地","plant":"播种","water":"浇水","fertilize":"施肥","harvest":"收获","demolish":"拆除","claim_plot":"选择地皮"}.get(chosen,"")
 		if chosen in ["place","move_building"]:
 			var verb: String = "移动 " if chosen=="move_building" else ""
 			label = verb+str(painter.selection_spec.get("name","建造"))
@@ -367,6 +369,8 @@ func _process(delta: float) -> void:
 		if chosen=="plant":
 			var crop: Dictionary = ConfigDB.entry("crops",str(presenter.self.get("seed","wheat")))
 			label += "  " + str(ConfigDB.entry("items",crop.harvest_item_id).name)
+		if chosen=="guard_patrol":
+			label = "巡逻路线 · %d/8 点 · 右键保存" % patrol_points.size()
 		var control: String = "左键拖放" if chosen=="place" and Construction.brushable(painter.selection_spec) else "左键操作"
 		selected_text = label + "   ·   " + control + "   ·   Esc 取消"
 		if not painter.selection_error.is_empty():
@@ -430,6 +434,33 @@ func _target(p: Vector2,mouse: Vector2) -> Dictionary:
 			best = {"pos":point,"kind":role,"name":BuildingUse.prompt(spec,obj,str(presenter.self.id)),"id":obj.id,"building":true}
 			score = distance
 	var neighbours: Array = zone.visitors.values()
+	for npc: Dictionary in zone.get("field_visitors",{}).values()+zone.get("settlers",{}).values():
+		var at: Vector2 = IslandPlayer.point(npc)
+		var dist: float = _target_score(p,mouse,at)-5.0
+		var role: String = str(npc.get("role",""))
+		var reach: float = 88.0 if npc.id==RoamingMerchant.ID else 108.0
+		if p.distance_to(at)>reach or dist>=score:
+			continue
+		var kind: String = "merchant" if npc.id==RoamingMerchant.ID else ("guard" if role=="guard" and npc.owner==presenter.self.id else ("refugee" if role=="candidate" and npc.owner==presenter.self.id else "settler"))
+		var verb: String = {"merchant":"交易","guard":"警卫","refugee":"交谈","settler":"查看"}[kind]
+		best = {"pos":at,"kind":kind,"name":verb+" · "+str(npc.name),"id":npc.id}
+		score = dist
+	var capital: Dictionary = zone.get("capital",{})
+	if not capital.is_empty():
+		var center: Vector2 = IslandPlayer.point(capital)
+		var distance: float = _target_score(p,mouse,center)+5.0
+		if p.distance_to(center)<115.0 and distance<score:
+			best = {"pos":center,"kind":"capital","name":"潮汐城商会"}
+			score = distance
+	for house: Dictionary in zone.get("town_houses",{}).values():
+		var at: Vector2 = IslandPlayer.point(house)
+		if p.distance_to(at)>120.0:
+			continue
+		var face: Vector2 = Vector2(at.x,clampf(mouse.y,at.y-float(house.height)*.7,at.y))
+		var distance: float = _target_score(p,mouse,face)+8.0
+		if distance<score:
+			best = {"pos":at,"kind":"town_house","name":"查看 · "+str(house.name),"id":house.id}
+			score = distance
 	if zone.id==ZoneManager.HOME:
 		neighbours.append_array(presenter.market.clerks.values())
 	for npc: Dictionary in neighbours:
@@ -544,6 +575,14 @@ func _use() -> void:
 		NetworkManager.act("interact",{"x":point.x,"y":point.y,"target_id":target.id})
 	match kind:
 		"board": ui.show_panel("board")
+		"capital": ui.show_panel("board")
+		"merchant","guard","refugee": ui.show_panel(kind,str(target.id))
+		"settler":
+			if str(target.id).begins_with("capital:"):
+				NetworkManager.act("npc_chat",{"id":target.id})
+			else:
+				ui.message(str(target.name).trim_prefix("查看 · "))
+		"town_house": NetworkManager.act("interact",{"x":point.x,"y":point.y,"target_id":target.id})
 		"visitor": ui.show_panel("haggle",target.id)
 		"npc_chat": NetworkManager.act("npc_chat",{"id":target.id})
 		"shelf","storage","station":
@@ -586,6 +625,7 @@ func _release_lock() -> void:
 	NetworkManager.release_lock()
 
 func _select(mode: String,id: String) -> void:
+	patrol_points.clear()
 	chosen = mode
 	building_id = id
 	rotation_index = 0
@@ -639,6 +679,14 @@ func _activate_quick_slot(index: int) -> void:
 	var keys: Array = presenter.self.get("quick_slots",[])
 	var key: String = str(keys[index]) if index<keys.size() else ""
 	var selected_item: Dictionary = presenter.self.bag.get(key,{})
+	if presenter.self.has("held_slot"):
+		var selected: int = -1 if index==ui.active_quick else index
+		ui.select_quick(selected)
+		_reset_tool()
+		NetworkManager.act("quick_select",{"slot":selected})
+		if selected>=0 and selected_item.is_empty():
+			ui.message("快捷栏 %d 为空 · 按 I 分配物品" % (selected+1))
+		return
 	ui.select_quick(index)
 	_reset_tool()
 	if selected_item.is_empty():
@@ -648,6 +696,35 @@ func _activate_quick_slot(index: int) -> void:
 	NetworkManager.act("quick_use",{"slot":index})
 	if item.get("category","")=="seed":
 		_select("plant","")
+
+func _use_held() -> void:
+	var slot: int = int(presenter.self.get("held_slot",ui.active_quick))
+	if slot>=0:
+		NetworkManager.act("quick_use",{"slot":slot})
+	else:
+		ui.message("先用 1–5 选中快捷栏物品")
+
+func _farm_shortcut(action: String) -> void:
+	if not presenter.self.has("held_slot"):
+		_select(action,"")
+		return
+	var item: Dictionary = Inventory.held(presenter.self)
+	var spec: Dictionary = ConfigDB.entry("items",str(item.get("id","")))
+	if action=="plant":
+		if not Inventory.held_tool(presenter.self,"hoe").is_empty():
+			_select("till","")
+		elif spec.get("category","")=="seed":
+			_select("plant","")
+		else:
+			ui.message("选中锄头耕地，或选中种子播种")
+		return
+	if action=="water" and Inventory.held_tool(presenter.self,"can").is_empty():
+		ui.message("先选中浇水壶")
+		return
+	if action=="fertilize" and str(item.get("id",""))!="soil":
+		ui.message("先选中腐殖肥")
+		return
+	_select(action,"")
 
 func _unhandled_input(event: InputEvent) -> void:
 	if ui==null:
@@ -674,15 +751,21 @@ func _unhandled_input(event: InputEvent) -> void:
 			KEY_B: ui.show_panel("build")
 			KEY_M: ui.show_panel("map")
 			KEY_F1: ui.show_panel("guide")
+			KEY_F2: ui.show_panel("homestead")
 			KEY_R: rotation_index = posmod(rotation_index+1,4)
 			KEY_V: _lift_building(mouse)
 			KEY_X: _select("demolish","")
 			KEY_1,KEY_2,KEY_3,KEY_4,KEY_5:
 				_activate_quick_slot(int(event.physical_keycode)-int(KEY_1))
-			KEY_Z: _select("plant","")
-			KEY_C: _select("water","")
-			KEY_F: _select("fertilize","")
-			KEY_G: _select("harvest","")
+			KEY_QUOTELEFT:
+				ui.select_quick(-1)
+				_reset_tool()
+				NetworkManager.act("quick_select",{"slot":-1})
+			KEY_Q: _use_held()
+			KEY_Z: _farm_shortcut("plant")
+			KEY_C: _farm_shortcut("water")
+			KEY_F: _farm_shortcut("fertilize")
+			KEY_G: _farm_shortcut("harvest")
 			KEY_SPACE:
 				NetworkManager.act("roll")
 				sound.play_cue("roll")
@@ -698,6 +781,15 @@ func _unhandled_input(event: InputEvent) -> void:
 				get_viewport().set_input_as_handled()
 			return
 		var args: Dictionary = {"x":mouse.x,"y":mouse.y}
+		if chosen=="guard_patrol":
+			if event.button_index==MOUSE_BUTTON_LEFT and patrol_points.size()<8:
+				var point: Vector2 = ZoneManager.center(ZoneManager.tile_at(mouse))
+				patrol_points.append([point.x,point.y])
+			elif event.button_index==MOUSE_BUTTON_RIGHT:
+				NetworkManager.act("guard_patrol",{"id":building_id,"points":patrol_points.duplicate(true)})
+				_reset_tool()
+			get_viewport().set_input_as_handled()
+			return
 		if not chosen.is_empty():
 			if event.button_index==MOUSE_BUTTON_RIGHT:
 				_reset_tool()
@@ -712,7 +804,12 @@ func _unhandled_input(event: InputEvent) -> void:
 				elif chosen=="demolish":
 					args.id = str(_aim_building(mouse).get("id",""))
 					args.floor_only = Input.is_physical_key_pressed(KEY_SHIFT)
+				elif chosen=="claim_plot" and not painter.selection_error.is_empty():
+					get_viewport().set_input_as_handled()
+					return
 				NetworkManager.act(chosen,args)
+				if chosen=="claim_plot":
+					_reset_tool()
 				if chosen=="move_building" and painter.selection_error.is_empty():
 					_reset_tool()
 				sound.play_cue("tool")

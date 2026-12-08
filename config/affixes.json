@@ -142,5 +142,57 @@
     "stat_modifiers": {
       "speed": 0.11
     }
+  },
+  {
+    "id": "armor_4",
+    "name": "气定",
+    "target_type": "armor",
+    "stat_modifiers": {
+      "cost": -0.09
+    }
+  },
+  {
+    "id": "armor_5",
+    "name": "醒目",
+    "target_type": "armor",
+    "stat_modifiers": {
+      "crit": 0.07
+    }
+  },
+  {
+    "id": "armor_6",
+    "name": "识材",
+    "target_type": "armor",
+    "stat_modifiers": {
+      "quality": 0.12
+    }
+  },
+  {
+    "id": "armor_7",
+    "name": "利落",
+    "target_type": "armor",
+    "stat_modifiers": {
+      "speed": 0.065
+    }
+  },
+  {
+    "id": "tool_4",
+    "name": "深凿",
+    "target_type": "tool",
+    "roles": [
+      "pick",
+      "axe"
+    ],
+    "stat_modifiers": {
+      "power": 0.25
+    }
+  },
+  {
+    "id": "tool_5",
+    "name": "丰收",
+    "target_type": "tool",
+    "stat_modifiers": {
+      "yield": 0.3
+    }
   }
 ]

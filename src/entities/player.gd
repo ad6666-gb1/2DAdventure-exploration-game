@@ -1,6 +1,8 @@
 class_name IslandPlayer
 extends RefCounted
 
+const EAT_SPAN: float = 0.86
+
 static func create(uuid: String, name: String, spawn: Vector2) -> Dictionary:
 	return {
 		"id": uuid, "name": name, "zone": ZoneManager.HOME, "x": spawn.x, "y": spawn.y,
@@ -18,6 +20,13 @@ static func move_to(player: Dictionary, position: Vector2) -> void:
 	player.x = position.x
 	player.y = position.y
 
+static func start_eating(player: Dictionary, item_id: String) -> void:
+	player.action = "eat"
+	player.action_left = EAT_SPAN
+	player.action_span = EAT_SPAN
+	player.action_seq = int(player.get("action_seq",0))+1
+	player.actor_item = item_id
+
 static func pace(player: Dictionary, delta: float, hours: float, walkable: Callable) -> void:
 	player.action_left = maxf(0.0, float(player.action_left) - delta)
 	player.attack_left = maxf(0.0, float(player.attack_left) - delta)
@@ -28,13 +37,15 @@ static func pace(player: Dictionary, delta: float, hours: float, walkable: Calla
 	var direction: Vector2 = Vector2(float(player.move[0]), float(player.move[1])).limit_length(1.0)
 	var rolling: bool = float(player.roll_left) > 0.0
 	var attacking: bool = player.action=="attack" and float(player.action_left)>0.0
-	var working: bool = player.action=="tool" and float(player.action_left)>0.0
+	var working: bool = player.action in ["tool","eat"] and float(player.action_left)>0.0
 	if rolling:
 		direction = Vector2(float(player.dx), float(player.dy))
 	elif working:
 		direction = Vector2.ZERO
 	var sprinting: bool = not direction.is_zero_approx() and player.sprint and float(player.stamina) > 2.0
 	var speed: float = 164.0 if sprinting else 110.0
+	if not direction.is_zero_approx():
+		speed *= 1.0 + IslandGear.attuned(player, "move")
 	if attacking:
 		var elapsed: float = float(player.get("combat_span",0.49))-float(player.action_left)
 		var contact: float = float(player.get("combat_windup",0.23))

@@ -46,7 +46,7 @@
         "item_id": "game_meat",
         "min": 1,
         "max": 3,
-        "chance": 1.0,
+        "chance": 1,
         "quality_bonus": 0
       },
       {
@@ -61,7 +61,28 @@
         "min": 1,
         "max": 2,
         "chance": 0.38,
-        "quality_bonus": 0.0
+        "quality_bonus": 0
+      },
+      {
+        "item_id": "bronze_legs",
+        "min": 1,
+        "max": 1,
+        "chance": 0.058,
+        "quality_bonus": 0.16
+      },
+      {
+        "item_id": "bronze_cape",
+        "min": 1,
+        "max": 1,
+        "chance": 0.09,
+        "quality_bonus": 0.16
+      },
+      {
+        "item_id": "bronze_hood",
+        "min": 1,
+        "max": 1,
+        "chance": 0.05,
+        "quality_bonus": 0.24
       }
     ],
     "behavior": "charge",
@@ -130,7 +151,21 @@
         "min": 1,
         "max": 2,
         "chance": 0.38,
-        "quality_bonus": 0.0
+        "quality_bonus": 0
+      },
+      {
+        "item_id": "bronze_neck",
+        "min": 1,
+        "max": 1,
+        "chance": 0.075,
+        "quality_bonus": 0.22
+      },
+      {
+        "item_id": "bronze_boots",
+        "min": 1,
+        "max": 1,
+        "chance": 0.06,
+        "quality_bonus": 0.29
       }
     ],
     "behavior": "swarm",
@@ -162,6 +197,34 @@
         "max": 5,
         "chance": 0.8,
         "quality_bonus": 0.3
+      },
+      {
+        "item_id": "bronze_offhand",
+        "min": 1,
+        "max": 1,
+        "chance": 0.15,
+        "quality_bonus": 0.52
+      },
+      {
+        "item_id": "bronze_ring",
+        "min": 1,
+        "max": 1,
+        "chance": 0.27,
+        "quality_bonus": 0.52
+      },
+      {
+        "item_id": "bronze_coat",
+        "min": 1,
+        "max": 1,
+        "chance": 0.18,
+        "quality_bonus": 0.5
+      },
+      {
+        "item_id": "reforging_core",
+        "min": 1,
+        "max": 1,
+        "chance": 0.22,
+        "quality_bonus": 0.16
       }
     ],
     "behavior": "charge",
@@ -184,7 +247,7 @@
         "skill_id": "charge",
         "windup": 0.92,
         "radius": 60,
-        "damage_mult": 1.0
+        "damage_mult": 1
       },
       {
         "threshold": 0.66,
@@ -222,6 +285,27 @@
         "max": 7,
         "chance": 1,
         "quality_bonus": 1
+      },
+      {
+        "item_id": "bronze_ring",
+        "min": 1,
+        "max": 1,
+        "chance": 0.48,
+        "quality_bonus": 0.84
+      },
+      {
+        "item_id": "bronze_neck",
+        "min": 1,
+        "max": 1,
+        "chance": 0.48,
+        "quality_bonus": 0.84
+      },
+      {
+        "item_id": "reforging_core",
+        "min": 1,
+        "max": 1,
+        "chance": 1,
+        "quality_bonus": 0.16
       }
     ],
     "behavior": "boss",
@@ -284,6 +368,27 @@
         "max": 2,
         "chance": 0.38,
         "quality_bonus": 0.08
+      },
+      {
+        "item_id": "mycelium_legs",
+        "min": 1,
+        "max": 1,
+        "chance": 0.058,
+        "quality_bonus": 0.235
+      },
+      {
+        "item_id": "mycelium_cape",
+        "min": 1,
+        "max": 1,
+        "chance": 0.09,
+        "quality_bonus": 0.235
+      },
+      {
+        "item_id": "mycelium_hood",
+        "min": 1,
+        "max": 1,
+        "chance": 0.05,
+        "quality_bonus": 0.315
       }
     ],
     "behavior": "grazer",
@@ -315,6 +420,20 @@
         "max": 2,
         "chance": 0.38,
         "quality_bonus": 0.08
+      },
+      {
+        "item_id": "mycelium_neck",
+        "min": 1,
+        "max": 1,
+        "chance": 0.075,
+        "quality_bonus": 0.295
+      },
+      {
+        "item_id": "mycelium_boots",
+        "min": 1,
+        "max": 1,
+        "chance": 0.06,
+        "quality_bonus": 0.365
       }
     ],
     "behavior": "swarm",
@@ -377,6 +496,34 @@
         "max": 5,
         "chance": 0.8,
         "quality_bonus": 0.3
+      },
+      {
+        "item_id": "mycelium_offhand",
+        "min": 1,
+        "max": 1,
+        "chance": 0.15,
+        "quality_bonus": 0.595
+      },
+      {
+        "item_id": "mycelium_ring",
+        "min": 1,
+        "max": 1,
+        "chance": 0.27,
+        "quality_bonus": 0.595
+      },
+      {
+        "item_id": "mycelium_coat",
+        "min": 1,
+        "max": 1,
+        "chance": 0.18,
+        "quality_bonus": 0.575
+      },
+      {
+        "item_id": "reforging_core",
+        "min": 1,
+        "max": 1,
+        "chance": 0.26,
+        "quality_bonus": 0.16
       }
     ],
     "behavior": "ranged",
@@ -399,7 +546,7 @@
         "skill_id": "poison",
         "windup": 0.92,
         "radius": 67,
-        "damage_mult": 1.0
+        "damage_mult": 1
       },
       {
         "threshold": 0.66,
@@ -437,6 +584,27 @@
         "max": 7,
         "chance": 1,
         "quality_bonus": 1
+      },
+      {
+        "item_id": "mycelium_ring",
+        "min": 1,
+        "max": 1,
+        "chance": 0.48,
+        "quality_bonus": 0.9149999999999999
+      },
+      {
+        "item_id": "mycelium_neck",
+        "min": 1,
+        "max": 1,
+        "chance": 0.48,
+        "quality_bonus": 0.9149999999999999
+      },
+      {
+        "item_id": "reforging_core",
+        "min": 1,
+        "max": 1,
+        "chance": 1,
+        "quality_bonus": 0.16
       }
     ],
     "behavior": "boss",
@@ -468,6 +636,27 @@
         "max": 2,
         "chance": 0.38,
         "quality_bonus": 0.16
+      },
+      {
+        "item_id": "tidal_legs",
+        "min": 1,
+        "max": 1,
+        "chance": 0.058,
+        "quality_bonus": 0.31
+      },
+      {
+        "item_id": "tidal_cape",
+        "min": 1,
+        "max": 1,
+        "chance": 0.09,
+        "quality_bonus": 0.31
+      },
+      {
+        "item_id": "tidal_hood",
+        "min": 1,
+        "max": 1,
+        "chance": 0.05,
+        "quality_bonus": 0.39
       }
     ],
     "behavior": "guard",
@@ -499,6 +688,20 @@
         "max": 2,
         "chance": 0.38,
         "quality_bonus": 0.16
+      },
+      {
+        "item_id": "tidal_neck",
+        "min": 1,
+        "max": 1,
+        "chance": 0.075,
+        "quality_bonus": 0.37
+      },
+      {
+        "item_id": "tidal_boots",
+        "min": 1,
+        "max": 1,
+        "chance": 0.06,
+        "quality_bonus": 0.43999999999999995
       }
     ],
     "behavior": "charge",
@@ -592,6 +795,34 @@
         "max": 5,
         "chance": 0.8,
         "quality_bonus": 0.3
+      },
+      {
+        "item_id": "tidal_offhand",
+        "min": 1,
+        "max": 1,
+        "chance": 0.15,
+        "quality_bonus": 0.67
+      },
+      {
+        "item_id": "tidal_ring",
+        "min": 1,
+        "max": 1,
+        "chance": 0.27,
+        "quality_bonus": 0.67
+      },
+      {
+        "item_id": "tidal_coat",
+        "min": 1,
+        "max": 1,
+        "chance": 0.18,
+        "quality_bonus": 0.65
+      },
+      {
+        "item_id": "reforging_core",
+        "min": 1,
+        "max": 1,
+        "chance": 0.3,
+        "quality_bonus": 0.16
       }
     ],
     "behavior": "guard",
@@ -614,7 +845,7 @@
         "skill_id": "tide",
         "windup": 0.92,
         "radius": 74,
-        "damage_mult": 1.0
+        "damage_mult": 1
       },
       {
         "threshold": 0.66,
@@ -652,6 +883,27 @@
         "max": 7,
         "chance": 1,
         "quality_bonus": 1
+      },
+      {
+        "item_id": "tidal_ring",
+        "min": 1,
+        "max": 1,
+        "chance": 0.48,
+        "quality_bonus": 0.99
+      },
+      {
+        "item_id": "tidal_neck",
+        "min": 1,
+        "max": 1,
+        "chance": 0.48,
+        "quality_bonus": 0.99
+      },
+      {
+        "item_id": "reforging_core",
+        "min": 1,
+        "max": 1,
+        "chance": 1,
+        "quality_bonus": 0.16
       }
     ],
     "behavior": "boss",
@@ -714,6 +966,27 @@
         "max": 2,
         "chance": 0.38,
         "quality_bonus": 0.24
+      },
+      {
+        "item_id": "ember_legs",
+        "min": 1,
+        "max": 1,
+        "chance": 0.058,
+        "quality_bonus": 0.385
+      },
+      {
+        "item_id": "ember_cape",
+        "min": 1,
+        "max": 1,
+        "chance": 0.09,
+        "quality_bonus": 0.385
+      },
+      {
+        "item_id": "ember_hood",
+        "min": 1,
+        "max": 1,
+        "chance": 0.05,
+        "quality_bonus": 0.46499999999999997
       }
     ],
     "behavior": "guard",
@@ -776,6 +1049,20 @@
         "max": 2,
         "chance": 0.38,
         "quality_bonus": 0.24
+      },
+      {
+        "item_id": "ember_neck",
+        "min": 1,
+        "max": 1,
+        "chance": 0.075,
+        "quality_bonus": 0.44499999999999995
+      },
+      {
+        "item_id": "ember_boots",
+        "min": 1,
+        "max": 1,
+        "chance": 0.06,
+        "quality_bonus": 0.5149999999999999
       }
     ],
     "behavior": "grazer",
@@ -807,6 +1094,34 @@
         "max": 5,
         "chance": 0.8,
         "quality_bonus": 0.3
+      },
+      {
+        "item_id": "ember_offhand",
+        "min": 1,
+        "max": 1,
+        "chance": 0.15,
+        "quality_bonus": 0.745
+      },
+      {
+        "item_id": "ember_ring",
+        "min": 1,
+        "max": 1,
+        "chance": 0.27,
+        "quality_bonus": 0.745
+      },
+      {
+        "item_id": "ember_coat",
+        "min": 1,
+        "max": 1,
+        "chance": 0.18,
+        "quality_bonus": 0.725
+      },
+      {
+        "item_id": "reforging_core",
+        "min": 1,
+        "max": 1,
+        "chance": 0.33999999999999997,
+        "quality_bonus": 0.16
       }
     ],
     "behavior": "ranged",
@@ -829,7 +1144,7 @@
         "skill_id": "fireline",
         "windup": 0.92,
         "radius": 81,
-        "damage_mult": 1.0
+        "damage_mult": 1
       },
       {
         "threshold": 0.66,
@@ -867,6 +1182,27 @@
         "max": 7,
         "chance": 1,
         "quality_bonus": 1
+      },
+      {
+        "item_id": "ember_ring",
+        "min": 1,
+        "max": 1,
+        "chance": 0.48,
+        "quality_bonus": 1.065
+      },
+      {
+        "item_id": "ember_neck",
+        "min": 1,
+        "max": 1,
+        "chance": 0.48,
+        "quality_bonus": 1.065
+      },
+      {
+        "item_id": "reforging_core",
+        "min": 1,
+        "max": 1,
+        "chance": 1,
+        "quality_bonus": 0.16
       }
     ],
     "behavior": "boss",
@@ -898,6 +1234,27 @@
         "max": 2,
         "chance": 0.38,
         "quality_bonus": 0.32
+      },
+      {
+        "item_id": "glacier_legs",
+        "min": 1,
+        "max": 1,
+        "chance": 0.058,
+        "quality_bonus": 0.45999999999999996
+      },
+      {
+        "item_id": "glacier_cape",
+        "min": 1,
+        "max": 1,
+        "chance": 0.09,
+        "quality_bonus": 0.45999999999999996
+      },
+      {
+        "item_id": "glacier_hood",
+        "min": 1,
+        "max": 1,
+        "chance": 0.05,
+        "quality_bonus": 0.54
       }
     ],
     "behavior": "swarm",
@@ -929,6 +1286,20 @@
         "max": 2,
         "chance": 0.38,
         "quality_bonus": 0.32
+      },
+      {
+        "item_id": "glacier_neck",
+        "min": 1,
+        "max": 1,
+        "chance": 0.075,
+        "quality_bonus": 0.52
+      },
+      {
+        "item_id": "glacier_boots",
+        "min": 1,
+        "max": 1,
+        "chance": 0.06,
+        "quality_bonus": 0.59
       }
     ],
     "behavior": "ambush",
@@ -1022,6 +1393,34 @@
         "max": 5,
         "chance": 0.8,
         "quality_bonus": 0.3
+      },
+      {
+        "item_id": "glacier_offhand",
+        "min": 1,
+        "max": 1,
+        "chance": 0.15,
+        "quality_bonus": 0.8200000000000001
+      },
+      {
+        "item_id": "glacier_ring",
+        "min": 1,
+        "max": 1,
+        "chance": 0.27,
+        "quality_bonus": 0.8200000000000001
+      },
+      {
+        "item_id": "glacier_coat",
+        "min": 1,
+        "max": 1,
+        "chance": 0.18,
+        "quality_bonus": 0.8
+      },
+      {
+        "item_id": "reforging_core",
+        "min": 1,
+        "max": 1,
+        "chance": 0.38,
+        "quality_bonus": 0.16
       }
     ],
     "behavior": "swarm",
@@ -1044,7 +1443,7 @@
         "skill_id": "gust",
         "windup": 0.92,
         "radius": 88,
-        "damage_mult": 1.0
+        "damage_mult": 1
       },
       {
         "threshold": 0.66,
@@ -1082,6 +1481,27 @@
         "max": 7,
         "chance": 1,
         "quality_bonus": 1
+      },
+      {
+        "item_id": "glacier_ring",
+        "min": 1,
+        "max": 1,
+        "chance": 0.48,
+        "quality_bonus": 1.14
+      },
+      {
+        "item_id": "glacier_neck",
+        "min": 1,
+        "max": 1,
+        "chance": 0.48,
+        "quality_bonus": 1.14
+      },
+      {
+        "item_id": "reforging_core",
+        "min": 1,
+        "max": 1,
+        "chance": 1,
+        "quality_bonus": 0.16
       }
     ],
     "behavior": "boss",
@@ -1144,6 +1564,20 @@
         "max": 2,
         "chance": 0.38,
         "quality_bonus": 0.4
+      },
+      {
+        "item_id": "astral_neck",
+        "min": 1,
+        "max": 1,
+        "chance": 0.075,
+        "quality_bonus": 0.595
+      },
+      {
+        "item_id": "astral_boots",
+        "min": 1,
+        "max": 1,
+        "chance": 0.06,
+        "quality_bonus": 0.665
       }
     ],
     "behavior": "swarm",
@@ -1206,6 +1640,27 @@
         "max": 2,
         "chance": 0.38,
         "quality_bonus": 0.4
+      },
+      {
+        "item_id": "astral_legs",
+        "min": 1,
+        "max": 1,
+        "chance": 0.058,
+        "quality_bonus": 0.535
+      },
+      {
+        "item_id": "astral_cape",
+        "min": 1,
+        "max": 1,
+        "chance": 0.09,
+        "quality_bonus": 0.535
+      },
+      {
+        "item_id": "astral_hood",
+        "min": 1,
+        "max": 1,
+        "chance": 0.05,
+        "quality_bonus": 0.615
       }
     ],
     "behavior": "guard",
@@ -1237,6 +1692,34 @@
         "max": 5,
         "chance": 0.8,
         "quality_bonus": 0.3
+      },
+      {
+        "item_id": "astral_offhand",
+        "min": 1,
+        "max": 1,
+        "chance": 0.15,
+        "quality_bonus": 0.895
+      },
+      {
+        "item_id": "astral_ring",
+        "min": 1,
+        "max": 1,
+        "chance": 0.27,
+        "quality_bonus": 0.895
+      },
+      {
+        "item_id": "astral_coat",
+        "min": 1,
+        "max": 1,
+        "chance": 0.18,
+        "quality_bonus": 0.875
+      },
+      {
+        "item_id": "reforging_core",
+        "min": 1,
+        "max": 1,
+        "chance": 0.42000000000000004,
+        "quality_bonus": 0.16
       }
     ],
     "behavior": "ambush",
@@ -1259,7 +1742,7 @@
         "skill_id": "warp",
         "windup": 0.92,
         "radius": 95,
-        "damage_mult": 1.0
+        "damage_mult": 1
       },
       {
         "threshold": 0.66,
@@ -1297,6 +1780,27 @@
         "max": 7,
         "chance": 1,
         "quality_bonus": 1
+      },
+      {
+        "item_id": "astral_ring",
+        "min": 1,
+        "max": 1,
+        "chance": 0.48,
+        "quality_bonus": 1.2149999999999999
+      },
+      {
+        "item_id": "astral_neck",
+        "min": 1,
+        "max": 1,
+        "chance": 0.48,
+        "quality_bonus": 1.2149999999999999
+      },
+      {
+        "item_id": "reforging_core",
+        "min": 1,
+        "max": 1,
+        "chance": 1,
+        "quality_bonus": 0.16
       }
     ],
     "behavior": "boss",

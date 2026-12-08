@@ -12,6 +12,7 @@ The verified environment is Windows with [Godot 4.7.2 Standard](https://godoteng
 $godot = 'C:/path/to/Godot_v4.7.2-stable_win64_console.exe'
 powershell -NoProfile -ExecutionPolicy Bypass -File scripts/test_game.ps1 -Godot $godot
 powershell -NoProfile -ExecutionPolicy Bypass -File scripts/test_lan.ps1 -Godot $godot -VoyageRoute
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts/test_lan.ps1 -Godot $godot -WideVoyageRoute
 ```
 
 ## Windows 构建 · Windows build

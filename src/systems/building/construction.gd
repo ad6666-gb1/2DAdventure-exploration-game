@@ -36,6 +36,7 @@ static func reindex(zone: Dictionary) -> void:
 		for tile: Vector2i in footprint(spec, ZoneManager.tile_at(IslandPlayer.point(building)), int(building.rot)):
 			occupancy[ZoneManager.key(tile)] = building.id
 	zone.occupancy = occupancy
+	_touch_layout(zone)
 
 static func install(zone: Dictionary, id: String, point: Vector2, owner: String, rotation: int) -> Dictionary:
 	var spec: Dictionary = ConfigDB.entry("buildings", id)
@@ -52,7 +53,11 @@ static func install(zone: Dictionary, id: String, point: Vector2, owner: String,
 	if not spec.free_place and spec.get("kind", "") != "floor":
 		for cell: Vector2i in footprint(spec, tile, rotation):
 			zone.occupancy[ZoneManager.key(cell)] = key
+	_touch_layout(zone)
 	return building
+
+static func _touch_layout(zone: Dictionary) -> void:
+	zone.layout_revision = int(zone.get("layout_revision",0))+1
 
 static func placement_anchor(spec: Dictionary, point: Vector2) -> Vector2:
 	return point if spec.get("free_place",false) else ZoneManager.center(ZoneManager.tile_at(point))
@@ -80,10 +85,51 @@ static func brush(spec: Dictionary, start: Vector2i, finish: Vector2i, rotation:
 
 static func plot_at(plots: Dictionary,point: Vector2) -> String:
 	for id: String in plots:
-		var origin: Vector2 = IslandPlayer.point(plots[id])
-		if Rect2(origin-PLOT_HALF_SIZE,PLOT_HALF_SIZE*2.0).has_point(point):
+		if plot_rect(plots[id]).has_point(point):
 			return id
 	return ""
+
+static func plot_rect(plot: Dictionary) -> Rect2:
+	var rect: Array = plot.get("bounds",[])
+	if rect.size()==4:
+		return Rect2(float(rect[0]),float(rect[1]),float(rect[2]),float(rect[3]))
+	var origin: Vector2 = IslandPlayer.point(plot)
+	return Rect2(origin-PLOT_HALF_SIZE,PLOT_HALF_SIZE*2.0)
+
+static func plot_for_building(plots: Dictionary, building: Dictionary) -> String:
+	var anchor: Vector2 = IslandPlayer.point(building)
+	var plot_id: String = plot_at(plots,anchor)
+	if plot_id.is_empty():
+		return ""
+	var spec: Dictionary = ConfigDB.entry("buildings",str(building.kind))
+	if spec.is_empty() or spec.free_place:
+		return plot_id
+	var rect: Rect2 = plot_rect(plots[plot_id])
+	for cell: Vector2i in footprint(spec,ZoneManager.tile_at(anchor),int(building.rot)):
+		if not rect.has_point(ZoneManager.center(cell)):
+			return ""
+	return plot_id
+
+static func max_hp(building: Dictionary) -> float:
+	var spec: Dictionary = ConfigDB.entry("buildings",str(building.get("kind","")))
+	return float(spec.get("max_hp",0.0)) * (2.0 if not str(building.get("plot_id","")).is_empty() else 1.0)
+
+static func apply_plot_bonuses(zone: Dictionary, plots: Dictionary) -> void:
+	for building: Dictionary in zone.get("buildings",{}).values():
+		_apply_plot_bonus(building,plots)
+
+static func _apply_plot_bonus(building: Dictionary, plots: Dictionary) -> void:
+	var previous: String = str(building.get("plot_id",""))
+	var plot_id: String = plot_for_building(plots,building)
+	if previous==plot_id:
+		return
+	var old_max: float = max_hp(building)
+	if plot_id.is_empty():
+		building.erase("plot_id")
+	else:
+		building.plot_id = plot_id
+	if old_max>0.0:
+		building.hp = clampf(float(building.hp)/old_max,0.0,1.0)*max_hp(building)
 
 static func placement_error(zone: Dictionary, player: Dictionary, spec: Dictionary, point: Vector2, rotation: int,
 		actors: Array=[],market: Dictionary={},moving_id: String="",copies: int=1) -> String:
@@ -107,13 +153,15 @@ static func placement_error(zone: Dictionary, player: Dictionary, spec: Dictiona
 	var plots: Dictionary = market.get("plots",{})
 	for cell: Vector2i in footprint(spec, tile, rotation):
 		var key: String = ZoneManager.key(cell)
-		if not bounds(zone, cell) or zone.get("terrain", {}).get(key, "") == "water":
+		if not bounds(zone, cell) or WorldMap.surface(zone,cell) == "water":
 			return "这里无法建造"
 		if zone.get("dock_tiles",{}).has(key):
 			return "请留出公共码头的通道"
-		if exclusive:
+		if zone.get("town_reserved",{}).has(key):
+			return "请留出主城的公共用地"
+		if exclusive or zone.get("expansion_enabled",false):
 			var plot: String = plot_at(plots,anchor if spec.free_place else ZoneManager.center(cell))
-			if spec.get("category","")=="market" and spec.kind!="board" and (plot.is_empty() or plots[plot].owner!=player.id):
+			if exclusive and spec.get("category","")=="market" and spec.kind!="board" and (plot.is_empty() or plots[plot].owner!=player.id):
 				return "商铺设施必须建在自己的地皮"
 			if not plot.is_empty() and plots[plot].owner!=player.id:
 				return "此处属于另一位店主"
@@ -163,7 +211,8 @@ static func place(zone: Dictionary, player: Dictionary, id: String, point: Vecto
 		return error
 	if Inventory.consume(player.bag, spec.build_cost) < 0.0:
 		return "建造材料不足"
-	install(zone, id, point, str(player.id), rotation)
+	var building: Dictionary = install(zone, id, point, str(player.id), rotation)
+	_apply_plot_bonus(building,market.get("plots",{}))
 	return ""
 
 static func relocation_error(zone: Dictionary, player: Dictionary, id: String) -> String:
@@ -205,7 +254,48 @@ static func relocate(zone: Dictionary, player: Dictionary, id: String, point: Ve
 	if solid:
 		for cell: Vector2i in footprint(spec,ZoneManager.tile_at(anchor),rotation):
 			zone.occupancy[ZoneManager.key(cell)] = next_id
+	_apply_plot_bonus(building,market.get("plots",{}))
+	_touch_layout(zone)
 	return ""
+
+static func repair(zone: Dictionary, player: Dictionary, id: String) -> String:
+	var building: Dictionary = zone.get("buildings",{}).get(id,{})
+	if building.is_empty() or str(building.owner)!=str(player.id):
+		return "只能维修自己的设施"
+	var spec: Dictionary = ConfigDB.entry("buildings",str(building.kind))
+	if BuildingUse.distance_to(spec,building,IslandPlayer.point(player))>REACH:
+		return "请靠近要维修的设施"
+	return _repair(player,[building])
+
+static func repair_plot(zone: Dictionary, player: Dictionary, plot_id: String, plots: Dictionary) -> String:
+	var plot: Dictionary = plots.get(plot_id,{})
+	if plot.is_empty() or str(plot.owner)!=str(player.id):
+		return "请选择自己的地皮"
+	if not plot_rect(plot).grow(REACH).has_point(IslandPlayer.point(player)):
+		return "请靠近要维修的地皮"
+	var buildings: Array = zone.get("buildings",{}).values().filter(func(building: Dictionary) -> bool:
+		return str(building.get("plot_id",""))==plot_id and str(building.owner)==str(player.id))
+	return _repair(player,buildings)
+
+static func _repair(player: Dictionary, buildings: Array) -> String:
+	var damaged: Array[Dictionary] = []
+	var costs: Array[Dictionary] = []
+	for building: Dictionary in buildings:
+		var limit: float = max_hp(building)
+		if limit<=0.0 or float(building.hp)>=limit:
+			continue
+		var lost: float = (limit-float(building.hp))/limit
+		var spec: Dictionary = ConfigDB.entry("buildings",str(building.kind))
+		for materials: Dictionary in spec.build_cost:
+			costs.append({"item_id":materials.item_id,"count":maxi(1,ceili(float(materials.count)*lost))})
+		damaged.append(building)
+	if damaged.is_empty():
+		return "设施完好，无需维修"
+	if Inventory.consume(player.bag,costs)<0.0:
+		return "维修材料不足"
+	for building: Dictionary in damaged:
+		building.hp = max_hp(building)
+	return "已修复 %d 处设施" % damaged.size()
 
 static func room_bonus(zone: Dictionary, start: Vector2i) -> float:
 	var queue: Array[Vector2i] = [start]

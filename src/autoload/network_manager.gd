@@ -3,7 +3,7 @@ extends Node
 const GAME_PORT: int = 41235
 const DISCOVERY_PORT: int = 41234
 const MAX_PLAYERS: int = 8
-const VERSION: String = "1.15.0"
+const VERSION: String = "1.16.0"
 const SNAPSHOT_CHUNK_SIZE: int = 1160
 const MAX_SNAPSHOT_CHUNKS: int = 128
 
@@ -280,9 +280,13 @@ func rpc_request_place_building(zone_id: String,tile_pos: Vector2,building_id: S
 
 func _rate(peer: int) -> bool:
 	var now: int = Time.get_ticks_msec()
-	if now-int(command_at.get(peer,-100))<25:
+	var window: Dictionary = command_at.get(peer,{})
+	if window.is_empty() or now-int(window.start)>=250:
+		window = {"start":now,"count":0}
+		command_at[peer] = window
+	if int(window.count)>=10:
 		return false
-	command_at[peer] = now
+	window.count = int(window.count)+1
 	return true
 
 func _execute(uuid: String,action: String,args: Dictionary,peer: int) -> void:
@@ -333,7 +337,10 @@ func _send_view(peer: int,uuid: String) -> void:
 		known_zone[peer] = id
 		known_map[peer] = _map_signatures(id,zone)
 		if not zone_packets.has(id):
-			zone_packets[id] = _compressed({"frame":frame_number,"zone":zone})
+			var published: Dictionary = zone.duplicate()
+			for field: String in ["base_props","prop_changes","stream_chunks","wildlife_live","wildlife_dead","field_visitors"]:
+				published.erase(field)
+			zone_packets[id] = _compressed({"frame":frame_number,"zone":published})
 		zone_changed_remote.rpc_id(peer,zone_packets[id])
 	elif frame_number % 5==0:
 		var signatures: Dictionary = _map_signatures(id,zone)
@@ -342,6 +349,10 @@ func _send_view(peer: int,uuid: String) -> void:
 		for layer: String in signatures:
 			if prior.get(layer)!=signatures[layer]:
 				changes[layer] = zone[layer]
+		if changes.has("terrain_revision"):
+			for layer: String in ["terrain","voyage_surface","voyage_chart"]:
+				if zone.has(layer):
+					changes[layer] = zone[layer]
 		if changes.size()>1:
 			map_changed_remote.rpc_id(peer,_compressed(changes))
 			known_map[peer] = signatures
@@ -352,11 +363,13 @@ func _send_view(peer: int,uuid: String) -> void:
 	var lesson: int = int(self_data.get("frontier_lesson",FrontierGuide.COMPLETE))
 	var quick_slots: Array = self_data.get("quick_slots",[])
 	var campaign: Dictionary = view.get("campaign",{})
-	var signature: int = hash([self_data.bag,self_data.equipment,self_data.seed,self_data.buffs,self_data.stamina_cap,lesson,quick_slots,market_summary,view.unlocks,view.rules,campaign])
+	var personal: Dictionary = {"quest_log":self_data.get("quest_log",{}),"mastery":self_data.get("mastery",{}),
+		"craft_mastery":self_data.get("craft_mastery",{}),"reforge_pity":self_data.get("reforge_pity",{})}
+	var signature: int = hash([self_data.bag,self_data.equipment,self_data.seed,self_data.buffs,self_data.stamina_cap,lesson,quick_slots,market_summary,view.unlocks,view.rules,campaign,personal])
 	if int(known_inventory.get(peer,0))!=signature and (changed_zone or frame_number%3==0):
 		private_changed_remote.rpc_id(peer,_compressed({"bag":self_data.bag,"equipment":self_data.equipment,
 			"seed":self_data.seed,"buffs":self_data.buffs,"stamina_cap":self_data.stamina_cap,"frontier_lesson":lesson,"quick_slots":quick_slots,
-			"market":market_summary,"rules":view.rules,"unlocks":view.unlocks,"campaign":campaign}))
+			"market":market_summary,"rules":view.rules,"unlocks":view.unlocks,"campaign":campaign}.merged(personal)))
 		known_inventory[peer] = signature
 	var actors: Dictionary = view.actors
 	# Compact motion state for the current zone only.
@@ -389,7 +402,8 @@ func _send_view(peer: int,uuid: String) -> void:
 	var packet: Dictionary = {"zone_id":id,"frame":frame_number,"actors":actors,"clock":view.clock,
 		"raid":view.raid,"ready_count":view.ready_count,"online_count":view.online_count}
 	var entities: Dictionary = {"enemies":mobs,"projectiles":zone.projectiles,"drops":zone.drops,
-		"visitors":visitor_motion,"clerks":clerk_motion,"outcomes":zone.get("outcomes",{})}
+		"visitors":visitor_motion,"clerks":clerk_motion,"outcomes":zone.get("outcomes",{}),
+		"settlers":zone.get("settlers",{}),"field_visitors":_public_field_visitors(zone)}
 	for field: String in entities:
 		if not entities[field].is_empty():
 			packet[field] = entities[field]
@@ -407,7 +421,19 @@ func _send_view(peer: int,uuid: String) -> void:
 func _map_signatures(id: String,zone: Dictionary) -> Dictionary:
 	if not map_signatures.has(id):
 		map_signatures[id] = {"buildings":hash(zone.buildings),"farms":hash(zone.farms),"props":hash(zone.props)}
+		for name: String in ["town_houses","town_solids","town_reserved","terrain_revision"]:
+			if zone.has(name):
+				map_signatures[id][name] = hash(zone[name])
 	return map_signatures[id]
+
+func _public_field_visitors(zone: Dictionary) -> Dictionary:
+	var result: Dictionary = {}
+	for visitor: Dictionary in zone.get("field_visitors",{}).values():
+		var row: Dictionary = visitor.duplicate()
+		row.erase("path")
+		row.erase("path_goal")
+		result[visitor.id] = row
+	return result
 
 @rpc("authority","call_remote","reliable",0)
 func zone_changed_remote(bytes: PackedByteArray) -> void:
@@ -419,7 +445,7 @@ func zone_changed_remote(bytes: PackedByteArray) -> void:
 func map_changed_remote(bytes: PackedByteArray) -> void:
 	var payload: Dictionary = _decoded(bytes)
 	if not client_zone.is_empty() and payload.get("id") == client_zone.id:
-		for name: String in ["buildings","props","farms"]:
+		for name: String in ["buildings","props","farms","town_houses","town_solids","town_reserved","terrain_revision","terrain","voyage_surface","voyage_chart"]:
 			if payload.has(name):
 				client_zone[name] = payload[name]
 		if payload.has("buildings"):
@@ -454,7 +480,7 @@ func rpc_snapshot(bytes: PackedByteArray) -> void:
 	if not actors.has(local_id) or client_private.is_empty():
 		return
 	frame_number = int(packet.frame)
-	for name: String in ["enemies","projectiles","drops","visitors"]:
+	for name: String in ["enemies","projectiles","drops","visitors","settlers","field_visitors"]:
 		client_zone[name] = packet.get(name,{})
 	client_zone.outcomes = packet.get("outcomes",{})
 	packet.zone = client_zone

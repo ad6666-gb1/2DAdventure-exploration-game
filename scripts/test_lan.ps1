@@ -1,4 +1,4 @@
-param([string]$Godot = ".tools/Godot_v4.7.2-stable_win64_console.exe", [int]$Port = 42735, [switch]$ExpandedRoute, [switch]$VoyageRoute)
+param([string]$Godot = ".tools/Godot_v4.7.2-stable_win64_console.exe", [int]$Port = 42735, [switch]$ExpandedRoute, [switch]$VoyageRoute, [switch]$WideVoyageRoute)
 $ErrorActionPreference = "Stop"
 $project = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot "..")).Path
 $enginePath = if ([IO.Path]::IsPathRooted($Godot)) { $Godot } else { Join-Path $project $Godot }
@@ -8,7 +8,7 @@ $logs = Join-Path $project "logs/lan-$Port"
 $env:APPDATA = Join-Path $project ".tools/lan-saves-$Port"
 [void][IO.Directory]::CreateDirectory($env:APPDATA)
 $jobs = @{}
-$extra = if ($VoyageRoute) { ' --voyage-route' } elseif ($ExpandedRoute) { ' --expanded-route' } else { '' }
+$extra = if ($WideVoyageRoute) { ' --voyage-route --wide-route' } elseif ($VoyageRoute) { ' --voyage-route' } elseif ($ExpandedRoute) { ' --expanded-route' } else { '' }
 function Start-Peer([string]$role) {
     $params = @{
         FilePath = $engine

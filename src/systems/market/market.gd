@@ -77,7 +77,9 @@ func owned_land(point: Vector2, player: Dictionary) -> bool:
 	var key: String = plot_at(point)
 	return shared() or (not key.is_empty() and data.plots[key].owner == player.id)
 
-func acquire(home: Dictionary, player: Dictionary) -> String:
+func acquire(home: Dictionary, player: Dictionary, point: Vector2=Vector2.INF) -> String:
+	if home.get("expansion_enabled",false):
+		return _acquire_selected(home,player,point)
 	if shared():
 		return "当前使用共享店铺"
 	var active: Array = data.plots.values().filter(func(plot: Dictionary) -> bool: return plot.owner == player.id)
@@ -110,36 +112,131 @@ func acquire(home: Dictionary, player: Dictionary) -> String:
 			Construction.install(home,"shelf",rects[i],player.id,0)
 			Construction.install(home,"counter",rects[i]+Vector2(32,0),player.id,0)
 			Construction.install(home,"stock_chest",rects[i]+Vector2(-32,0),player.id,0)
+		Construction.apply_plot_bonuses(home,data.plots)
 		return "已购置地皮 · 地图上有金色界线"
 	return "商会地皮已售完"
+
+func _acquire_selected(home: Dictionary, player: Dictionary, point: Vector2) -> String:
+	if not point.is_finite() or point.distance_to(IslandPlayer.point(player))>Construction.REACH:
+		return "请靠近要认领的地皮"
+	var active: int = data.plots.values().filter(func(plot: Dictionary) -> bool: return plot.owner==player.id).size()
+	if rules.max_shops_per_player>0 and active>=rules.max_shops_per_player:
+		return "已达可持有的地皮上限"
+	var cell: Vector2i = ZoneManager.tile_at(point)
+	var rect := Rect2(Vector2(cell-Vector2i(2,2))*ZoneManager.TILE,Vector2(5,5)*ZoneManager.TILE)
+	var error: String = _plot_error(home,player,rect,data.plots)
+	if not error.is_empty():
+		return error
+	var price: int = 0 if active==0 else 120+active*70
+	var wallet: Dictionary = account(player)
+	if int(wallet.gold)<price:
+		return "买地需要 %d 金币" % price
+	var id: String = "land:"+ZoneManager.key(cell)
+	var plot: Dictionary = {"id":id,"owner":player.id,"level":1,"expansions":0}
+	_set_plot_rect(plot,rect)
+	wallet.gold = int(wallet.gold)-price
+	data.plots[id] = plot
+	Construction.apply_plot_bonuses(home,data.plots)
+	return "已认领地皮 · 地图已标出边界"
+
+static func plot_preview(home: Dictionary, player: Dictionary, point: Vector2, plots: Dictionary) -> Dictionary:
+	if not point.is_finite():
+		return {"error":"请选择地皮位置","rect":Rect2()}
+	var cell: Vector2i = ZoneManager.tile_at(point)
+	var rect := Rect2(Vector2(cell-Vector2i(2,2))*ZoneManager.TILE,Vector2(5,5)*ZoneManager.TILE)
+	var error: String = "请靠近要认领的地皮" if ZoneManager.center(cell).distance_to(IslandPlayer.point(player))>Construction.REACH else _plot_error(home,player,rect,plots)
+	return {"error":error,"rect":rect}
+
+static func _plot_error(home: Dictionary, player: Dictionary, rect: Rect2, plots: Dictionary, ignore: String="") -> String:
+	for id: String in plots:
+		if id!=ignore and rect.intersects(Construction.plot_rect(plots[id])):
+			return "这片土地与已有地皮重叠"
+	var first: Vector2i = ZoneManager.tile_at(rect.position)
+	var last: Vector2i = ZoneManager.tile_at(rect.end-Vector2.ONE)
+	for y: int in range(first.y,last.y+1):
+		for x: int in range(first.x,last.x+1):
+			var cell := Vector2i(x,y)
+			var key: String = ZoneManager.key(cell)
+			if not Construction.bounds(home,cell) or WorldMap.surface(home,cell) in ["water","hazard"]:
+				return "地皮必须建在完整的安全陆地上"
+			if home.get("portals",{}).has(key) or home.get("dock_tiles",{}).has(key) or home.get("town_reserved",{}).has(key) or IslandLandmark.reserves(home,cell):
+				return "请留出主城、路标和码头用地"
+			var building: Dictionary = Construction.at(home,cell,true)
+			if not building.is_empty() and str(building.owner)!=str(player.id):
+				return "地皮范围内有公共或他人的设施"
+	for building: Dictionary in home.get("buildings",{}).values():
+		if str(building.owner)!=str(player.id) and rect.has_point(IslandPlayer.point(building)):
+			return "地皮范围内有公共或他人的设施"
+	return ""
+
+func _set_plot_rect(plot: Dictionary, rect: Rect2) -> void:
+	plot.bounds = [rect.position.x,rect.position.y,rect.size.x,rect.size.y]
+	plot.x = rect.get_center().x
+	plot.y = rect.get_center().y
 
 func _claimable(home: Dictionary, center: Vector2) -> bool:
 	var half: Vector2 = Construction.PLOT_HALF_SIZE
 	var boundary: Rect2 = Rect2(center-half,half*2.0)
 	for plot: Dictionary in data.plots.values():
-		if boundary.intersects(Rect2(IslandPlayer.point(plot)-half,half*2.0)):
+		if boundary.intersects(Construction.plot_rect(plot)):
 			return false
 	var tile: Vector2i = ZoneManager.tile_at(center)
 	for y: int in range(-1,2):
 		for x: int in range(-2,3):
 			var cell: Vector2i = tile+Vector2i(x,y)
 			var key: String = ZoneManager.key(cell)
-			if not Construction.bounds(home,cell) or home.terrain.get(key,"") in ["water","hazard"]:
+			if not Construction.bounds(home,cell) or WorldMap.surface(home,cell) in ["water","hazard"]:
 				return false
 			if home.portals.has(key) or IslandLandmark.reserves(home,cell):
 				return false
 	return true
 
-func upgrade(player: Dictionary) -> String:
-	for plot: Dictionary in data.plots.values():
-		if plot.owner == player.id and int(plot.level)<3:
-			var price: int = 70 * int(plot.level)
-			if int(player.gold)<price:
+func upgrade(player: Dictionary, home: Dictionary={}, plot_id: String="") -> String:
+	for id: String in data.plots:
+		var plot: Dictionary = data.plots[id]
+		if (plot_id.is_empty() or id==plot_id) and plot.owner==player.id and int(plot.level)<3:
+			var price: int = 70*int(plot.level)
+			var wallet: Dictionary = account(player) if home.get("expansion_enabled",false) else player
+			if int(wallet.gold)<price:
 				return "升级需要 %d 金币" % price
-			player.gold = int(player.gold)-price
+			wallet.gold = int(wallet.gold)-price
 			plot.level = int(plot.level)+1
-			return "地皮已升级，进店偏好提高"
+			return "已升级地皮至 %d 级 · 可扩建并接纳更多难民" % int(plot.level)
 	return "没有可升级的地皮"
+
+func expand(home: Dictionary, player: Dictionary, plot_id: String, side: String) -> String:
+	var plot: Dictionary = data.plots.get(plot_id,{})
+	if plot.is_empty() or str(plot.owner)!=str(player.id):
+		return "请选择自己的地皮"
+	var spent: int = int(plot.get("expansions",0))
+	if spent>=int(plot.level)-1:
+		return "当前等级的地皮扩建次数已用完"
+	var rect: Rect2 = Construction.plot_rect(plot)
+	var step: float = ZoneManager.TILE*2.0
+	match side:
+		"north": rect = rect.grow_side(SIDE_TOP,step)
+		"south": rect = rect.grow_side(SIDE_BOTTOM,step)
+		"west": rect = rect.grow_side(SIDE_LEFT,step)
+		"east": rect = rect.grow_side(SIDE_RIGHT,step)
+		_: return "请选择扩建方向"
+	var error: String = _plot_error(home,player,rect,data.plots,plot_id)
+	if not error.is_empty():
+		return error
+	var price: int = 45+spent*35
+	var wallet: Dictionary = account(player)
+	if int(wallet.gold)<price:
+		return "扩建需要 %d 金币" % price
+	wallet.gold = int(wallet.gold)-price
+	plot.expansions = spent+1
+	_set_plot_rect(plot,rect)
+	Construction.apply_plot_bonuses(home,data.plots)
+	return "已扩建地皮"
+
+func claim_buff(player: Dictionary, plot_id: String, _which: String="") -> String:
+	var plot: Dictionary = data.plots.get(plot_id,{})
+	if plot.is_empty() or plot.owner!=player.id:
+		return "请选择自己的地皮"
+	return "地皮内的设施自动获得双倍耐久，可使用材料快速维修"
 
 func transfer(player: Dictionary, building: Dictionary, key: String, count: int, ratio: float, put: bool, unit_price: int=-1) -> String:
 	var spec: Dictionary = ConfigDB.entry("buildings",building.kind)
@@ -332,7 +429,8 @@ func tick(home: Dictionary, players: Dictionary, delta: float) -> void:
 		data.arrivals = int(data.get("arrivals",0))+arrivals
 	var customers: Array = home.visitors.values().filter(func(row: Dictionary) -> bool: return not row.get("resident",false))
 	var attendance: int = home.visitors.size() if is_frontier else customers.size()
-	if active and stocked and attendance<cap:
+	var trade_slot: bool = attendance<cap or (home.get("expansion_enabled",false) and cap>0 and customers.is_empty())
+	if active and stocked and trade_slot:
 		next_customer -= delta
 		if next_customer<=0:
 			var draw: float = 0.0
@@ -355,6 +453,8 @@ func _review(home: Dictionary, players: Dictionary) -> void:
 			declined_offers.erase(id)
 	var attractions: Dictionary = {}
 	for building: Dictionary in home.buildings.values():
+		if building.get("civic",false):
+			continue
 		var spec: Dictionary = ConfigDB.entry("buildings",building.kind)
 		var role: String = str(spec.get("kind",""))
 		if role=="shelf":

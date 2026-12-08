@@ -23,6 +23,7 @@ const DECOR: Dictionary = {
 	"bamboo":["拨开竹叶","leaf","operate",1.10,"细叶轻响，像海风拂过木窗。"],
 	"torch":["点亮松脂灯","flame","operate",0.81],
 	"lantern":["点亮提灯","flame","operate",0.81],
+	"wayfarer_lantern":["点亮行灯","flame","operate",0.81],
 	"paper_lamp":["点亮纸灯笼","flame","operate",0.96],
 	"frost_lamp":["点亮冰霜灯","flame","operate",0.89],
 	"carpet":["拍掉地毯灰尘","surface","operate",1.03,"掸掉了地毯上的碎草。"],

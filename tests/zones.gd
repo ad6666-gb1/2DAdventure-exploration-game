@@ -42,7 +42,7 @@ func _test() -> void:
 func _frontier_maps(maps: Script, db: Node) -> bool:
 	var methods: Array[Dictionary] = maps.get_script_method_list()
 	var generator: Array[Dictionary] = methods.filter(func(method: Dictionary) -> bool: return method.name=="generate")
-	if generator.is_empty() or generator[0].args.size()!=6:
+	if generator.is_empty() or generator[0].args.size()<6:
 		printerr("FAIL world generation must support an opt-in frontier layout")
 		return false
 	var manager: Node = root.get_node("ZoneManager")

@@ -4,6 +4,7 @@ extends RefCounted
 const WEAPON_TIMINGS: Dictionary = {
 	"melee":Vector2(0.23,0.39), "ranged":Vector2(0.31,0.47), "magic":Vector2(0.34,0.51),
 }
+const UNARMED: Dictionary = {"damage":9.0,"stamina_cost":2.0,"attack_speed":0.43,"range":42.0}
 const Arsenal = preload("res://src/systems/combat/creature_arsenal.gd")
 const Ecology = preload("res://src/systems/combat/creature_ecology.gd")
 
@@ -75,47 +76,59 @@ func create_enemy(zone: Dictionary, kind: String, position: Vector2, scale_hp: f
 func attack(zone: Dictionary, player: Dictionary, target: Vector2, heavy: bool) -> String:
 	if float(player.attack_left)>0.0 or not target.is_finite():
 		return ""
-	if float(player.action_left)>0.0 and player.action in ["tool","roll"]:
+	if float(player.action_left)>0.0 and player.action in ["tool","roll","eat"]:
 		return ""
 	var weapon: Dictionary = _weapon(player)
-	var item: Dictionary = ConfigDB.entry("items",weapon.id)
-	var mode: String = str(item.tags[0])
-	var cost: float = 10.0 if heavy else float(item.stats.stamina_cost)
-	var damage: float = float(item.stats.damage) * QualityTier.power(int(weapon.q)) * (1.65 if heavy else 1.0)
-	var cooldown: float = float(item.stats.attack_speed) * (1.42 if heavy else 1.0)
-	for id: String in weapon.affixes:
+	var unarmed: bool = weapon.is_empty()
+	var item_id: String = str(weapon.get("id",""))
+	var item: Dictionary = ConfigDB.entry("items",item_id)
+	var mode: String = "melee" if unarmed else str(item.tags[0])
+	var stats: Dictionary = UNARMED if unarmed else item.stats
+	var quality: float = 1.0 if unarmed else QualityTier.power(int(weapon.q))
+	var cost: float = 10.0 if heavy else float(stats.stamina_cost)
+	var damage: float = float(stats.damage) * quality * (1.65 if heavy else 1.0)
+	damage *= IslandGear.upgrade_power(weapon) * (1.0 + IslandGear.attuned(player, "damage"))
+	var speed: float = 1.0 + IslandGear.attuned(player, "speed")
+	var cooldown: float = float(stats.attack_speed) * (1.42 if heavy else 1.0)
+	for id: String in weapon.get("affixes",[]):
 		var mods: Dictionary = ConfigDB.entry("affixes",id).stat_modifiers
 		damage *= 1.0 + float(mods.get("damage",0.0))
-		cooldown /= 1.0 + float(mods.get("speed",0.0))
+		speed *= 1.0 + float(mods.get("speed",0.0))
 		cost *= 1.0 + float(mods.get("cost",0.0))
 		if rng.randf() < float(mods.get("crit",0.0)):
 			damage *= 1.6
 	if not Survival.spend(player,cost):
 		return "体力不足"
+	var critical: float = IslandGear.attuned(player, "crit")
+	if critical > 0.0 and rng.randf() < critical:
+		damage *= 1.6
 	var p: Vector2 = IslandPlayer.point(player)
 	var aim: Vector2 = p.direction_to(target)
 	if aim.is_zero_approx():
-		aim = Vector2(float(player.facing),0)
-	player.facing = -1 if aim.x < 0 else 1
+		aim = Vector2(float(player.dx),float(player.dy)).normalized()
+	if absf(aim.x)>0.05:
+		player.facing = -1 if aim.x<0.0 else 1
 	player.dx = aim.x
 	player.dy = aim.y
 	var timing: Vector2 = WEAPON_TIMINGS.get(mode,WEAPON_TIMINGS.melee)
 	var tempo: float = Survival.attack_interval(player)
 	var windup: float = (timing.y if heavy else timing.x)*tempo
 	var recovery: float = (0.33 if heavy else 0.26)*minf(tempo,1.25)
-	player.attack_left = maxf(cooldown*tempo,windup+recovery)
+	windup /= speed
+	recovery /= speed
+	player.attack_left = maxf(cooldown*tempo/speed,windup+recovery)
 	player.action = "attack"
 	player.action_left = windup+recovery
 	player.combat_span = windup+recovery
 	player.combat_windup = windup
 	player.combat_heavy = heavy
 	player.attack_mode = mode
-	player.attack_item = weapon.id
+	player.attack_item = item_id
 	player.combat_aim_x = target.x
 	player.combat_aim_y = target.y
 	player.action_seq = int(player.get("action_seq",0))+1
-	player.strike = {"mode":mode,"wait":windup,"damage":damage,"range":item.stats.get("range",65),
-		"owner":player.id,"heavy":heavy,"zone":zone.id,"x":aim.x,"y":aim.y}
+	player.strike = {"mode":mode,"wait":windup,"damage":damage,"range":stats.get("range",65),
+		"owner":player.id,"heavy":heavy,"unarmed":unarmed,"zone":zone.id,"x":aim.x,"y":aim.y}
 	return ""
 
 func resolve_attack(zone: Dictionary, player: Dictionary, delta: float) -> void:
@@ -141,10 +154,12 @@ func resolve_attack(zone: Dictionary, player: Dictionary, delta: float) -> void:
 	match str(hit.mode):
 		"melee":
 			var struck: bool = false
+			var close: float = 17.0 if bool(hit.get("unarmed",false)) else 28.0
 			for id: String in zone.enemies.keys():
 				var enemy: Dictionary = zone.enemies[id]
 				var n: Vector2 = IslandPlayer.point(enemy)
-				if p.distance_to(n) < float(hit.range) and (p.direction_to(n).dot(aim) > 0.2 or p.distance_to(n) < 28):
+				var distance: float = p.distance_to(n)
+				if distance<float(hit.range) and (p.direction_to(n).dot(aim)>0.2 or distance<close):
 					hurt_enemy(zone,id,float(hit.damage),hit.owner,p)
 					struck = true
 			if struck:
@@ -160,13 +175,18 @@ static func mark_contact(player: Dictionary, kind: String) -> void:
 	player.contact_left = 0.26
 
 static func _weapon(player: Dictionary) -> Dictionary:
-	var weapon: Dictionary = Inventory.tool(player,"weapon")
-	return {"id":"starter_sword","q":0,"affixes":[]} if weapon.is_empty() else weapon
+	var weapon: Dictionary = Inventory.held_tool(player,"weapon")
+	if weapon.is_empty() and not player.has("held_slot"):
+		return {"id":"starter_sword","q":0,"affixes":[]}
+	return weapon
 
 static func aim_preview(zone: Dictionary, player: Dictionary, target: Vector2) -> Dictionary:
-	var item: Dictionary = ConfigDB.entry("items",_weapon(player).id)
+	var weapon: Dictionary = _weapon(player)
+	if weapon.is_empty() or not target.is_finite():
+		return {}
+	var item: Dictionary = ConfigDB.entry("items",weapon.id)
 	var mode: String = str(item.tags[0])
-	if mode not in ["ranged","magic"] or not target.is_finite():
+	if mode not in ["ranged","magic"]:
 		return {}
 	var origin: Vector2 = IslandPlayer.point(player)
 	var direction: Vector2 = origin.direction_to(target)

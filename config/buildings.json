@@ -3059,5 +3059,42 @@
     },
     "sprite_path": "res://assets/sprites/buildings/bed_tide.png",
     "kind": "bed"
+  },
+  {
+    "id": "wayfarer_lantern",
+    "name": "行灯",
+    "category": "decor",
+    "grid_size": [
+      1,
+      1
+    ],
+    "free_place": true,
+    "build_cost": [
+      {
+        "item_id": "wood",
+        "count": 3
+      },
+      {
+        "item_id": "fiber",
+        "count": 2
+      },
+      {
+        "item_id": "glow",
+        "count": 1
+      }
+    ],
+    "max_hp": 100,
+    "decor_score": 10,
+    "is_wall": false,
+    "is_door": false,
+    "defense_stats": {
+      "range": 0,
+      "damage": 0,
+      "cooldown": 0,
+      "target_mode": "nearest"
+    },
+    "sprite_path": "res://assets/sprites/buildings/wayfarer_lantern.png",
+    "kind": "decor",
+    "unlock_blueprint_id": "plan_wayfarer_lantern"
   }
 ]

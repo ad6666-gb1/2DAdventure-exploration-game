@@ -4614,5 +4614,932 @@
       "buff_id": "",
       "buff_duration": 0
     }
+  },
+  {
+    "id": "bronze_legs",
+    "name": "青铜护胫",
+    "category": "armor",
+    "base_price": 27,
+    "max_stack": 1,
+    "tags": [
+      "armor",
+      "legs"
+    ],
+    "sprite_path": "res://assets/sprites/items/bronze_legs.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1,
+      "stamina_cost": 0,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0,
+      "armor": 2,
+      "tier": 1,
+      "stamina": 0.05
+    },
+    "equipment_slot": "legs"
+  },
+  {
+    "id": "bronze_cape",
+    "name": "青铜披风",
+    "category": "armor",
+    "base_price": 29,
+    "max_stack": 1,
+    "tags": [
+      "armor",
+      "cape"
+    ],
+    "sprite_path": "res://assets/sprites/items/bronze_cape.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1,
+      "stamina_cost": 0,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0,
+      "armor": 1,
+      "tier": 1,
+      "resist": 0.07,
+      "move": 0.025
+    },
+    "equipment_slot": "cape"
+  },
+  {
+    "id": "bronze_offhand",
+    "name": "青铜圆盾",
+    "category": "armor",
+    "base_price": 31,
+    "max_stack": 1,
+    "tags": [
+      "armor",
+      "offhand"
+    ],
+    "sprite_path": "res://assets/sprites/items/bronze_offhand.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1,
+      "stamina_cost": 0,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0,
+      "armor": 2,
+      "tier": 1,
+      "resist": 0.03
+    },
+    "equipment_slot": "offhand"
+  },
+  {
+    "id": "bronze_ring",
+    "name": "青铜戒指",
+    "category": "armor",
+    "base_price": 33,
+    "max_stack": 1,
+    "tags": [
+      "armor",
+      "ring"
+    ],
+    "sprite_path": "res://assets/sprites/items/bronze_ring.png",
+    "stats": {
+      "damage": 0.018,
+      "attack_speed": 1,
+      "stamina_cost": 0,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0,
+      "armor": 0,
+      "tier": 1,
+      "crit": 0.035
+    },
+    "equipment_slot": "ring"
+  },
+  {
+    "id": "bronze_neck",
+    "name": "青铜护符",
+    "category": "armor",
+    "base_price": 35,
+    "max_stack": 1,
+    "tags": [
+      "armor",
+      "neck"
+    ],
+    "sprite_path": "res://assets/sprites/items/bronze_neck.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1,
+      "stamina_cost": 0,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0,
+      "armor": 0,
+      "tier": 1,
+      "cost": -0.025,
+      "quality": 0.06
+    },
+    "equipment_slot": "neck"
+  },
+  {
+    "id": "mycelium_legs",
+    "name": "菌纹护胫",
+    "category": "armor",
+    "base_price": 46,
+    "max_stack": 1,
+    "tags": [
+      "armor",
+      "legs"
+    ],
+    "sprite_path": "res://assets/sprites/items/mycelium_legs.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1,
+      "stamina_cost": 0,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0,
+      "armor": 3,
+      "tier": 2,
+      "stamina": 0.062
+    },
+    "equipment_slot": "legs"
+  },
+  {
+    "id": "mycelium_cape",
+    "name": "菌纹披风",
+    "category": "armor",
+    "base_price": 48,
+    "max_stack": 1,
+    "tags": [
+      "armor",
+      "cape"
+    ],
+    "sprite_path": "res://assets/sprites/items/mycelium_cape.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1,
+      "stamina_cost": 0,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0,
+      "armor": 1.5,
+      "tier": 2,
+      "resist": 0.091,
+      "move": 0.031
+    },
+    "equipment_slot": "cape"
+  },
+  {
+    "id": "mycelium_offhand",
+    "name": "菌纹圆盾",
+    "category": "armor",
+    "base_price": 50,
+    "max_stack": 1,
+    "tags": [
+      "armor",
+      "offhand"
+    ],
+    "sprite_path": "res://assets/sprites/items/mycelium_offhand.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1,
+      "stamina_cost": 0,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0,
+      "armor": 3,
+      "tier": 2,
+      "resist": 0.043
+    },
+    "equipment_slot": "offhand"
+  },
+  {
+    "id": "mycelium_ring",
+    "name": "菌纹戒指",
+    "category": "armor",
+    "base_price": 52,
+    "max_stack": 1,
+    "tags": [
+      "armor",
+      "ring"
+    ],
+    "sprite_path": "res://assets/sprites/items/mycelium_ring.png",
+    "stats": {
+      "damage": 0.025,
+      "attack_speed": 1,
+      "stamina_cost": 0,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0,
+      "armor": 0,
+      "tier": 2,
+      "crit": 0.044
+    },
+    "equipment_slot": "ring"
+  },
+  {
+    "id": "mycelium_neck",
+    "name": "菌纹护符",
+    "category": "armor",
+    "base_price": 54,
+    "max_stack": 1,
+    "tags": [
+      "armor",
+      "neck"
+    ],
+    "sprite_path": "res://assets/sprites/items/mycelium_neck.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1,
+      "stamina_cost": 0,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0,
+      "armor": 0,
+      "tier": 2,
+      "cost": -0.035,
+      "quality": 0.078
+    },
+    "equipment_slot": "neck"
+  },
+  {
+    "id": "tidal_legs",
+    "name": "潮汐护胫",
+    "category": "armor",
+    "base_price": 65,
+    "max_stack": 1,
+    "tags": [
+      "armor",
+      "legs"
+    ],
+    "sprite_path": "res://assets/sprites/items/tidal_legs.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1,
+      "stamina_cost": 0,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0,
+      "armor": 4,
+      "tier": 3,
+      "stamina": 0.074
+    },
+    "equipment_slot": "legs"
+  },
+  {
+    "id": "tidal_cape",
+    "name": "潮汐披风",
+    "category": "armor",
+    "base_price": 67,
+    "max_stack": 1,
+    "tags": [
+      "armor",
+      "cape"
+    ],
+    "sprite_path": "res://assets/sprites/items/tidal_cape.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1,
+      "stamina_cost": 0,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0,
+      "armor": 2,
+      "tier": 3,
+      "resist": 0.112,
+      "move": 0.037
+    },
+    "equipment_slot": "cape"
+  },
+  {
+    "id": "tidal_offhand",
+    "name": "潮汐圆盾",
+    "category": "armor",
+    "base_price": 69,
+    "max_stack": 1,
+    "tags": [
+      "armor",
+      "offhand"
+    ],
+    "sprite_path": "res://assets/sprites/items/tidal_offhand.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1,
+      "stamina_cost": 0,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0,
+      "armor": 4,
+      "tier": 3,
+      "resist": 0.056
+    },
+    "equipment_slot": "offhand"
+  },
+  {
+    "id": "tidal_ring",
+    "name": "潮汐戒指",
+    "category": "armor",
+    "base_price": 71,
+    "max_stack": 1,
+    "tags": [
+      "armor",
+      "ring"
+    ],
+    "sprite_path": "res://assets/sprites/items/tidal_ring.png",
+    "stats": {
+      "damage": 0.032,
+      "attack_speed": 1,
+      "stamina_cost": 0,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0,
+      "armor": 0,
+      "tier": 3,
+      "crit": 0.053
+    },
+    "equipment_slot": "ring"
+  },
+  {
+    "id": "tidal_neck",
+    "name": "潮汐护符",
+    "category": "armor",
+    "base_price": 73,
+    "max_stack": 1,
+    "tags": [
+      "armor",
+      "neck"
+    ],
+    "sprite_path": "res://assets/sprites/items/tidal_neck.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1,
+      "stamina_cost": 0,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0,
+      "armor": 0,
+      "tier": 3,
+      "cost": -0.045,
+      "quality": 0.096
+    },
+    "equipment_slot": "neck"
+  },
+  {
+    "id": "ember_legs",
+    "name": "熔火护胫",
+    "category": "armor",
+    "base_price": 84,
+    "max_stack": 1,
+    "tags": [
+      "armor",
+      "legs"
+    ],
+    "sprite_path": "res://assets/sprites/items/ember_legs.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1,
+      "stamina_cost": 0,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0,
+      "armor": 5,
+      "tier": 4,
+      "stamina": 0.086
+    },
+    "equipment_slot": "legs"
+  },
+  {
+    "id": "ember_cape",
+    "name": "熔火披风",
+    "category": "armor",
+    "base_price": 86,
+    "max_stack": 1,
+    "tags": [
+      "armor",
+      "cape"
+    ],
+    "sprite_path": "res://assets/sprites/items/ember_cape.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1,
+      "stamina_cost": 0,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0,
+      "armor": 2.5,
+      "tier": 4,
+      "resist": 0.133,
+      "move": 0.043
+    },
+    "equipment_slot": "cape"
+  },
+  {
+    "id": "ember_offhand",
+    "name": "熔火圆盾",
+    "category": "armor",
+    "base_price": 88,
+    "max_stack": 1,
+    "tags": [
+      "armor",
+      "offhand"
+    ],
+    "sprite_path": "res://assets/sprites/items/ember_offhand.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1,
+      "stamina_cost": 0,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0,
+      "armor": 5,
+      "tier": 4,
+      "resist": 0.069
+    },
+    "equipment_slot": "offhand"
+  },
+  {
+    "id": "ember_ring",
+    "name": "熔火戒指",
+    "category": "armor",
+    "base_price": 90,
+    "max_stack": 1,
+    "tags": [
+      "armor",
+      "ring"
+    ],
+    "sprite_path": "res://assets/sprites/items/ember_ring.png",
+    "stats": {
+      "damage": 0.039,
+      "attack_speed": 1,
+      "stamina_cost": 0,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0,
+      "armor": 0,
+      "tier": 4,
+      "crit": 0.062
+    },
+    "equipment_slot": "ring"
+  },
+  {
+    "id": "ember_neck",
+    "name": "熔火护符",
+    "category": "armor",
+    "base_price": 92,
+    "max_stack": 1,
+    "tags": [
+      "armor",
+      "neck"
+    ],
+    "sprite_path": "res://assets/sprites/items/ember_neck.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1,
+      "stamina_cost": 0,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0,
+      "armor": 0,
+      "tier": 4,
+      "cost": -0.055,
+      "quality": 0.114
+    },
+    "equipment_slot": "neck"
+  },
+  {
+    "id": "glacier_legs",
+    "name": "冰川护胫",
+    "category": "armor",
+    "base_price": 103,
+    "max_stack": 1,
+    "tags": [
+      "armor",
+      "legs"
+    ],
+    "sprite_path": "res://assets/sprites/items/glacier_legs.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1,
+      "stamina_cost": 0,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0,
+      "armor": 6,
+      "tier": 5,
+      "stamina": 0.098
+    },
+    "equipment_slot": "legs"
+  },
+  {
+    "id": "glacier_cape",
+    "name": "冰川披风",
+    "category": "armor",
+    "base_price": 105,
+    "max_stack": 1,
+    "tags": [
+      "armor",
+      "cape"
+    ],
+    "sprite_path": "res://assets/sprites/items/glacier_cape.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1,
+      "stamina_cost": 0,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0,
+      "armor": 3,
+      "tier": 5,
+      "resist": 0.154,
+      "move": 0.049
+    },
+    "equipment_slot": "cape"
+  },
+  {
+    "id": "glacier_offhand",
+    "name": "冰川圆盾",
+    "category": "armor",
+    "base_price": 107,
+    "max_stack": 1,
+    "tags": [
+      "armor",
+      "offhand"
+    ],
+    "sprite_path": "res://assets/sprites/items/glacier_offhand.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1,
+      "stamina_cost": 0,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0,
+      "armor": 6,
+      "tier": 5,
+      "resist": 0.082
+    },
+    "equipment_slot": "offhand"
+  },
+  {
+    "id": "glacier_ring",
+    "name": "冰川戒指",
+    "category": "armor",
+    "base_price": 109,
+    "max_stack": 1,
+    "tags": [
+      "armor",
+      "ring"
+    ],
+    "sprite_path": "res://assets/sprites/items/glacier_ring.png",
+    "stats": {
+      "damage": 0.046,
+      "attack_speed": 1,
+      "stamina_cost": 0,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0,
+      "armor": 0,
+      "tier": 5,
+      "crit": 0.071
+    },
+    "equipment_slot": "ring"
+  },
+  {
+    "id": "glacier_neck",
+    "name": "冰川护符",
+    "category": "armor",
+    "base_price": 111,
+    "max_stack": 1,
+    "tags": [
+      "armor",
+      "neck"
+    ],
+    "sprite_path": "res://assets/sprites/items/glacier_neck.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1,
+      "stamina_cost": 0,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0,
+      "armor": 0,
+      "tier": 5,
+      "cost": -0.065,
+      "quality": 0.132
+    },
+    "equipment_slot": "neck"
+  },
+  {
+    "id": "astral_legs",
+    "name": "星陨护胫",
+    "category": "armor",
+    "base_price": 122,
+    "max_stack": 1,
+    "tags": [
+      "armor",
+      "legs"
+    ],
+    "sprite_path": "res://assets/sprites/items/astral_legs.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1,
+      "stamina_cost": 0,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0,
+      "armor": 7,
+      "tier": 6,
+      "stamina": 0.11
+    },
+    "equipment_slot": "legs"
+  },
+  {
+    "id": "astral_cape",
+    "name": "星陨披风",
+    "category": "armor",
+    "base_price": 124,
+    "max_stack": 1,
+    "tags": [
+      "armor",
+      "cape"
+    ],
+    "sprite_path": "res://assets/sprites/items/astral_cape.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1,
+      "stamina_cost": 0,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0,
+      "armor": 3.5,
+      "tier": 6,
+      "resist": 0.175,
+      "move": 0.055
+    },
+    "equipment_slot": "cape"
+  },
+  {
+    "id": "astral_offhand",
+    "name": "星陨圆盾",
+    "category": "armor",
+    "base_price": 126,
+    "max_stack": 1,
+    "tags": [
+      "armor",
+      "offhand"
+    ],
+    "sprite_path": "res://assets/sprites/items/astral_offhand.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1,
+      "stamina_cost": 0,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0,
+      "armor": 7,
+      "tier": 6,
+      "resist": 0.095
+    },
+    "equipment_slot": "offhand"
+  },
+  {
+    "id": "astral_ring",
+    "name": "星陨戒指",
+    "category": "armor",
+    "base_price": 128,
+    "max_stack": 1,
+    "tags": [
+      "armor",
+      "ring"
+    ],
+    "sprite_path": "res://assets/sprites/items/astral_ring.png",
+    "stats": {
+      "damage": 0.053,
+      "attack_speed": 1,
+      "stamina_cost": 0,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0,
+      "armor": 0,
+      "tier": 6,
+      "crit": 0.08
+    },
+    "equipment_slot": "ring"
+  },
+  {
+    "id": "astral_neck",
+    "name": "星陨护符",
+    "category": "armor",
+    "base_price": 130,
+    "max_stack": 1,
+    "tags": [
+      "armor",
+      "neck"
+    ],
+    "sprite_path": "res://assets/sprites/items/astral_neck.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1,
+      "stamina_cost": 0,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0,
+      "armor": 0,
+      "tier": 6,
+      "cost": -0.075,
+      "quality": 0.15
+    },
+    "equipment_slot": "neck"
+  },
+  {
+    "id": "wayfarer_sabre",
+    "name": "长旅弯刀",
+    "category": "weapon",
+    "base_price": 58,
+    "max_stack": 1,
+    "tags": [
+      "melee",
+      "sword",
+      "wayfarer"
+    ],
+    "sprite_path": "res://assets/sprites/items/wayfarer_sabre.png",
+    "stats": {
+      "damage": 29,
+      "attack_speed": 0.49,
+      "stamina_cost": 3,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0,
+      "range": 74,
+      "tier": 1
+    },
+    "max_upgrade": 6,
+    "upgrade_growth": 0.37,
+    "min_affixes": 1
+  },
+  {
+    "id": "wayfarer_pick",
+    "name": "长旅矿镐",
+    "category": "tool",
+    "base_price": 51,
+    "max_stack": 1,
+    "tags": [
+      "wayfarer",
+      "pick"
+    ],
+    "sprite_path": "res://assets/sprites/items/wayfarer_pick.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1,
+      "stamina_cost": 3.7,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0,
+      "mining": 2.3,
+      "tier": 1
+    },
+    "max_upgrade": 6,
+    "upgrade_growth": 0.37,
+    "min_affixes": 1
+  },
+  {
+    "id": "plan_wayfarer_sabre",
+    "name": "长旅弯刀图纸",
+    "category": "material",
+    "base_price": 74,
+    "max_stack": 1,
+    "tags": [
+      "blueprint",
+      "bound"
+    ],
+    "sprite_path": "res://assets/sprites/items/plan_wayfarer_sabre.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1,
+      "stamina_cost": 0,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0
+    },
+    "blueprint_for": "wayfarer_sabre",
+    "blueprint_type": "recipe"
+  },
+  {
+    "id": "plan_wayfarer_pick",
+    "name": "长旅矿镐图纸",
+    "category": "material",
+    "base_price": 65,
+    "max_stack": 1,
+    "tags": [
+      "blueprint",
+      "bound"
+    ],
+    "sprite_path": "res://assets/sprites/items/plan_wayfarer_pick.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1,
+      "stamina_cost": 0,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0
+    },
+    "blueprint_for": "wayfarer_pick",
+    "blueprint_type": "recipe"
+  },
+  {
+    "id": "plan_wayfarer_lantern",
+    "name": "行灯营造套件",
+    "category": "material",
+    "base_price": 38,
+    "max_stack": 1,
+    "tags": [
+      "blueprint",
+      "bound"
+    ],
+    "sprite_path": "res://assets/sprites/items/plan_wayfarer_lantern.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1,
+      "stamina_cost": 0,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0
+    },
+    "blueprint_for": "wayfarer_lantern",
+    "blueprint_type": "building"
+  },
+  {
+    "id": "reforging_core",
+    "name": "重铸结晶",
+    "category": "material",
+    "base_price": 44,
+    "max_stack": 99,
+    "tags": [
+      "material",
+      "ore"
+    ],
+    "sprite_path": "res://assets/sprites/items/reforging_core.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1,
+      "stamina_cost": 0,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0
+    }
+  },
+  {
+    "id": "hand_torch",
+    "name": "手持火把",
+    "category": "tool",
+    "base_price": 11,
+    "max_stack": 1,
+    "tags": [
+      "torch"
+    ],
+    "sprite_path": "res://assets/sprites/buildings/torch.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1,
+      "stamina_cost": 0,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0
+    },
+    "affix_eligible": false,
+    "max_upgrade": 0
   }
 ]

@@ -12,6 +12,7 @@ var disconnected: bool = false
 var frames: int = 0
 var expanded_route: bool = false
 var voyage_route: bool = false
+var wide_route: bool = false
 
 func _initialize() -> void:
 	call_deferred("_run")
@@ -25,6 +26,7 @@ func _run() -> void:
 	port = args[1].to_int()
 	expanded_route = "--expanded-route" in args
 	voyage_route = "--voyage-route" in args
+	wide_route = "--wide-route" in args
 	discovery = port-1
 	net = root.get_node("NetworkManager")
 	game = load("res://src/core/world_session.gd").new()
@@ -238,8 +240,8 @@ func _client(index: int) -> void:
 
 func _host_voyage() -> void:
 	var rules: Resource = load("res://src/core/world_rules.gd").new()
-	rules.call("apply",{"enable_raid":false})
-	game.call("begin",rules,5572,{},true,true)
+	rules.call("apply",{"enable_raid":false,"map_scale":10 if wide_route else 1})
+	game.call("begin",rules,5572,{},true,true,true)
 	game.set("active_slot","user://lan-voyage-test.save")
 	game.call("add_player",net.get("local_id"),"房主")
 	game.get("campaign").chapter = 2
@@ -260,10 +262,14 @@ func _host_voyage() -> void:
 	var returned: bool = false
 	var saw_cabin: bool = false
 	var reached_eight: bool = false
+	var expanded_capital: bool = false
 	var expires: int = Time.get_ticks_msec()+23500
 	while Time.get_ticks_msec()<expires:
 		await process_frame
 		reached_eight = reached_eight or roster.size()==8
+		if reached_eight and not expanded_capital:
+			expanded_capital = true
+			game.call("_new_day",3,false)
 		if roster.has(first):
 			var captain: Dictionary = players[first]
 			if not placed:
@@ -287,11 +293,21 @@ func _host_voyage() -> void:
 	quit(0)
 
 func _client_voyage(index: int) -> void:
-	if int(status.zone.width)!=364 or int(status.zone.height)!=294 or str(status.zone.get("voyage_chart","")).is_empty():
+	var factor: int = 10 if wide_route else 1
+	var has_chart_source: bool = status.zone.has("wide") if wide_route else not str(status.zone.get("voyage_chart","")).is_empty()
+	if int(status.zone.width)!=364*factor or int(status.zone.height)!=294*factor or not has_chart_source:
 		_fail("initial voyage terrain packet was incomplete")
 		return
 	if not await _until(func() -> bool: return int(status.get("campaign",{}).get("chapter",-1))==2 and int(status.online_count)==8,10.0):
 		_fail("voyage chapter or eight-player roster was not received")
+		return
+	if not await _until(func() -> bool: return status.zone.get("town_houses",{}).size()>=5 and status.zone.get("settlers",{}).size()>=5,4.0):
+		_fail("capital buildings and live residents did not synchronize")
+		return
+	net.call("act","quick_select",{"slot":1})
+	net.call("act","quest",{"id":"plot","mode":"track"})
+	if not await _until(func() -> bool: return status.actors[status.self.id].get("held_item","")=="starter_axe" and status.self.get("quest_log",{}).get("tracking","")=="plot",4.0):
+		_fail("selected tool or private quest tracking did not synchronize")
 		return
 	if index==1:
 		var dock_y: float = float(status.zone.harbor[1])*32.0+16.0
@@ -305,14 +321,14 @@ func _client_voyage(index: int) -> void:
 		if not await _until(func() -> bool: return status.zone.id=="biome_meadow_1" and not status.zone.enemies.is_empty(),9.0):
 			_fail("voyage peer did not receive arrival and nearby fauna")
 			return
-		if int(status.zone.width)!=364 or status.actors.size()!=1 or status.self.has("voyage_trip") or not status.zone.enemies.values().any(func(mob: Dictionary) -> bool: return mob.has("satiety")):
+		if int(status.zone.width)!=364*factor or status.actors.size()!=1 or status.self.has("voyage_trip") or not status.zone.enemies.values().any(func(mob: Dictionary) -> bool: return mob.has("satiety")):
 			_fail("voyage packet omitted terrain, isolation, trip clearance or ecology")
 			return
 		net.call("act","sail",{"id":"home_island"})
 		if not await _until(func() -> bool: return status.zone.id=="home_island" and not status.self.has("voyage_trip"),9.0):
 			_fail("voyage return did not replicate")
 			return
-		print("PASS client 1: charter, embarkation, 364x294 sailing destination, ecology, return")
+		print("PASS client 1: charter, embarkation, %dx%d sailing destination, ecology, return" % [364*factor,294*factor])
 	else:
 		await create_timer(11.4).timeout
 		if status.zone.id!="home_island" or status.self.has("voyage_trip"):

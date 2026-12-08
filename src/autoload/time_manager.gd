@@ -25,6 +25,14 @@ func midnight_cost() -> float:
 	return 2.0 if elapsed >= 1080.0 else 1.0
 
 func advance(seconds: float, online: Array) -> float:
+	if rules.natural_nights:
+		var minutes: float = seconds*1440.0/float(rules.day_duration_sec)
+		elapsed += minutes
+		while elapsed>=1440.0:
+			var remainder: float = elapsed-1440.0
+			next_day(false)
+			elapsed = remainder
+		return minutes/60.0
 	if not online.is_empty() and online.all(func(id: Variant) -> bool: return ready_leases.has(id)):
 		next_day(false)
 		return 0.0
@@ -54,6 +62,6 @@ func serialize() -> Dictionary:
 
 func restore(data: Dictionary) -> void:
 	day = maxi(1, int(data.get("day", 1)))
-	elapsed = clampf(float(data.get("elapsed", 0)), 0.0, 1200.0)
-	countdown = clampf(float(data.get("countdown", -1)), -1.0, 10.0)
+	elapsed = clampf(float(data.get("elapsed", 0)), 0.0, 1439.99 if rules.natural_nights else 1200.0)
+	countdown = -1.0 if rules.natural_nights else clampf(float(data.get("countdown", -1)), -1.0, 10.0)
 	ready_leases.clear()

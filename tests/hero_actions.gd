@@ -28,10 +28,11 @@ func _verify() -> void:
 		_fail("random presets unexpectedly repeated")
 		return
 	for kind: String in HeroToolMotion.TRACKS:
-		if kind!="hand" and not ResourceLoader.exists(HeroToolMotion.texture_path(kind),"Texture2D"):
+		var carries_object: bool = kind not in ["hand","unarmed"]
+		if carries_object and not ResourceLoader.exists(HeroToolMotion.texture_path(kind),"Texture2D"):
 			_fail("missing held tool art for "+kind)
 			return
-		if kind!="hand":
+		if carries_object:
 			var tool: Image = (load(HeroToolMotion.texture_path(kind)) as Texture2D).get_image()
 			if tool.is_compressed():
 				tool.decompress()

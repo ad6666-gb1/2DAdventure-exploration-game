@@ -21,7 +21,7 @@ static func draw(canvas: CanvasItem, data: Dictionary, at: Vector2, size: float,
 	var profile: bool = view==2
 	var mirror: float = -1.0 if direction==2 else 1.0
 	var tone: Color = Color(1.12,1.09,1.06) if flash else Color.WHITE
-	if CelPlayer.draw(canvas,data,person,at,size,direction,pose,cycle,tone):
+	if tool_move.is_empty() and CelPlayer.draw(canvas,data,person,at,size,direction,pose,cycle,tone):
 		return
 	var artwork: Texture2D = AvatarArtwork.figure(data,view,person)
 	if artwork==null:
@@ -31,14 +31,14 @@ static func draw(canvas: CanvasItem, data: Dictionary, at: Vector2, size: float,
 		return
 	var figure: String = AvatarArtwork.figure_name(data,view,person)
 	var soles: Vector2 = AvatarArtwork.soles(figure)
+	var width: float = HEIGHT*float(artwork.get_width())/float(artwork.get_height())
+	if not tool_move.is_empty():
+		_draw_tool(canvas,artwork,at,size,mirror,view,width,AvatarArtwork.grip(figure,view),tone,held,tool_move)
+		return
 	if person.is_empty() and gait>.025 and pose in ["walk","run","idle"]:
 		var stride_length: float = lerpf(AvatarGait.WALK_CYCLE,AvatarGait.RUN_CYCLE,pace)
 		if IslanderStride.draw_figure(canvas,artwork,soles,at,size,direction,cycle,pace>=.53,gait,stride_length/size,tone):
 			return
-	var width: float = HEIGHT*float(artwork.get_width())/float(artwork.get_height())
-	if pose in ["tool","attack"] and not tool_move.is_empty():
-		_draw_tool(canvas,artwork,at,size,mirror,view,width,AvatarArtwork.grip(figure,view),tone,held,tool_move)
-		return
 	if uvs.is_empty():
 		_build_mesh()
 	var motion: Vector2 = _gesture(pose,time)
@@ -102,10 +102,11 @@ static func _draw_tool(canvas: CanvasItem, artwork: Texture2D, at: Vector2, size
 	var elapsed: float = float(move.get("elapsed",0.0))
 	var kind: String = str(move.get("kind","hand"))
 	var track_time: float = elapsed
-	if kind in ["melee","ranged","magic"]:
+	if kind in ["melee","ranged","magic","unarmed"]:
 		var impact: float = clampf(float(move.get("contact",0.52)),0.1,0.9)
 		track_time = 0.52*elapsed/impact if elapsed<=impact else lerpf(0.52,1.0,(elapsed-impact)/(1.0-impact))
-	var track: Dictionary = HeroToolMotion.sample(kind,track_time)
+	var track: Dictionary = HeroToolMotion.carry(move,view) if kind=="carry" else HeroToolMotion.sample(kind,track_time)
+	HeroToolMotion.directed(track,kind,view,track_time)
 	var posture: Dictionary = ToolRig.posture(socket,width,view,track)
 	posture.striding = bool(move.get("striding",false))
 	var mesh: Dictionary = ToolRig.skin(posture,tone)
@@ -125,7 +126,8 @@ static func _draw_tool(canvas: CanvasItem, artwork: Texture2D, at: Vector2, size
 	canvas.draw_set_transform(Vector2.ZERO)
 	var target: Vector2 = move.get("target",Vector2.INF)
 	var flow: Vector2 = transform*(wrist+Vector2(10.0,-1.0).rotated(float(track.angle)))
-	HeroToolMotion.ground_response(canvas,kind,elapsed,target,flow,at)
+	if kind in ["axe","pick","hoe","water","hand","plant","fertilize","harvest"]:
+		HeroToolMotion.ground_response(canvas,kind,elapsed,target,flow,at)
 
 static func _feet(first: Vector2, second: Vector2, source: Vector2, view: int, gait: float) -> Array[Vector2]:
 	if view!=2:

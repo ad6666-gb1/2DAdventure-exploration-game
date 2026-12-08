@@ -17,6 +17,8 @@ enum Loot { SHARED_FIRST_COME, PERSONAL_INSTANCED }
 @export var death_penalty: Death = Death.DOWNED_RESCUE
 @export var dungeon_reset_days: int = 3
 @export var loot_ownership: Loot = Loot.PERSONAL_INSTANCED
+@export_range(1,10) var map_scale: int = 1
+@export var natural_nights: bool = false
 
 func apply(data: Dictionary) -> void:
 	day_duration_sec = clampi(int(data.get("day_duration_sec", day_duration_sec)), 300, 7200)
@@ -31,6 +33,8 @@ func apply(data: Dictionary) -> void:
 	var reset: int = int(data.get("dungeon_reset_days", dungeon_reset_days))
 	dungeon_reset_days = reset if reset in [0, 1, 3, 7] else 3
 	loot_ownership = clampi(int(data.get("loot_ownership", loot_ownership)), 0, 1) as Loot
+	map_scale = clampi(int(data.get("map_scale",map_scale)),1,10)
+	natural_nights = bool(data.get("natural_nights",natural_nights))
 
 func to_dict() -> Dictionary:
 	return {
@@ -39,4 +43,5 @@ func to_dict() -> Dictionary:
 		"raid_difficulty": raid_difficulty, "economy_mode": economy_mode,
 		"max_shops_per_player": max_shops_per_player, "death_penalty": death_penalty,
 		"dungeon_reset_days": dungeon_reset_days, "loot_ownership": loot_ownership,
+		"map_scale":map_scale,"natural_nights":natural_nights,
 	}

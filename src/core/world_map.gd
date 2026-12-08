@@ -4,6 +4,7 @@ extends RefCounted
 const HOME_PALETTE: Array[String] = ["#527d50", "#6b9459", "#c5ad76"]
 const HOME_SIZE: Vector2i = Vector2i(52, 42)
 const VOYAGE_SCALE: int = 7
+const STREAM_SIZE: int = 24
 const HABITAT_CELL: int = 8
 const HABITATS: Array[String] = ["meadow","woodland","shore","wetland","cavern","ridge","waste"]
 const SURFACE_CODE: Dictionary = {"grass":0,"path":1,"stone_paving":2,"boards":3,"sand":4,"water":5,
@@ -41,14 +42,15 @@ const FINDS: Dictionary = {
 	"void": [["flowers","seed_starvine"],["rock","silver"],["rock","stone"]],
 }
 
-static func generate(id: String, seed: int, cycle: int, day: int, frontier: bool=false, voyage: bool=false) -> Dictionary:
+static func generate(id: String, seed: int, cycle: int, day: int, frontier: bool=false, voyage: bool=false, scale: int=1) -> Dictionary:
 	var home: bool = id == ZoneManager.HOME
 	var data: Dictionary = ConfigDB.entry("biomes", id)
 	if not home and data.is_empty():
 		return {}
 	var size: Vector2i = HOME_SIZE if home else Vector2i(int(data.width), int(data.height))
 	if voyage:
-		return _voyage(id,data,size*VOYAGE_SCALE,seed,cycle,day)
+		var factor: int = clampi(scale,1,10)
+		return _voyage(id,data,size*VOYAGE_SCALE*factor,seed,cycle,day,factor>1)
 	if frontier:
 		size *= 2
 	var mid: int = int(size.x / 2.0)
@@ -125,7 +127,7 @@ static func generate(id: String, seed: int, cycle: int, day: int, frontier: bool
 			zone.props[key] = {"id":item,"kind":type,"hp": 3 if type == "tree" else (2 if type=="rock" else 1), "shake":0.0}
 	return zone
 
-static func _voyage(id: String,data: Dictionary,size: Vector2i,seed: int,cycle: int,day: int) -> Dictionary:
+static func _voyage(id: String,data: Dictionary,size: Vector2i,seed: int,cycle: int,day: int,wide: bool) -> Dictionary:
 	var home: bool = id==ZoneManager.HOME
 	var mid: int = size.x/2
 	var zone: Dictionary = {
@@ -139,9 +141,13 @@ static func _voyage(id: String,data: Dictionary,size: Vector2i,seed: int,cycle: 
 	coast.seed = int(posmod(seed+id.hash()*31+997*cycle,2147483647))
 	coast.frequency = 0.028
 	var rng: RandomNumberGenerator = RngUtil.seeded(seed,id,cycle)
-	_voyage_ground(zone,size,coast,data)
+	if wide:
+		zone.wide = {"seed":int(posmod(seed+id.hash()*31+997*cycle,2147483647)),"feature":str(data.get("feature",""))}
+		zone.prop_changes = {}
+	else:
+		_voyage_ground(zone,size,coast,data)
 	var shore: int = size.y-3
-	while shore>size.y*0.6 and zone.terrain.get(ZoneManager.key(Vector2i(mid,shore)))=="water":
+	while shore>size.y*0.6 and surface(zone,Vector2i(mid,shore))=="water":
 		shore -= 1
 	var quay: Vector2i = Vector2i(mid,mini(shore+3,size.y-3))
 	var spawn: Vector2i = Vector2i(mid,shore-(25 if home else 5))
@@ -149,14 +155,21 @@ static func _voyage(id: String,data: Dictionary,size: Vector2i,seed: int,cycle: 
 	zone.harbor = [quay.x,quay.y]
 	zone.portals[ZoneManager.key(quay)] = "meadow" if home else ZoneManager.HOME
 	var road_end: int = roundi(size.y*0.15)
-	_voyage_road(zone,mid,road_end,shore,home)
+	if wide:
+		zone.wide.road = [road_end,shore]
+	else:
+		_voyage_road(zone,mid,road_end,shore,home)
 	_voyage_quay(zone,quay,shore)
 	var clearing: Rect2i = Rect2i()
 	if home:
 		clearing = Rect2i(spawn-Vector2i(5,5),Vector2i(11,11))
 		for y: int in range(clearing.position.y,clearing.end.y):
 			for x: int in range(clearing.position.x,clearing.end.x):
-				zone.terrain.erase(ZoneManager.key(Vector2i(x,y)))
+				var patch: String = ZoneManager.key(Vector2i(x,y))
+				if wide:
+					zone.terrain[patch] = "grass"
+				else:
+					zone.terrain.erase(patch)
 		zone.visitor_entry = [spawn.x,spawn.y+7]
 		var signal_cell: Vector2i = Vector2i(mid-9,shore-8)
 		zone.landmark = [signal_cell.x,signal_cell.y]
@@ -175,10 +188,149 @@ static func _voyage(id: String,data: Dictionary,size: Vector2i,seed: int,cycle: 
 			var endpoint: Vector2i = Vector2i(mid+roundi(size.x*branch.y),roundi(size.y*branch.x))
 			var trail: Array[Vector2i] = _spur(zone,_voyage_axis(mid,endpoint.y,size.y),endpoint.x,endpoint.y)
 			_landmark_finds(zone,endpoint+Vector2i(0,-2),trail,signi(roundi(branch.y*100)))
-	_voyage_habitats(zone,size,coast)
-	_voyage_resources(zone,data,size,rng,spawn,clearing)
-	_pack_voyage_surface(zone,size)
+	if wide:
+		zone.base_props = zone.props.duplicate(true)
+		stream(zone,[ZoneManager.center(spawn)])
+	else:
+		_voyage_habitats(zone,size,coast)
+		_voyage_resources(zone,data,size,rng,spawn,clearing)
+		_pack_voyage_surface(zone,size)
 	return zone
+
+static func surface(zone: Dictionary,tile: Vector2i) -> String:
+	if tile.x<0 or tile.y<0 or tile.x>=int(zone.width) or tile.y>=int(zone.height):
+		return "water"
+	var key: String = ZoneManager.key(tile)
+	if zone.terrain.has(key):
+		return str(zone.terrain[key])
+	var wide: Dictionary = zone.get("wide",{})
+	if wide.is_empty():
+		return "grass"
+	var half: Vector2 = Vector2(float(zone.width),float(zone.height))*0.5
+	var unit: Vector2 = (Vector2(tile)-half)/half
+	var phase: float = float(int(wide.seed)%1024)*0.027
+	var coast: float = 0.92+0.037*sin(tile.x*0.035+tile.y*0.018+phase)+0.026*cos(tile.y*0.047-phase*1.4)
+	var edge: float = unit.length_squared()
+	var floor: String = "grass"
+	if edge>coast:
+		floor = "water"
+	elif edge>coast-0.038:
+		floor = "sand"
+	else:
+		var pattern: float = sin(tile.x*0.051+phase)*cos(tile.y*0.063-phase)+0.23*sin(tile.x*0.109+tile.y*0.091)
+		var feature: String = str(wide.feature)
+		if feature in ["canals","islets"] and absf(unit.y)<0.78 and absf(unit.x-0.51-0.13*sin(tile.y*0.018+phase))<0.012:
+			floor = "water"
+		elif feature in ["lava_pockets","spore_lanes","drifts"] and pattern>0.8:
+			floor = "hazard"
+	var road: Array = wide.get("road",[])
+	if road.size()==2 and tile.y>=int(road[0]) and tile.y<=int(road[1]):
+		var axis: int = voyage_road_x(zone,tile.y)
+		var prior: int = voyage_road_x(zone,tile.y-1)
+		if tile.x>=mini(axis,prior)-1 and tile.x<=maxi(axis,prior)+1:
+			return "boards" if floor=="water" else ("stone_paving" if zone.biome=="ruins" else "path")
+	return floor
+
+static func voyage_road_x(zone: Dictionary,y: int) -> int:
+	var mid: int = int(zone.width)/2
+	return mid if zone.id==ZoneManager.HOME else _voyage_axis(mid,y,int(zone.height))
+
+static func refresh_chart(zone: Dictionary) -> void:
+	zone.terrain_revision = int(zone.get("terrain_revision",0))+1
+	if zone.get("voyage",false) and not zone.has("wide"):
+		_pack_voyage_surface(zone,Vector2i(int(zone.width),int(zone.height)))
+
+static func array_point(raw: Array) -> Vector2:
+	if raw.size()!=2 or not (raw[0] is int or raw[0] is float) or not (raw[1] is int or raw[1] is float):
+		return Vector2.INF
+	return Vector2(float(raw[0]),float(raw[1]))
+
+static func stream(zone: Dictionary,points: Array[Vector2]) -> void:
+	if not zone.has("wide"):
+		return
+	var wanted: Dictionary = {}
+	for position: Vector2 in points:
+		var tile: Vector2i = ZoneManager.tile_at(position)
+		var cell: Vector2i = Vector2i(floori(float(tile.x)/STREAM_SIZE),floori(float(tile.y)/STREAM_SIZE))
+		for y: int in range(-1,2):
+			for x: int in range(-1,2):
+				var chunk: Vector2i = cell+Vector2i(x,y)
+				if chunk.x>=0 and chunk.y>=0 and chunk.x*STREAM_SIZE<int(zone.width) and chunk.y*STREAM_SIZE<int(zone.height):
+					wanted[ZoneManager.key(chunk)] = chunk
+	var loaded: Dictionary = zone.get("stream_chunks",{})
+	if loaded.size()==wanted.size() and wanted.keys().all(func(key: String)->bool: return loaded.has(key)):
+		return
+	for key: String in loaded.keys():
+		if wanted.has(key):
+			continue
+		for tile: String in loaded[key]:
+			zone.props.erase(tile)
+		loaded.erase(key)
+	var biome: Dictionary = ConfigDB.entry("biomes",zone.biome)
+	for key: String in wanted:
+		if not loaded.has(key):
+			loaded[key] = _stream_chunk(zone,wanted[key],biome)
+	zone.stream_chunks = loaded
+
+static func remember_prop(zone: Dictionary,key: String,row: Dictionary) -> void:
+	if zone.has("wide"):
+		zone.prop_changes[key] = row.duplicate(true)
+
+static func _stream_chunk(zone: Dictionary,chunk: Vector2i,biome: Dictionary) -> Array[String]:
+	var rng: RandomNumberGenerator = RngUtil.seeded(int(zone.wide.seed),"landscape:"+ZoneManager.key(chunk))
+	var at: Vector2i = chunk*STREAM_SIZE
+	var keys: Array[String] = []
+	var base: Dictionary = zone.base_props
+	var changed: Dictionary = zone.prop_changes
+	var town: Dictionary = zone.get("town_reserved",{})
+	var spawn: Vector2i = Vector2i(int(zone.spawn[0]),int(zone.spawn[1]))
+	for y: int in range(at.y,mini(at.y+STREAM_SIZE,int(zone.height))):
+		for x: int in range(at.x,mini(at.x+STREAM_SIZE,int(zone.width))):
+			var tile: Vector2i = Vector2i(x,y)
+			var key: String = ZoneManager.key(tile)
+			var pick: float = rng.randf()
+			var row: Dictionary = changed.get(key,base.get(key,{}))
+			if not changed.has(key) and row.is_empty() and (zone.id!=ZoneManager.HOME or maxi(absi(x-spawn.x),absi(y-spawn.y))>5) and not town.has(key):
+				var floor: String = surface(zone,tile)
+				if floor in ["grass","sand"]:
+					row = _stream_resource(zone,tile,floor,biome,pick)
+			if not row.is_empty() and not zone.occupancy.has(key) and not zone.farms.has(key) and not town.has(key):
+				zone.props[key] = row.duplicate(true)
+				keys.append(key)
+	return keys
+
+static func _stream_resource(zone: Dictionary,tile: Vector2i,floor: String,biome: Dictionary,pick: float) -> Dictionary:
+	var type: int = _wide_habitat(zone,tile,floor)
+	var growth: Vector4 = HABITAT_GROWTH[type]
+	if pick>=growth.x+growth.y+growth.z+growth.w:
+		return {}
+	var role: int = 0 if pick<growth.x else (1 if pick<growth.x+growth.y else (2 if pick<growth.x+growth.y+growth.z else 3))
+	var kinds: Array[String] = ["tree","rock","bush","flowers"]
+	var items: Array[String] = ["wood","stone","berry","fiber"]
+	var item: String = items[role]
+	if role==1 and not biome.is_empty():
+		var fold: Vector2i = (tile+Vector2i(roundi(sin(tile.y*0.13)*5.0),0))/18
+		item = _ore(biome.ore_weights,RngUtil.seeded(int(zone.wide.seed),"vein:"+ZoneManager.key(fold)))
+	elif role==3 and not biome.is_empty() and posmod(tile.x*71+tile.y*37+int(zone.wide.seed),19)<5:
+		item = str({"meadow":"seed_wheat","fungal":"seed_nightcap","ruins":"seed_kelp","volcanic":"seed_emberroot","winter":"seed_frostbell","void":"seed_starvine"}.get(zone.biome,"fiber"))
+	return {"kind":kinds[role],"id":item,"hp":[3,2,1,1][role],"shake":0.0}
+
+static func _wide_habitat(zone: Dictionary,tile: Vector2i,floor: String) -> int:
+	if floor in ["sand","water"]:
+		return 2
+	if floor=="hazard":
+		return 6
+	var phase: float = float(int(zone.wide.seed)%1024)*0.027
+	var x: float = tile.x
+	var y: float = tile.y
+	var ridge: float = x*.024+y*.011+1.8*sin(x*.006-y*.013+phase)
+	var basin: float = y*.022-x*.013+2.0*cos(x*.009+y*.004-phase)
+	var grade: float = .54*sin(ridge+phase)+.32*cos(basin-phase)+.22*sin(x*.005+y*.009+phase*.6)
+	if grade>0.53:
+		return 5
+	if grade< -0.45:
+		return 4 if zone.biome in ["fungal","void"] else 3
+	return 1 if grade>0.05 else 0
 
 static func _voyage_ground(zone: Dictionary,size: Vector2i,noise: FastNoiseLite,data: Dictionary) -> void:
 	var ground: Dictionary = zone.terrain
@@ -243,18 +395,18 @@ static func _skiff_berth(zone: Dictionary,quay: Vector2i) -> Vector2i:
 			var x: int = quay.x+4*direction
 			var open_water: bool = true
 			for hull: int in range(x-2,x+3):
-				if zone.terrain.get(ZoneManager.key(Vector2i(hull,depth)))!="water":
+				if surface(zone,Vector2i(hull,depth))!="water":
 					open_water = false
 					break
 			if open_water:
 				return Vector2i(x,depth)
 	return Vector2i(quay.x+4,int(zone.height)-1)
 
-static func _voyage_plaza(zone: Dictionary,area: Rect2i,surface: String) -> void:
+static func _voyage_plaza(zone: Dictionary,area: Rect2i,finish: String) -> void:
 	for y: int in range(area.position.y,area.end.y):
 		for x: int in range(area.position.x,area.end.x):
 			var key: String = ZoneManager.key(Vector2i(x,y))
-			zone.terrain[key] = "boards" if zone.terrain.get(key)=="water" else surface
+			zone.terrain[key] = "boards" if surface(zone,Vector2i(x,y))=="water" else finish
 
 static func _voyage_landmark(zone: Dictionary,at: Vector2i,junction: int) -> Array[Vector2i]:
 	var approach: Array[Vector2i] = _spur(zone,junction,at.x,at.y+2)
@@ -442,7 +594,9 @@ static func boss_tile(zone: Dictionary) -> Vector2i:
 	return Vector2i(int(at[0]),int(at[1])) if at.size()==2 else Vector2i(int(zone.width)/2,5)
 
 static func habitat(zone: Dictionary,tile: Vector2i) -> String:
-	var ground: String = zone.terrain.get(ZoneManager.key(tile),"grass")
+	var ground: String = surface(zone,tile)
+	if zone.has("wide"):
+		return HABITATS[_wide_habitat(zone,tile,ground)]
 	if ground in ["water","sand"]:
 		return "shore"
 	if ground=="hazard":
@@ -494,11 +648,11 @@ static func _expedition(zone: Dictionary,mid: int,spawn_y: int) -> void:
 
 static func _spur(zone: Dictionary,start: int,end: int,y: int) -> Array[Vector2i]:
 	var route: Array[Vector2i] = []
-	var surface: String = "stone_paving" if zone.biome=="ruins" else "path"
+	var finish: String = "stone_paving" if zone.biome=="ruins" else "path"
 	for x: int in range(mini(start,end),maxi(start,end)+1):
 		var tile: Vector2i = Vector2i(x,y)
 		var key: String = ZoneManager.key(tile)
-		zone.terrain[key] = "boards" if zone.terrain.get(key,"grass")=="water" else surface
+		zone.terrain[key] = "boards" if surface(zone,tile)=="water" else finish
 		route.append(tile)
 	return route
 
@@ -511,7 +665,7 @@ static func _landmark_finds(zone: Dictionary,point: Vector2i,approach: Array[Vec
 		for direction: Vector2i in [Vector2i.UP,Vector2i.DOWN]:
 			var cell: Vector2i = route+direction
 			var key: String = ZoneManager.key(cell)
-			if not zone.terrain.has(key) and not zone.props.has(key):
+			if surface(zone,cell)=="grass" and not zone.props.has(key):
 				candidates.append(cell)
 	# Dry pockets beside the main trail can supply nodes if a water crossing uses most of the spur.
 	for offset: int in range(-6,7):
@@ -520,7 +674,7 @@ static func _landmark_finds(zone: Dictionary,point: Vector2i,approach: Array[Vec
 		for direction: int in [-1,1]:
 			var cell := Vector2i(axis+direction*2,y)
 			var key: String = ZoneManager.key(cell)
-			if not zone.terrain.has(key) and not zone.props.has(key) and not candidates.has(cell):
+			if surface(zone,cell)=="grass" and not zone.props.has(key) and not candidates.has(cell):
 				candidates.append(cell)
 	for index: int in range(resources.size()):
 		var kind: String = resources[index][0]
@@ -556,7 +710,10 @@ static func _camp_sites(zone: Dictionary,spawn: Vector2i) -> void:
 	]:
 		for offset: Vector2i in patch[3]:
 			var tile: Vector2i = spawn+offset
-			zone.terrain.erase(ZoneManager.key(tile))
+			if zone.has("wide"):
+				zone.terrain[ZoneManager.key(tile)] = "grass"
+			else:
+				zone.terrain.erase(ZoneManager.key(tile))
 			zone.props[ZoneManager.key(tile)] = {"kind":patch[0],"id":patch[1],"hp":patch[2],"shake":0.0}
 	_refresh_food_patches(zone,spawn)
 
@@ -565,7 +722,7 @@ static func _refresh_food_patches(zone: Dictionary,spawn: Vector2i) -> void:
 	for offset: Vector2i in FOOD_PATCH_OFFSETS:
 		var tile: Vector2i = spawn+offset
 		var key: String = ZoneManager.key(tile)
-		var soil: String = str(zone.terrain.get(key,"grass"))
+		var soil: String = surface(zone,tile)
 		if soil not in ["grass","garden"] or zone.portals.has(key) or IslandLandmark.reserves(zone,tile):
 			continue
 		var existing: Dictionary = zone.props.get(key,{})
@@ -575,6 +732,8 @@ static func _refresh_food_patches(zone: Dictionary,spawn: Vector2i) -> void:
 		if zone.farms.has(key) or not Construction.at(zone,tile,true).is_empty():
 			continue
 		zone.props[key] = {"kind":"bush","id":"berry","hp":1,"shake":0.0,"food_patch":true}
+		if zone.has("base_props"):
+			remember_prop(zone,key,zone.props[key])
 	zone.berry_sites = sites
 
 static func renew_home_food(home: Dictionary,day: int) -> Array[Vector2]:
@@ -688,7 +847,7 @@ static func spawn_point(zone: Dictionary) -> Vector2:
 
 static func walkable(zone: Dictionary, point: Vector2) -> bool:
 	var tile: Vector2i = ZoneManager.tile_at(point)
-	if not Construction.bounds(zone,tile) or zone.terrain.get(ZoneManager.key(tile),"")=="water" or IslandLandmark.blocks(zone,point):
+	if not Construction.bounds(zone,tile) or surface(zone,tile)=="water" or IslandLandmark.blocks(zone,point) or zone.get("town_solids",{}).has(ZoneManager.key(tile)):
 		return false
 	var building: Dictionary = Construction.at(zone,tile)
 	if building.is_empty():

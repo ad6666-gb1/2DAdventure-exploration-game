@@ -15,12 +15,15 @@ const TRACKS: Dictionary = {
 	"melee": [[0,0,0,9,0,0],[.18,-5,-7,-38,-1,1],[.37,-12,-12,-110,-4,2],[.44,-11,-12,-103,-4,3],[.52,14,-1,67,4,5],[.62,17,5,128,5,5],[.82,6,3,76,2,2],[1,0,0,9,0,0]],
 	"ranged": [[0,0,0,22,0,0],[.18,5,-6,1,0,1],[.36,12,-11,-22,-1,2],[.47,10,-12,-28,-2,2],[.52,15,-11,-23,1,2],[.66,13,-10,-19,1,1],[.83,6,-4,4,1,1],[1,0,0,22,0,0]],
 	"magic": [[0,0,0,13,0,0],[.19,-4,-8,-17,-1,1],[.36,-6,-19,-70,-4,2],[.44,-4,-20,-63,-3,2],[.52,14,-6,69,4,4],[.66,13,-3,78,4,4],[.84,6,-1,45,1,1],[1,0,0,13,0,0]],
+	"unarmed": [[0,0,0,0,0,0],[.22,-5,-5,0,-2,1],[.39,-8,-9,0,-3,2],[.52,17,-8,0,5,3],[.60,13,-8,0,4,3],[.73,6,-5,0,1,2],[1,0,0,0,0,0]],
+	"eat": [[0,0,0,6,0,0],[.18,-2,-5,3,0,0],[.42,-8,-17,-16,0,0],[.59,-9,-18,-21,0,0],[.70,-9,-17,-12,0,0],[.86,-4,-8,0,0,0],[1,0,0,6,0,0]],
 }
 const LENGTHS: Dictionary = {"axe":38.0,"pick":36.0,"hoe":35.0,"water":26.0,"plant":17.0,"fertilize":17.0,"harvest":28.0,
-	"melee":32.0,"ranged":32.0,"magic":45.0}
+	"melee":32.0,"ranged":32.0,"magic":45.0,"eat":14.0,"torch":30.0,"item":17.0,"spear":41.0,"crossbow":30.0}
 const GRIPS: Dictionary = {"axe":Vector2(.17,.82),"pick":Vector2(.50,.81),"hoe":Vector2(.15,.82),
 	"water":Vector2(.11,.43),"plant":Vector2(.28,.54),"fertilize":Vector2(.28,.56),"harvest":Vector2(.24,.82),
-	"melee":Vector2(.37,.75),"ranged":Vector2(.48,.47),"magic":Vector2(.42,.70)}
+	"melee":Vector2(.37,.75),"ranged":Vector2(.48,.47),"magic":Vector2(.42,.70),"eat":Vector2(.49,.76),
+	"torch":Vector2(.40,.72),"item":Vector2(.45,.72),"spear":Vector2(.49,.61),"crossbow":Vector2(.38,.67)}
 const DEPTH: Dictionary = {"axe":8.2,"pick":9.5,"hoe":7.0,"water":5.5,"plant":6.7,"fertilize":7.8,"harvest":6.4,"hand":6.4}
 static var textures: Dictionary = {}
 
@@ -29,6 +32,7 @@ static func texture_path(kind: String) -> String:
 		"melee": return "res://assets/sprites/items/starter_sword.png"
 		"ranged": return "res://assets/sprites/items/bronze_bow.png"
 		"magic": return "res://assets/sprites/items/bronze_staff.png"
+		"eat": return "res://assets/sprites/items/berry.png"
 	return PATH+kind+".png"
 
 static func contact_time(kind: String) -> float:
@@ -61,16 +65,49 @@ static func sample(kind: String, progress: float) -> Dictionary:
 			"angle":deg_to_rad(lerpf(before[3],after[3],unit)),"lean":lerpf(before[4],after[4],unit),"bend":lerpf(before[5],after[5],unit),"depth":depth}
 	return {"grip":Vector2.ZERO,"angle":0.0,"lean":0.0,"bend":0.0,"depth":0.0}
 
+static func carry(data: Dictionary,view: int) -> Dictionary:
+	var swing: float = sin(float(data.get("step",0.0))*TAU)*float(data.get("gait",0.0))
+	var idle: float = sin(float(data.get("elapsed",0.0))*2.4)*0.42
+	var upright: bool = str(data.get("prop","item")) in ["torch","spear","magic"]
+	return {"grip":Vector2(3.1+swing*2.8,-3.5+idle-absf(swing)*1.6),
+		"angle":deg_to_rad((-12.0 if upright else 26.0)+swing*8.0),
+		"lean":swing*.32,"bend":0.0,"depth":-2.0 if view==1 else 2.0,"head_nod":idle*.45}
+
+static func directed(track: Dictionary,kind: String,view: int,progress: float) -> void:
+	if kind=="carry":
+		return
+	if kind=="eat":
+		var bite: float = smoothstep(.25,.47,progress)*(1.0-smoothstep(.69,.88,progress))
+		track.head_nod = bite*(0.74 + sin(progress*56.0)*.35)
+		track.arm_depth = (-2.5 if view==1 else 2.0)*bite
+		return
+	if view==2:
+		return
+	var reach: Vector2 = track.grip
+	var contact: float = smoothstep(.30,.52,progress)*(1.0-smoothstep(.63,.91,progress))
+	var low: bool = kind in ["axe","pick","hoe","water","hand","plant","fertilize","harvest"]
+	if view==1:
+		track.arm_grip = Vector2(reach.x*.55-contact*2.0,reach.y-contact*(5.5 if low else 7.8))
+		track.arm_depth = -absf(float(track.depth))-contact*5.0
+	else:
+		track.arm_grip = Vector2(reach.x*.78+contact*2.4,reach.y+contact*(3.2 if low else 2.3))
+		track.arm_depth = absf(float(track.depth))+contact*4.5
+
 static func draw_tool(canvas: CanvasItem, rig: Transform2D, data: Dictionary, pose: Dictionary,
 		grip: Vector2, fallback: Texture2D) -> void:
 	var kind: String = str(data.get("kind","hand"))
+	var id: String = str(data.get("item",""))
+	var prop: String = str(data.get("prop","item"))
+	if kind=="carry" or (kind in ["melee","ranged"] and prop in ["spear","crossbow"]):
+		kind = prop if LENGTHS.has(prop) else "item"
 	if not LENGTHS.has(kind):
 		return
 	if not textures.has(kind):
 		var file: String = texture_path(kind)
 		textures[kind] = load(file) as Texture2D if ResourceLoader.exists(file,"Texture2D") else null
-	var tool: Texture2D = textures[kind] if textures[kind]!=null else fallback
-	if fallback!=null and kind in ["melee","ranged","magic"]:
+	var tool: Texture2D = textures[kind]
+	var starter: bool = id.begins_with("starter_") and kind in ["axe","pick","hoe","water"]
+	if fallback!=null and not starter:
 		tool = fallback
 	if tool==null:
 		return
@@ -78,14 +115,11 @@ static func draw_tool(canvas: CanvasItem, rig: Transform2D, data: Dictionary, po
 	var extent: Vector2 = pixels*float(LENGTHS[kind])/maxf(pixels.x,pixels.y)
 	var joint: Vector2 = GRIPS[kind]
 	var tone: Color = Color.WHITE
-	var id: String = str(data.get("item",""))
 	if id.begins_with("iron_") or id.begins_with("steel_") or id.begins_with("silver_"):
 		tone = Color(0.93,0.98,1.10)
 	elif id.begins_with("copper_"):
 		tone = Color(1.12,0.94,0.86)
-	var depth: float = absf(float(pose.get("depth",0.0)))
-	var projection := Vector2(1.0-depth*.008,1.0-depth*.018)
-	canvas.draw_set_transform_matrix(rig*Transform2D(float(pose.angle),projection,0.0,grip))
+	canvas.draw_set_transform_matrix(rig*Transform2D(float(pose.angle),grip))
 	canvas.draw_texture_rect(tool,Rect2(-extent*joint,extent),false,tone)
 	canvas.draw_set_transform_matrix(rig)
 

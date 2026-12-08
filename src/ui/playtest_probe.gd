@@ -18,7 +18,8 @@ func run(game: Node,report_path: String) -> void:
 	session.active_slot = "user://frame-playtest.save"
 	await scene.create_timer(1.2).timeout
 	var command_started: int = Time.get_ticks_usec()
-	game.call("_start","solo",{"name":"实机巡检","seed":49831,"enable_raid":false,"day_duration_sec":1440})
+	var wide: bool = "--wide-world" in OS.get_cmdline_user_args()
+	game.call("_start","solo",{"name":"实机巡检","seed":49831,"enable_raid":false,"day_duration_sec":1440,"map_scale":10 if wide else 1})
 	var start_ms: float = (Time.get_ticks_usec()-command_started)*0.001
 	local = session.players.values()[0]
 	var home: Dictionary = maps.zones.home_island
@@ -26,7 +27,8 @@ func run(game: Node,report_path: String) -> void:
 		"hz":DisplayServer.screen_get_refresh_rate(),"vsync":DisplayServer.window_get_vsync_mode(),"limit":Engine.max_fps,
 		"driver":RenderingServer.get_video_adapter_name(),"version":ProjectSettings.get_setting("application/config/version"),
 		"start_command_ms":start_ms,"home_tiles":[home.width,home.height],"cases":{}}
-	if not home.get("voyage",false) or int(home.width)*int(home.height)<104*84*10 or not home.buildings.is_empty() or not home.farms.is_empty() or not home.visitors.is_empty() or int(session.market.data.gold)!=0:
+	var player_buildings: bool = home.buildings.values().any(func(site: Dictionary)->bool: return not str(site.owner).is_empty())
+	if not home.get("voyage",false) or int(home.width)*int(home.height)<104*84*10 or home.get("town_houses",{}).size()<3 or player_buildings or not home.farms.is_empty() or not home.visitors.is_empty() or int(session.market.data.gold)!=0:
 		_fail("new home must start undeveloped")
 		return
 	report.cases["home_entry"] = await _record(1.5)
@@ -37,6 +39,10 @@ func run(game: Node,report_path: String) -> void:
 	game.ui.close_panel()
 	await _capture("01-empty-home")
 	var spawn: Vector2 = WorldMap.spawn_point(home)
+	network.act("claim_plot",{"x":spawn.x,"y":spawn.y})
+	if not QuestJournal.owns_plot(session.viewport_state(str(local.id))):
+		_fail("the landing camp could not be claimed")
+		return
 	var workbench_at: Vector2 = spawn+Vector2(64,32)
 	var locked: String = session.command(str(local.id),"place",{"id":"workbench","x":workbench_at.x,"y":workbench_at.y})
 	if not locked.contains("潮线上的第一单"):
@@ -61,7 +67,13 @@ func run(game: Node,report_path: String) -> void:
 	_key(KEY_5,true)
 	_key(KEY_5,false)
 	await scene.create_timer(0.14).timeout
-	if local.quick_slots[4]!=food or local.hunger<=food_before or game.ui.active_quick!=4:
+	if local.quick_slots[4]!=food or local.hunger>food_before or game.ui.active_quick!=4:
+		_fail("selecting slot 5 must only hold the food")
+		return
+	_key(KEY_Q,true)
+	_key(KEY_Q,false)
+	await scene.create_timer(0.57).timeout
+	if local.hunger<=food_before or local.action!="eat":
 		_fail("a forage item could not be eaten from quick slot 5")
 		return
 	report["food_from_quick_slot"] = true
@@ -132,6 +144,16 @@ func run(game: Node,report_path: String) -> void:
 	_key(KEY_M,false)
 	report.cases["map_open"] = await _record(0.8)
 	await _capture("04-expanded-home-map")
+	var chart: Control = game.ui.last_map
+	var closer: InputEventMouseButton = InputEventMouseButton.new()
+	closer.button_index = MOUSE_BUTTON_WHEEL_UP
+	closer.pressed = true
+	for _step: int in range(3):
+		chart.call("_gui_input",closer)
+	if float(chart.get("zoom"))<=1.0:
+		_fail("the chart could not zoom to nearby buildings")
+		return
+	await _capture("04b-home-map-zoom")
 	_key(KEY_ESCAPE,true)
 	_key(KEY_ESCAPE,false)
 	if not await _gather(home,spawn,"wood",8) or not await _gather(home,spawn,"stone",3):
@@ -203,6 +225,10 @@ func run(game: Node,report_path: String) -> void:
 		_fail("ranged aim or delayed projectile release failed")
 		return
 	report["ranged_release_checked"] = true
+	if not await _capital_and_lighting(home):
+		_fail("capital art or torch lighting was missing")
+		return
+	report["capital_art_and_torch_checked"] = true
 	if "--playtest-soak" in OS.get_cmdline_user_args():
 		report["zone_texture_samples"] = await _texture_tour(home)
 	if not game.get_node("/root/AssetLoader").fallback_hits.is_empty():
@@ -223,6 +249,8 @@ func run(game: Node,report_path: String) -> void:
 	game.call("_quit")
 
 func _gather(home: Dictionary,spawn: Vector2,resource: String,count: int) -> bool:
+	var slot: int = 1 if resource=="wood" else (2 if resource=="stone" else -1)
+	network.act("quick_select",{"slot":slot})
 	var candidates: Array[String] = []
 	for key: String in home.props:
 		if home.props[key].id==resource and maps.center(maps.unkey(key)).distance_to(spawn)<410.0:
@@ -296,7 +324,8 @@ func _texture_tour(home: Dictionary) -> Dictionary:
 func _ranged_proof() -> bool:
 	var scene: SceneTree = window_game.get_tree()
 	Inventory.give(local.bag,"bronze_bow",1,1)
-	network.act("bag_use",{"key":QualityTier.stack_key("bronze_bow",1)})
+	network.act("quick_assign",{"slot":4,"key":QualityTier.stack_key("bronze_bow",1)})
+	network.act("quick_select",{"slot":4})
 	var target: Vector2 = IslandPlayer.point(local)+Vector2(45,-126)
 	var viewport: Viewport = window_game.get_viewport()
 	viewport.warp_mouse(viewport.get_canvas_transform()*target)
@@ -311,6 +340,34 @@ func _ranged_proof() -> bool:
 	await _capture("09-ranged-windup")
 	await scene.create_timer(0.26).timeout
 	return int(local.get("contact_seq",-1))!=prior and local.get("contact_kind","")=="ranged"
+
+func _capital_and_lighting(home: Dictionary) -> bool:
+	var scene: SceneTree = window_game.get_tree()
+	session.call("_travel",local,"home_island",true)
+	var center: Vector2 = IslandPlayer.point(home.capital)
+	_set_contact(center)
+	await scene.create_timer(.8).timeout
+	await _capture("13-capital-square")
+	var visible: int = 0
+	for site: Dictionary in home.town_houses.values():
+		if view.visible_art.has("town-house:"+str(site.id)) and ResourceLoader.exists(str(site.art),"Texture2D"):
+			visible += 1
+	if visible<3:
+		return false
+	var vault: Node = window_game.get_node("/root/TimeManager")
+	vault.set("elapsed",1320.0)
+	await scene.create_timer(.4).timeout
+	await _capture("14-capital-night")
+	var lanterns: ShaderMaterial = view.vignette.material
+	var before: Array = Array(lanterns.get_shader_parameter("flames"))
+	Inventory.give(local.bag,"hand_torch",1,1)
+	network.act("quick_assign",{"slot":4,"key":QualityTier.stack_key("hand_torch",1)})
+	network.act("quick_select",{"slot":4})
+	await scene.create_timer(.5).timeout
+	await _capture("15-capital-torch")
+	var after: Array = Array(lanterns.get_shader_parameter("flames"))
+	var is_light := func(light: Vector3)->bool: return light.z>0.0
+	return after.filter(is_light).size()>before.filter(is_light).size()
 
 func _capture(name: String) -> void:
 	var args: PackedStringArray = OS.get_cmdline_user_args()

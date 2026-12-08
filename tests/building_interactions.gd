@@ -36,7 +36,7 @@ func _test() -> void:
 		game.call("move","resident",Vector2.RIGHT,false)
 		game.call("move","resident",Vector2.ZERO,false)
 		count += 1
-	_expect(count == 95,"all 95 placeables were exercised")
+	_expect(count == 96,"all 96 placeables including the wayfarer lantern were exercised")
 	home.buildings.clear()
 	home.occupancy.clear()
 	home.farms.clear()

@@ -29,6 +29,8 @@ var selection_kind: String = ""
 var selection_instance: String = ""
 var selection_start: Vector2 = Vector2.INF
 var selection_error: String = ""
+var patrol_preview: PackedVector2Array = PackedVector2Array()
+var claim_area: Rect2
 var construction_marks: Array[Dictionary] = []
 var construction_rotation: int = 0
 var visible_art: Dictionary = {}
@@ -119,11 +121,13 @@ func update_view(state: Dictionary, delta: float, samples: WorldMotion=null, ble
 	var shifted: bool = zone_id!=zone.id
 	footing_refresh -= delta
 	if shifted or footing_refresh<=0.0 or not zone.get("frontier",false):
-		terrain_footings = _founded_terrain(zone,map_bounds)
+		terrain_footings = _founded_terrain(zone,_camera_bounds().grow(320.0) if zone.has("wide") and not shifted else map_bounds)
 		footing_refresh = 0.12
-	painted_terrain.display(zone,terrain_footings)
+	painted_terrain.display(zone,terrain_footings,point)
 	if shifted:
 		AssetLoader.animation_atlases.clear_lookahead()
+		if zone.has("wide"):
+			AssetLoader.wide_chart.request(zone)
 		set_meta("last_asset_forecast","")
 		zone_id = zone.id
 		camera_pos = point
@@ -142,11 +146,12 @@ func update_view(state: Dictionary, delta: float, samples: WorldMotion=null, ble
 	camera.position = camera_pos
 	grass_material.set_shader_parameter("actor_pos",point)
 	var t: float = float(state.clock.elapsed)
-	var night: float = clampf((t-705.0)/305.0,0,1)
+	var night: float = smoothstep(705.0,950.0,t)*(1.0-smoothstep(1290.0,1438.0,t))
 	var material: ShaderMaterial = vignette.material
 	material.set_shader_parameter("dusk",maxf(night,0.1 if zone.biome in ["fungal","void"] else 0.0))
 	material.set_shader_parameter("brightness",brightness)
 	material.set_shader_parameter("weather",biome_tints.get(zone.biome,Color.WHITE).lerp(Color("#668ac2"),0.74))
+	_night_lights(state,material,night)
 	var visible_bounds: Rect2 = _camera_bounds()
 	live.clear()
 	visible_art.clear()
@@ -257,13 +262,19 @@ func update_view(state: Dictionary, delta: float, samples: WorldMotion=null, ble
 		_present_fixture_motion(b,spec,contact,Vector2(silhouette.size)*node.scale,delta,busy_fixtures.has(b.id))
 		var patch: Rect2 = WorldArt.contact_patch(spec,contact,float(silhouette.size.x)*node.scale.x,style)
 		var key: String = ZoneManager.key(ZoneManager.tile_at(p))
-		var bare_ground: bool = zone.terrain.get(key,"grass") in ["grass","path","sand"] and not zone.buildings.has("floor:"+key)
+		var bare_ground: bool = WorldMap.surface(zone,ZoneManager.unkey(key)) in ["grass","path","sand"] and not zone.buildings.has("floor:"+key)
 		visible_art["building:"+str(b.id)] = {"patch":patch,"pad":bool(spec.free_place) and bare_ground}
 	if zone.id==ZoneManager.HOME:
 		_present_cabin(zone,point,visible_bounds,delta)
+		for house: Dictionary in zone.get("town_houses",{}).values():
+			var contact: Vector2 = IslandPlayer.point(house)
+			if visible_bounds.grow(160.0).has_point(contact):
+				var style: Color = Color(str(house.tint))
+				_sprite("town-house:"+str(house.id),str(house.art),contact,float(house.height),style,float(house.width))
+				visible_art["town-house:"+str(house.id)] = {"patch":Rect2(contact-Vector2(float(house.width)*0.39,4),Vector2(float(house.width)*0.78,8))}
 	for actor: Dictionary in state.actors.values():
 		var p: Vector2 = _present_person(actor,delta,false)
-		var damp: bool = zone.terrain.get(ZoneManager.key(ZoneManager.tile_at(p)),"") in ["garden","hazard"]
+		var damp: bool = WorldMap.surface(zone,ZoneManager.tile_at(p)) in ["garden","hazard"]
 		if actor.action in ["walk","run"] and (zone.biome in ["winter","ruins"] or damp):
 			var had: Vector2 = last_step.get(actor.id,p-Vector2(32,0))
 			if p.distance_to(had)>14.0:
@@ -281,7 +292,7 @@ func update_view(state: Dictionary, delta: float, samples: WorldMotion=null, ble
 		var event: Dictionary = outcomes[id]
 		if outcome_bounds.has_point(IslandPlayer.point(event)):
 			_present_outcome(id,event,zone,delta)
-	for actor: Dictionary in zone.visitors.values():
+	for actor: Dictionary in zone.visitors.values()+zone.get("settlers",{}).values()+zone.get("field_visitors",{}).values():
 		if visible_bounds.has_point(IslandPlayer.point(actor)):
 			_present_person(actor,delta,true)
 	if zone.id==ZoneManager.HOME:
@@ -303,6 +314,12 @@ func update_view(state: Dictionary, delta: float, samples: WorldMotion=null, ble
 func _prepare_construction(state: Dictionary) -> void:
 	construction_marks.clear()
 	selection_error = ""
+	claim_area = Rect2()
+	if selecting and selection_kind=="claim_plot":
+		var plot: Dictionary = IslandMarket.plot_preview(state.zone,state.self,selection,state.market.plots)
+		selection_error = str(plot.error)
+		claim_area = plot.rect
+		return
 	if not selecting or selection_kind not in ["place","move_building"] or selection_spec.is_empty():
 		return
 	var row: Dictionary = state.zone.buildings.get(selection_instance,{})
@@ -725,8 +742,9 @@ func _draw() -> void:
 		draw_circle(p,2.3,Color(0.05,0.10,0.11,0.42*(1.0-(clock-float(track.time))/3.0)))
 	if zone.id==ZoneManager.HOME:
 		for plot: Dictionary in view.market.plots.values():
-			var p: Vector2 = IslandPlayer.point(plot)
-			draw_rect(Rect2(p-Vector2(79,63),Vector2(158,126)),Color(0.99,0.73,0.26,0.56),false,1.5)
+			var estate: Rect2 = Construction.plot_rect(plot)
+			if visible_bounds.intersects(estate):
+				draw_rect(estate,Color(0.99,0.73,0.26,0.56),false,1.5)
 	for b: Dictionary in zone.buildings.values():
 		var p: Vector2 = IslandPlayer.point(b)
 		if visible_bounds.has_point(p):
@@ -814,6 +832,23 @@ func _draw() -> void:
 			var line: String = str(row.get("social_line",""))
 			if not line.is_empty():
 				_sign(p+Vector2(0,-69),line)
+	for row: Dictionary in zone.get("field_visitors",{}).values():
+		var p: Vector2 = _render_contact(row)
+		if p.distance_squared_to(IslandPlayer.point(player))<190.0*190.0:
+			_sign(p+Vector2(0,-65),str(row.get("name","旅人")))
+	if selection_kind=="claim_plot" and selection.is_finite():
+		if claim_area.has_area():
+			var border: Color = Color("#e1c37c") if selection_error.is_empty() else Color("#d38772")
+			draw_rect(claim_area,Color(border,0.18))
+			draw_rect(claim_area,border,false,2.0,true)
+	if selection_kind=="guard_patrol" and not patrol_preview.is_empty():
+		var route: PackedVector2Array = patrol_preview.duplicate()
+		if selection.is_finite():
+			route.append(selection)
+		if route.size()>1:
+			draw_polyline(route,Color("#e9bf72"),2.2,true)
+		for stop: Vector2 in patrol_preview:
+			draw_circle(stop,6.4,Color("#dca957"),true,-1,true)
 	for projectile: Dictionary in zone.projectiles.values():
 		var p: Vector2 = IslandPlayer.point(projectile)-Vector2(0,17)
 		if not visible_bounds.has_point(p):
@@ -858,7 +893,7 @@ func _draw() -> void:
 	elif selecting:
 		var tile: Vector2i = ZoneManager.tile_at(selection)
 		var reach: bool = selection.distance_to(IslandPlayer.point(player))<135.0
-		_draw_construction_cell(tile,reach and Construction.bounds(zone,tile) and zone.terrain.get(ZoneManager.key(tile))!="water")
+		_draw_construction_cell(tile,reach and Construction.bounds(zone,tile) and WorldMap.surface(zone,tile)!="water")
 	if biome in [1,3,4,5]:
 		var fx: Color = biome_tints.get(zone.biome,Color.WHITE).lightened(0.25)
 		for i: int in range(14):
@@ -899,7 +934,7 @@ func _founded_terrain(zone: Dictionary,bounds: Rect2) -> Dictionary:
 	var result: Dictionary = {}
 	for key: String in zone.farms:
 		var tile: Vector2i = ZoneManager.unkey(key)
-		if not Construction.at(zone,tile,true).is_empty() or zone.terrain.get(key,"grass") in ["water","hazard"]:
+		if not bounds.has_point(ZoneManager.center(tile)) or not Construction.at(zone,tile,true).is_empty() or WorldMap.surface(zone,tile) in ["water","hazard"]:
 			continue
 		result[key] = "garden_wet" if float(zone.farms[key].water)>0.05 else "garden"
 	for building: Dictionary in zone.buildings.values():
@@ -907,11 +942,18 @@ func _founded_terrain(zone: Dictionary,bounds: Rect2) -> Dictionary:
 		if not bounds.grow(64.0).has_point(p):
 			continue
 		var spec: Dictionary = ConfigDB.entry("buildings",str(building.kind))
-		if spec.is_empty() or WorldArt.lying_flat(spec) or spec.free_place:
+		if spec.is_empty():
+			continue
+		if spec.kind=="floor" and zone.get("expansion_enabled",false):
+			var floor: String = "boards" if str(building.kind)=="wood_floor" else "stone_paving"
+			for cell: Vector2i in Construction.footprint(spec,ZoneManager.tile_at(p),int(building.rot)):
+				result[ZoneManager.key(cell)] = floor
+			continue
+		if WorldArt.lying_flat(spec) or spec.free_place:
 			continue
 		for cell: Vector2i in Construction.footprint(spec,ZoneManager.tile_at(p),int(building.rot)):
 			var key: String = ZoneManager.key(cell)
-			var old: String = str(zone.terrain.get(key,"grass"))
+			var old: String = WorldMap.surface(zone,cell)
 			var finish: String = WorldArt.foundation_surface(spec,old,zone.buildings.has("floor:"+key),str(building.get("art_style","")))
 			if finish!=old:
 				result[key] = finish
@@ -921,13 +963,42 @@ func _founded_terrain(zone: Dictionary,bounds: Rect2) -> Dictionary:
 				result[key] = "footing_stone"
 	return result
 
+func _night_lights(state: Dictionary,paper: ShaderMaterial,night: float) -> void:
+	var sources: PackedVector3Array = PackedVector3Array()
+	sources.resize(10)
+	var extent: Vector2 = get_viewport_rect().size
+	paper.set_shader_parameter("screen_extent",extent)
+	if night>0.012:
+		var transform: Transform2D = get_viewport().get_canvas_transform()
+		var lit: Rect2 = Rect2(Vector2.ZERO,extent).grow(270.0)
+		var active: int = 0
+		for actor: Dictionary in state.actors.values():
+			if str(actor.get("held_item",""))!="hand_torch" or active>=sources.size():
+				continue
+			var at: Vector2 = transform*(_render_contact(actor)-Vector2(0,34))
+			if lit.has_point(at):
+				sources[active] = Vector3(at.x,at.y,180.0*camera.zoom.x)
+				active += 1
+		for building: Dictionary in state.zone.buildings.values():
+			if active>=sources.size():
+				break
+			if str(building.kind) not in ["torch","lantern","frost_lamp","wayfarer_lantern"] or not BuildingUse.is_lit(building):
+				continue
+			var at: Vector2 = transform*(IslandPlayer.point(building)-Vector2(0,29))
+			if lit.has_point(at):
+				sources[active] = Vector3(at.x,at.y,(145.0 if building.kind=="torch" else 205.0)*camera.zoom.x)
+				active += 1
+	paper.set_shader_parameter("flames",sources)
+
 func _ground_pressure(patch: Rect2) -> void:
-	var p: Vector2 = patch.get_center()
-	var shape: PackedVector2Array = [Vector2(patch.position.x,p.y-0.75),Vector2(patch.position.x+patch.size.x*0.16,patch.position.y),
-		Vector2(patch.end.x-patch.size.x*0.15,patch.position.y),Vector2(patch.end.x,p.y-0.33),
-		Vector2(patch.end.x-patch.size.x*0.14,patch.end.y),Vector2(patch.position.x+patch.size.x*0.14,patch.end.y)]
+	var w: float = patch.size.x
+	var h: float = patch.size.y
+	var shape: PackedVector2Array = [Vector2(0,h*.45),Vector2(w*.16,0),Vector2(w*.85,0),
+		Vector2(w,h*.45),Vector2(w*.86,h),Vector2(w*.14,h)]
+	draw_set_transform(patch.position)
 	draw_polygon(shape,PackedColorArray([Color(0.18,0.16,0.12,0.16),Color(0.18,0.16,0.12,0.42),
 		Color(0.18,0.16,0.12,0.42),Color(0.18,0.16,0.12,0.16),Color(0.18,0.16,0.12,0.02),Color(0.18,0.16,0.12,0.02)]))
+	draw_set_transform(Vector2.ZERO)
 
 func _setting_stone(patch: Rect2) -> void:
 	var at: Vector2 = patch.get_center()+Vector2(0,0.5)
@@ -936,10 +1007,12 @@ func _setting_stone(patch: Rect2) -> void:
 	var paint: PackedColorArray = []
 	for i: int in range(10):
 		var radial: Vector2 = Vector2.from_angle(TAU*float(i)/10.0)
-		stone.append(at+span*radial*(0.92+0.10*sin(float(i)*2.4)))
+		stone.append(span*radial*(0.92+0.10*sin(float(i)*2.4)))
 		paint.append(Color("#a4977e") if radial.y>0.12 else Color("#b3a58b"))
+	draw_set_transform(at)
 	draw_polygon(stone,paint)
-	draw_line(at+Vector2(-span.x*0.61,1.4),at+Vector2(span.x*0.58,1.8),Color("#93866f"),0.65,true)
+	draw_line(Vector2(-span.x*0.61,1.4),Vector2(span.x*0.58,1.8),Color("#93866f"),0.65,true)
+	draw_set_transform(Vector2.ZERO)
 
 func _bar(p: Vector2,width: float,fraction: float,color: Color) -> void:
 	draw_rect(Rect2(p,Vector2(width,4)),INK)

@@ -227,7 +227,7 @@ static func _food(zone: Dictionary,animal: Dictionary,spot: Vector2,diet: String
 				continue
 			var tile: Vector2i = at+Vector2i(x,y)
 			var key: String = ZoneManager.key(tile)
-			if float(stock.get(key,0.0))>now or not _edible(diet,zone.props.get(key,{}),str(zone.terrain.get(key,"grass"))):
+			if float(stock.get(key,0.0))>now or not _edible(diet,zone.props.get(key,{}),WorldMap.surface(zone,ZoneManager.unkey(key))):
 				continue
 			for step: Vector2i in FOOD_STOPS:
 				var point: Vector2 = ZoneManager.center(tile+step)

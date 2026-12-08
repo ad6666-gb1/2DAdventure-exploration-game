@@ -1,6 +1,8 @@
 class_name IslandUI
 extends CanvasLayer
 
+const IslandSettlement = preload("res://src/systems/market/settlement.gd")
+
 signal start_requested(mode: String, options: Dictionary)
 signal join_requested(address: String, port: int, display_name: String)
 signal exit_requested
@@ -63,6 +65,12 @@ var quick_icons: Array[TextureRect] = []
 var quick_counts: Array[Label] = []
 var quick_signature: Array = []
 var active_quick: int = -1
+var journal_rows: VBoxContainer
+var journal_category: OptionButton
+var journal_filter: OptionButton
+var journal_signature: int = 0
+var service_rows: VBoxContainer
+var service_signature: int = 0
 var bag_buttons: Dictionary = {}
 var hud_refresh_at: int = 0
 var hint_label: Label
@@ -512,6 +520,8 @@ func status(state: Dictionary,delta: float) -> void:
 	location_label.text = str(ConfigDB.entry("biomes",str(state.zone.biome)).get("name","灰帆岛"))
 	var p: Dictionary = state.self
 	_refresh_quick_slots(p)
+	if p.has("held_slot") and active_quick!=int(p.held_slot):
+		select_quick(int(p.held_slot))
 	hp_meter.value = 100.0*float(p.hp)/maxf(1.0,float(p.max_hp))
 	stamina_meter.value = float(p.stamina)
 	food_meter.value = float(p.hunger)
@@ -530,7 +540,11 @@ func status(state: Dictionary,delta: float) -> void:
 	var commerce: bool = not tutorial and p.has("frontier_lesson") and state.zone.get("frontier",false)
 	guide_attention.text = "航海主线  F1" if voyage else "任务手册  F1"
 	guide_card.visible = (tutorial or commerce or voyage) and (voyage or state.zone.id==ZoneManager.HOME)
-	if guide_card.visible and tutorial and state.zone.id==ZoneManager.HOME:
+	if guide_card.visible and p.has("held_slot") and state.zone.id==ZoneManager.HOME and not QuestJournal.owns_plot(state) and str(p.get("quest_log",{}).get("tracking","")) in ["","plot"]:
+		guide_heading.text = "新手优先 · 圈定家园"
+		guide_hint.text = "按 F1 选择地皮。自己的地皮可扩建、巡逻和快速维修。"
+		_guide_bearing(IslandPlayer.point(p))
+	elif guide_card.visible and tutorial and state.zone.id==ZoneManager.HOME:
 		guide_heading.text = "当前任务  %d/%d  %s" % [lesson+1,FrontierGuide.COMPLETE,FrontierGuide.LESSONS[lesson][0]]
 		guide_hint.text = FrontierGuide.instruction(lesson,state)
 		_guide_bearing(IslandPlayer.point(p))
@@ -548,6 +562,16 @@ func status(state: Dictionary,delta: float) -> void:
 	if Time.get_ticks_msec()<refresh_at:
 		return
 	refresh_at = Time.get_ticks_msec()+500
+	if panel=="guide" and is_instance_valid(journal_rows):
+		var revision: int = hash([state.self.get("quest_log",{}),state.self.get("frontier_lesson",-1),state.campaign,state.market.plots,state.market.get("order_progress",{}),state.clock.day])
+		if revision!=journal_signature:
+			journal_signature = revision
+			_refresh_journal()
+	if panel in ["merchant","homestead","guard","refugee"] and is_instance_valid(service_rows):
+		var updates: int = hash([panel,state.self.bag,state.market.gold,state.market.plots,state.zone.get("field_visitors",{}).get(context,{}).get("offers",[]),state.zone.get("field_visitors",{}).get(context,{}).get("equipment",{}),state.zone.get("field_visitors",{}).keys()])
+		if service_signature!=updates:
+			service_signature = updates
+			_refresh_service()
 	var item: Dictionary = {}
 	if panel in ["shop","storage","craft","haggle"]:
 		item = state.zone.visitors.get(context,{}) if panel=="haggle" else state.zone.buildings.get(context,{})
@@ -712,6 +736,7 @@ func open_setup(new_mode: String) -> void:
 	var settings: VBoxContainer = _scroll(sheet)
 	settings.add_child(_label("世界规则",22,TEAL))
 	rules_fields = {}
+	rules_fields.map_scale = _number(settings,"地图长宽倍数（10 倍为 100 倍面积）",1,1,10)
 	rules_fields.day_duration_sec = _number(settings,"游戏日长度（分钟）",15,5,120)
 	rules_fields.enable_raid = _option(settings,"定期袭营",["开启","关闭"],0)
 	rules_fields.raid_interval_days = _number(settings,"袭营间隔（天）",5,3,10)
@@ -976,8 +1001,9 @@ func show_panel(name: String,id: String="") -> void:
 	selected_side = ""
 	qty = 1
 	signature = 0
-	var titles: Dictionary = {"build":"建造手册","bag":"行囊","shop":"货架与定价","storage":"补货箱","guide":"开拓者手册","sail":"港口航线",
-		"craft":"工坊","board":"商会账册","haggle":"与顾客交谈","map":"群岛地图","pause":"家园菜单"}
+	var titles: Dictionary = {"build":"建造手册","bag":"行囊","shop":"货架与定价","storage":"补货箱","guide":"任务手册","sail":"港口航线",
+		"craft":"工坊","board":"商会账册","haggle":"与顾客交谈","map":"群岛地图","pause":"家园菜单",
+		"merchant":"行脚商人","homestead":"地皮与警卫","guard":"警卫装备与巡逻","refugee":"旅途来客"}
 	match name:
 		"pause":
 			_pause(_modal(titles[name],465,588))
@@ -992,11 +1018,17 @@ func show_panel(name: String,id: String="") -> void:
 			_haggle(_modal(titles[name],895,322,true),id)
 		"shop","storage":
 			_container(_modal(titles[name],1020,651),name=="shop")
+		"merchant","homestead","guard","refugee":
+			_service_panel(_modal(titles[name],820,610))
 		"build","bag","craft","board":
 			var body: VBoxContainer = _modal(titles[name],1030,652)
 			_search(body)
 			if name=="build":
 				_tabs(body,GROUPS)
+			elif name=="craft" and view.self.has("held_slot"):
+				_tabs(body,{"all":"制作配方","gear":"重铸与成长"})
+			elif name=="bag" and view.self.has("held_slot"):
+				_tabs(body,{"all":"随身行囊","gear":"穿戴部位"})
 			elif name=="board":
 				_tabs(body,{"all":"委托","staff":"雇员","supplies":"补给","land":"地契","ledger":"账目","portals":"航线"})
 			var columns: HBoxContainer = _strip(body,12)
@@ -1071,6 +1103,9 @@ func _art_button(parent: Control, caption: String, icon: Texture2D, action: Call
 	return button
 
 func _bag_rows() -> void:
+	if section=="gear":
+		_equipment_rows()
+		return
 	var bag: Dictionary = view.self.bag
 	bag_buttons.clear()
 	rows.add_child(_label("%d / %d 格" % [bag.size(),Inventory.CAPACITY],16,MUTED))
@@ -1123,7 +1158,8 @@ func _bag_detail() -> void:
 		return
 	var item: Dictionary = ConfigDB.entry("items",stack.id)
 	detail.add_child(_icon(stack,102))
-	_heading(detail,str(item.name),"%s · %d 件" % [QualityTier.NAMES[int(stack.q)],stack.n])
+	detail.add_child(_label(Inventory.title(stack),22,_grade_tint(Inventory.rating(stack)),true))
+	detail.add_child(_label("锻造品质 %s · %d 件" % [QualityTier.NAMES[int(stack.q)],stack.n] if not stack.affixes.is_empty() else "%d 件" % stack.n,15,MUTED))
 	_line(detail)
 	var labels: Dictionary = {"attack":"攻击","defense":"防御","hunger_restore":"饥饿恢复","hp_restore":"生命恢复","sell_price":"基础价值"}
 	for field: String in labels:
@@ -1134,6 +1170,10 @@ func _bag_detail() -> void:
 		var effect: Dictionary = ConfigDB.entry("affixes",trait_id)
 		detail.add_child(_label(str(effect.get("name",trait_id)),15,TEAL,true))
 	var verbs: Dictionary = {"seed":"选为种子","consumable":"食用","weapon":"装备","armor":"装备","tool":"装备"}
+	if view.self.has("held_slot"):
+		verbs = {"armor":"穿戴 / 卸下"}
+		if not str(item.get("blueprint_type","" )).is_empty():
+			verbs[item.category] = "研读图纸"
 	if verbs.has(item.category):
 		detail.add_child(_button(str(verbs[item.category]),func() -> void: _emit("bag_use",{"key":selected}),41,true))
 	detail.add_child(_label("放入快捷栏",15,TEAL))
@@ -1146,6 +1186,8 @@ func _bag_detail() -> void:
 		selector.add_child(button)
 		button.custom_minimum_size.x = 32
 		_selection_style(button,in_slot)
+	if view.self.has("held_slot"):
+		detail.add_child(_label("1–5 选中物品，Q 使用手中物品。",14,MUTED,true))
 	if not stack.affixes.is_empty():
 		detail.add_child(_button("拆解",func() -> void: _emit("salvage",{"key":selected})))
 
@@ -1178,15 +1220,19 @@ func _building_detail() -> void:
 	_line(detail)
 	var ready: bool = _ingredients(detail,spec.build_cost)
 	var rank: int = VoyageCampaign.building_stage(str(spec.id))
+	var plan: String = str(spec.get("unlock_blueprint_id",""))
+	var missing_plan: bool = not plan.is_empty() and not view.unlocks.has(plan)
 	var locked: bool = not VoyageCampaign.permits(view.get("campaign",{}),rank)
 	if locked:
 		detail.add_child(_label(VoyageCampaign.requirement(rank),15,RED,true))
+	if missing_plan:
+		detail.add_child(_label("先从行脚商人购入并研读限定图纸",15,RED,true))
 	detail.add_child(_label("左键拖放 · R 旋转" if Construction.brushable(spec) else "左键放置 · R 旋转",14,MUTED))
 	detail.add_child(_label("V 移动已有设施 · X 拆除",14,MUTED))
 	var place: Button = _button("进入放置",func() -> void:
 		selection_changed.emit("place",selected)
 		close_panel(),41,true)
-	place.disabled = not ready or locked
+	place.disabled = not ready or locked or missing_plan
 	detail.add_child(place)
 
 func _ingredients(parent: VBoxContainer,ingredients: Array) -> bool:
@@ -1210,6 +1256,9 @@ func _craft_rows() -> void:
 	if building.is_empty():
 		return
 	var station: Dictionary = ConfigDB.entry("buildings",building.kind)
+	if section=="gear":
+		_reforge_rows(station)
+		return
 	_heading(rows,str(station.name))
 	if building.has("job"):
 		var job: Dictionary = building.job
@@ -1232,6 +1281,9 @@ func _craft_rows() -> void:
 
 func _craft_detail() -> void:
 	_clear(detail)
+	if section=="gear":
+		_reforge_detail()
+		return
 	var recipe: Dictionary = ConfigDB.entry("recipes",selected)
 	if recipe.is_empty():
 		_empty(detail,"从清单中选择配方。")
@@ -1241,6 +1293,13 @@ func _craft_detail() -> void:
 	_heading(detail,"%s ×%d" % [item.name,recipe.output_count])
 	_line(detail)
 	var materials: bool = _ingredients(detail,recipe.inputs)
+	if view.self.has("held_slot"):
+		var building: Dictionary = view.zone.buildings.get(context,{})
+		var estimate: Dictionary = Crafting.estimate(view.zone,view.self,building,str(recipe.id))
+		if estimate.has("mastery"):
+			detail.add_child(_label("配方熟练度 %d · 已制作 %d 件" % [int(estimate.mastery),int(estimate.completed)],15,TEAL,true))
+			if estimate.has("minimum") and estimate.has("maximum"):
+				detail.add_child(_label("预计品质 %s — %s" % [QualityTier.NAMES[int(estimate.minimum)],QualityTier.NAMES[int(estimate.maximum)]],14,MUTED,true))
 	var rank: int = VoyageCampaign.recipe_stage(str(recipe.id))
 	var chapter_locked: bool = not VoyageCampaign.permits(view.get("campaign",{}),rank)
 	var locked: bool = recipe.unlock_blueprint_id!=null and not view.unlocks.has(recipe.unlock_blueprint_id)
@@ -1454,6 +1513,7 @@ func _map(body: VBoxContainer) -> void:
 	key.custom_minimum_size.x = 211
 	var list: VBoxContainer = _stack(key,7)
 	list.add_child(_label("%d × %d 格" % [view.zone.width,view.zone.height],15,MUTED))
+	list.add_child(_label("滚轮缩放，以你为中心",14,MUTED))
 	var home: bool = view.zone.id==ZoneManager.HOME
 	var campaign: Dictionary = view.get("campaign",{})
 	var sailing: bool = campaign.get("active",false)
@@ -1542,6 +1602,9 @@ func _pause(body: VBoxContainer) -> void:
 	body.add_child(_label("左键攻击 / 使用 · 右键重击 / 取消 · E 互动",14,MUTED,true))
 
 func _guide_book(body: VBoxContainer) -> void:
+	if view.self.has("held_slot"):
+		_quest_book(body)
+		return
 	var pages: VBoxContainer = _scroll(body)
 	var main_story: Dictionary = view.get("campaign",{})
 	if main_story.get("active",false):
@@ -1567,6 +1630,209 @@ func _guide_book(body: VBoxContainer) -> void:
 	if not main_story.get("active",false):
 		travel_tip = "往北走到符文门，按 E 进入微风草甸。用 M 找到主路、地标与返回门。"
 	pages.add_child(_label(travel_tip,15,INK,true))
+
+func _quest_book(body: VBoxContainer) -> void:
+	var filters: HBoxContainer = _strip(body,12)
+	journal_category = _option(filters,"分类",["全部","主线","新手","委托"],0)
+	journal_filter = _option(filters,"状态",["进行中","全部","已完成","归档"],0)
+	journal_category.item_selected.connect(func(_index: int) -> void: _refresh_journal())
+	journal_filter.item_selected.connect(func(_index: int) -> void: _refresh_journal())
+	journal_rows = _scroll(body)
+	journal_signature = 0
+	_refresh_journal()
+	body.add_child(_label("1–5 选中物品 · Q 使用 · ` 收起 · E 和目标交互",14,MUTED,true))
+
+func _refresh_journal() -> void:
+	if not is_instance_valid(journal_rows):
+		return
+	_clear(journal_rows)
+	var category: String = ["","main","guide","daily"][journal_category.selected]
+	var filter: int = journal_filter.selected
+	var count: int = 0
+	for entry: Dictionary in QuestJournal.entries(view):
+		if not category.is_empty() and category!=entry.category:
+			continue
+		if (filter==3 and not entry.archived) or (filter!=3 and entry.archived) or (filter==0 and entry.done) or (filter==2 and not entry.done):
+			continue
+		count += 1
+		var card: VBoxContainer = _stack(_card(journal_rows),5)
+		var status_name: String = "已完成" if entry.done else ("追踪中" if entry.tracked else "进行中")
+		_heading(card,str(entry.title),"%s · %s" % [{"main":"航海主线","guide":"开拓指南","daily":"商会委托"}[entry.category],status_name])
+		card.add_child(_label(str(entry.detail),15,INK,true))
+		for check: Dictionary in entry.get("goals",[]):
+			card.add_child(_label(("✓  " if check.done else "○  ")+str(check.text),15,TEAL if check.done else MUTED,true))
+		var controls: HBoxContainer = _strip(card,8)
+		if entry.id=="plot" and not entry.done and view.zone.id==ZoneManager.HOME:
+			controls.add_child(_button("选择地皮",func() -> void:
+				selection_changed.emit("claim_plot","")
+				close_panel(),36,true))
+		var mode: String = "archive" if entry.done else "track"
+		var label: String = ("恢复" if entry.archived else "归档") if entry.done else ("取消追踪" if entry.tracked else "追踪")
+		controls.add_child(_button(label,_quest_action.bind(str(entry.id),mode,0),34))
+		if not entry.done:
+			var priority: String = ["普通","重要","优先"][clampi(int(entry.priority),0,2)]
+			controls.add_child(_button(priority,_quest_action.bind(str(entry.id),"priority",(int(entry.priority)+1)%3),34))
+	if count==0:
+		_empty(journal_rows,"没有符合筛选条件的任务。")
+
+func _quest_action(id: String,mode: String,priority: int) -> void:
+	_emit("quest",{"id":id,"mode":mode,"priority":priority})
+
+func _grade_tint(rank: int) -> Color:
+	return [Color("#625f57"),INK,Color("#2c6a48"),Color("#275f9b"),Color("#956534")][clampi(rank,0,4)]
+
+func _equipment_rows() -> void:
+	var names: Dictionary = {"head":"头甲","body":"胸甲","legs":"裤甲","boots":"鞋履","cape":"披风","offhand":"副手","ring":"戒指","neck":"项链"}
+	_heading(rows,"穿戴装备","点击已穿戴的装备可查看属性和卸下。武器和工具从快捷栏选用。")
+	var keys: Array[String] = []
+	for role: String in IslandGear.WEARABLE_SLOTS:
+		var stack: Dictionary = IslandGear.equipped(view.self,role)
+		var key: String = str(view.self.equipment.get(role,""))
+		if stack.is_empty():
+			rows.add_child(_label("%s  ·  空" % names[role],16,MUTED))
+			continue
+		keys.append(key)
+		var line: Button = _art_button(rows,"%s  ·  %s" % [names[role],Inventory.title(stack)],AssetLoader.item_icon(stack.id,int(stack.q)),_select_record.bind(key),0,42)
+		line.add_theme_color_override("font_color",_grade_tint(int(stack.q)))
+	if selected not in keys:
+		selected = keys[0] if not keys.is_empty() else ""
+	_bag_detail()
+
+func _reforge_rows(station: Dictionary) -> void:
+	_heading(rows,str(station.name),"选择装备查看词条、保底进度与升级所需材料。")
+	var eligible: Array[String] = []
+	for key: String in view.self.bag:
+		var stack: Dictionary = view.self.bag[key]
+		var def: Dictionary = ConfigDB.entry("items",str(stack.id))
+		if IslandGear.slot(def).is_empty() or not def.get("affix_eligible",true) or not _matches(Inventory.title(stack)):
+			continue
+		eligible.append(key)
+		var button: Button = _art_button(rows,Inventory.title(stack),AssetLoader.item_icon(str(stack.id),int(stack.q)),_select_record.bind(key),0,44)
+		button.add_theme_color_override("font_color",_grade_tint(Inventory.rating(stack)))
+	if selected not in eligible:
+		selected = eligible[0] if not eligible.is_empty() else ""
+	_reforge_detail()
+
+func _reforge_detail() -> void:
+	_clear(detail)
+	var stats: Dictionary = IslandGear.assessment(view.self,selected)
+	if stats.is_empty():
+		_empty(detail,"行囊里暂无可加工的装备。")
+		return
+	var row: Dictionary = view.self.bag[selected]
+	detail.add_child(_icon(row,78))
+	detail.add_child(_label(Inventory.title(row),19,_grade_tint(Inventory.rating(row)),true))
+	detail.add_child(_label(str(stats.summary),15,INK,true))
+	detail.add_child(_button("重铸词条",_gear_order.bind("reforge",selected),40,true))
+	var growth: Button = _button("材料强化",_gear_order.bind("upgrade_gear",selected),40)
+	growth.disabled = int(stats.upgrade)>=int(stats.max_upgrade)
+	detail.add_child(growth)
+
+func _gear_order(action: String,key: String) -> void:
+	_emit(action,{"container":context,"key":key})
+
+func _service_panel(body: VBoxContainer) -> void:
+	service_rows = _scroll(body)
+	service_signature = 0
+	_refresh_service()
+
+func _refresh_service() -> void:
+	_clear(service_rows)
+	match panel:
+		"merchant": _merchant_service()
+		"homestead": _homestead_service()
+		"guard","refugee": _guard_service()
+
+func _merchant_service() -> void:
+	var trader: Dictionary = view.zone.get("field_visitors",{}).get(context,{})
+	if trader.is_empty():
+		_empty(service_rows,"行脚商人已经离开。")
+		return
+	var introduction: HBoxContainer = _strip(service_rows,10)
+	introduction.add_child(_texture(WorldArt.catalog_path("npcs",{"id":"merchant"}),102,106))
+	var copy: VBoxContainer = _stack(introduction,7)
+	_heading(copy,str(trader.name),"你的钱袋 · %d 金币" % view.market.gold)
+	copy.add_child(_label("我沿着港路做生意。今天带来些补给和别处难得一见的图纸。",15,INK,true))
+	for offer: Dictionary in trader.get("offers",[]):
+		var item: Dictionary = ConfigDB.entry("items",str(offer.id))
+		var note: String = " · 限定图纸" if not str(item.get("blueprint_type","" )).is_empty() else ""
+		var line: Button = _art_button(service_rows,"%s%s  ·  %d 金币  ·  余 %d" % [item.name,note,offer.price,offer.n],AssetLoader.item_icon(str(offer.id),int(offer.q)),_service_order.bind("merchant_buy",{"id":str(offer.id)}),0,45)
+		line.disabled = int(offer.n)<=0 or int(view.market.gold)<int(offer.price)
+	_line(service_rows)
+	_heading(service_rows,"卖给行商","按件出售。随身穿戴和绑定物品不在收购范围。")
+	for key: String in view.self.bag:
+		var quote: int = RoamingMerchant.sale_quote(view.self,key)
+		if quote<=0:
+			continue
+		var row: Dictionary = view.self.bag[key]
+		_art_button(service_rows,"卖出一件  %s  ·  +%d 金币" % [Inventory.title(row),quote],AssetLoader.item_icon(row.id,int(row.q)),_service_order.bind("merchant_sell",{"key":key}),0,42)
+
+func _homestead_service() -> void:
+	if view.zone.id!=ZoneManager.HOME:
+		_empty(service_rows,"返航灰帆岛后可管理地皮与警卫。")
+		return
+	_heading(service_rows,"地皮地契","地皮内的建筑耐久翻倍。准备建材后可批量维修。")
+	service_rows.add_child(_button("在地图上选择附近空地",_start_land_selection,39,true))
+	for id: String in view.market.plots:
+		var plot: Dictionary = view.market.plots[id]
+		if plot.owner!=view.self.id:
+			continue
+		var card: VBoxContainer = _stack(_card(service_rows),7)
+		var bounds: Rect2 = Construction.plot_rect(plot)
+		_heading(card,"地皮 %s · %d 级" % [id,plot.level],"%d × %d 格 · 警卫上限 %d" % [roundi(bounds.size.x/32.0),roundi(bounds.size.y/32.0),IslandSettlement.refugee_capacity(plot)])
+		var actions: HBoxContainer = _strip(card,7)
+		var upgrade: Button = _button("升级 · %d 金币" % (70*int(plot.level)),_service_order.bind("plot_upgrade",{"id":id}),38,true)
+		upgrade.disabled = int(plot.level)>=3
+		actions.add_child(upgrade)
+		actions.add_child(_button("批量维修",_service_order.bind("plot_repair",{"id":id}),38))
+		var expansion: HBoxContainer = _strip(card,6)
+		for side: String in ["north","east","south","west"]:
+			var label: String = {"north":"北扩","east":"东扩","south":"南扩","west":"西扩"}[side]
+			var button: Button = _button(label,_service_order.bind("plot_expand",{"id":id,"side":side}),32)
+			button.disabled = int(plot.get("expansions",0))>=int(plot.level)-1
+			expansion.add_child(button)
+		for guard: Dictionary in view.zone.get("field_visitors",{}).values():
+			if guard.get("role","")=="guard" and str(guard.get("plot",""))==id and guard.owner==view.self.id:
+				card.add_child(_button("管理警卫 · "+str(guard.name),show_panel.bind("guard",str(guard.id)),34))
+
+func _start_land_selection() -> void:
+	selection_changed.emit("claim_plot","")
+	close_panel()
+
+func _guard_service() -> void:
+	var guest: Dictionary = view.zone.get("field_visitors",{}).get(context,{})
+	if guest.is_empty():
+		_empty(service_rows,"这位旅人暂时不在附近。")
+		return
+	var intro: HBoxContainer = _strip(service_rows,10)
+	intro.add_child(_texture(WorldArt.catalog_path("npcs",{"id":"guard"}),98,95))
+	var stats: VBoxContainer = _stack(intro,6)
+	_heading(stats,str(guest.name),"力量 %d　灵敏 %d　护甲 %d　生命 %d/%d" % [guest.power,guest.agility,guest.armor,guest.hp,guest.max_hp])
+	stats.add_child(_label(str(guest.get("purpose","")),15,INK,true))
+	if panel=="refugee":
+		service_rows.add_child(_button("招募为地皮警卫",_service_order.bind("recruit_guard",{"id":context}),44,true))
+		return
+	var commands: HBoxContainer = _strip(service_rows,8)
+	commands.add_child(_button("设置巡逻点",_start_patrol.bind(context),39,true))
+	commands.add_child(_button("恢复全地皮巡逻",_service_order.bind("guard_patrol",{"id":context,"points":[]}),39))
+	commands.add_child(_button("解雇并退回装备",_service_order.bind("guard_dismiss",{"id":context}),39))
+	for role: String in guest.equipment:
+		var worn: Dictionary = guest.equipment[role].stack
+		service_rows.add_child(_label("已穿戴 · "+Inventory.title(worn),15,_grade_tint(int(worn.q))))
+	_line(service_rows)
+	_heading(service_rows,"可交给警卫的装备")
+	for key: String in view.self.bag:
+		var row: Dictionary = view.self.bag[key]
+		if IslandGear.slot(ConfigDB.entry("items",str(row.id))) not in IslandGear.WEARABLE_SLOTS+ ["weapon"]:
+			continue
+		_art_button(service_rows,"交给警卫 · "+Inventory.title(row),AssetLoader.item_icon(row.id,int(row.q)),_service_order.bind("guard_equip",{"id":context,"key":key}),0,40)
+
+func _start_patrol(id: String) -> void:
+	selection_changed.emit("guard_patrol",id)
+	close_panel()
+
+func _service_order(action: String,args: Dictionary) -> void:
+	_emit(action,args)
 
 func _route_manifest(body: VBoxContainer) -> void:
 	var home: bool = view.zone.id==ZoneManager.HOME

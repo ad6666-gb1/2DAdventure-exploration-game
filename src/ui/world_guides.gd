@@ -27,9 +27,11 @@ func _draw() -> void:
 	if objective.is_empty():
 		return
 	var anchor: Vector2 = Vector2(objective.pos)+Vector2(0,-24.0+2.4*sin(phase))
-	var points: PackedVector2Array = [anchor+Vector2(-7,-8),anchor+Vector2(0,-4),anchor+Vector2(7,-8),
-		anchor+Vector2(7,-1),anchor+Vector2(0,6),anchor+Vector2(-7,-1)]
+	draw_set_transform(anchor)
+	var points: PackedVector2Array = [Vector2(-7,-8),Vector2(0,-4),Vector2(7,-8),
+		Vector2(7,-1),Vector2(0,6),Vector2(-7,-1)]
 	draw_colored_polygon(points,GOLD)
 	points.append(points[0])
 	draw_polyline(points,INK,1.5,true)
+	draw_set_transform(Vector2.ZERO)
 	draw_circle(Vector2(objective.pos)+Vector2(0,5),2.3,GOLD)

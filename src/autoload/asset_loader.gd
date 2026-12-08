@@ -7,6 +7,7 @@ var cache_order: Array[String] = []
 var cache_bytes: int = 0
 var fallback_hits: Dictionary = {}
 var animation_atlases: AnimationAtlasCache = AnimationAtlasCache.new()
+var wide_chart: RefCounted = preload("res://src/ui/wide_island_chart.gd").new()
 const LETTERS: Dictionary = {
 	"A":"010101111101101", "B":"110101110101110", "C":"011100100100011", "D":"110101101101110",
 	"E":"111100110100111", "F":"111100110100100", "G":"011100101101011", "H":"101101111101101",
@@ -25,6 +26,7 @@ func _process(_delta: float) -> void:
 
 func _exit_tree() -> void:
 	animation_atlases.shutdown()
+	wide_chart.shutdown()
 	load("res://src/ui/animated_figure.gd").call("finish_preparation")
 
 func texture(path: String, id: String = "", quality: int = 1) -> Texture2D:

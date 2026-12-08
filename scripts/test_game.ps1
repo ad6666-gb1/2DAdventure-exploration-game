@@ -13,6 +13,7 @@ try {
     $suite = "foundation","catalog","survival","home","zones","combat","raid","market","playthrough","multisleep","incremental_save","presentation","art_coverage","avatar_persistence","avatar_locomotion","authored_locomotion","npc_drawn_art","hero_actions","hero_tool_rig","islander_gesture_rig","biological_motion","creature_projection","interface","island_life","building_interactions","field_outcomes"
     $suite += "plant_motion","livestock_authored","drawn_creature_poses","painted_terrain","world_motion","construction_layout","frontier_market","avatar_motion_stability"
     $suite += "creature_ecology","voyage_pricing","voyage_campaign"
+    $suite += "expanded_world","held_actions","roaming_gear","territory_settlement"
     foreach ($test in $suite) {
         $results = & $engine --headless --path . --script "tests/$test.gd" 2>&1
         $results

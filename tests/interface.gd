@@ -10,8 +10,9 @@ func _test() -> void:
 	var ui: Node = main.get("ui")
 	ui.call("open_setup","host")
 	await process_frame
-	if ui.get("panel")!="setup" or ui.get("rules_fields").size()!=10:
-		printerr("FAIL host screen must offer all ten world rules")
+	var fields: Dictionary = ui.get("rules_fields")
+	if ui.get("panel")!="setup" or fields.size()!=11 or not fields.has("map_scale") or fields.map_scale.max_value!=10.0:
+		printerr("FAIL host screen must offer all rules and the full map size range")
 		quit(1)
 		return
 	ui.call("close_panel")

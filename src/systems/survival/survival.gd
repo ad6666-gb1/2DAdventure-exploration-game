@@ -30,6 +30,7 @@ static func tick(player: Dictionary, seconds: float, hours: float, exertion: boo
 	player.regen_delay = maxf(0.0, float(player.regen_delay) - seconds)
 	if player.regen_delay == 0.0 and not exertion:
 		var rate: float = 8.0 if player.buffs.has("endurance") else 5.0
+		rate *= 1.0 + IslandGear.attuned(player, "stamina")
 		player.stamina = minf(float(player.stamina_cap),float(player.stamina)+seconds*rate*stamina_recovery(player))
 	var buffs: Dictionary = player.buffs
 	for id: String in buffs.keys():
@@ -38,7 +39,7 @@ static func tick(player: Dictionary, seconds: float, hours: float, exertion: boo
 			buffs.erase(id)
 
 static func spend(player: Dictionary, cost: float) -> bool:
-	var actual: float = cost * TimeManager.midnight_cost()
+	var actual: float = cost * TimeManager.midnight_cost() * (1.0 + IslandGear.attuned(player, "cost"))
 	if float(player.stamina) < actual:
 		return false
 	player.stamina = maxf(0.0, float(player.stamina) - actual)

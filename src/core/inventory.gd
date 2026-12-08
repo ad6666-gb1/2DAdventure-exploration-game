@@ -85,9 +85,44 @@ static func tool(player: Dictionary, role: String) -> Dictionary:
 		result = player.bag[key]
 	return result
 
+static func held_key(player: Dictionary) -> String:
+	var index: int = int(player.get("held_slot",-1))
+	var slots: Variant = player.get("quick_slots",[])
+	if not slots is Array or index<0 or index>=slots.size():
+		return ""
+	var key: String = str(slots[index])
+	return key if player.bag.has(key) else ""
+
+static func held(player: Dictionary) -> Dictionary:
+	return player.bag.get(held_key(player),{})
+
+static func held_tool(player: Dictionary, role: String) -> Dictionary:
+	if not player.has("held_slot"):
+		var equipped: Dictionary = tool(player,role)
+		return tool(player,"can") if role=="water" and equipped.is_empty() else equipped
+	var stack: Dictionary = held(player)
+	if stack.is_empty():
+		return {}
+	var item: Dictionary = ConfigDB.entry("items",str(stack.id))
+	if role=="weapon":
+		return stack if item.get("category","")=="weapon" else {}
+	var tag: String = "can" if role=="water" else role
+	return stack if item.get("category","")=="tool" and tag in item.get("tags",[]) else {}
+
 static func title(stack: Dictionary) -> String:
+	var item: String = str(ConfigDB.entry("items",stack.id).get("name",stack.id))
 	var names: PackedStringArray = []
-	for id: String in stack.affixes:
+	for id: String in stack.get("affixes",[]):
 		names.append(str(ConfigDB.entry("affixes", id).get("name", id)))
-	return "%s · %s%s" % [ConfigDB.entry("items", stack.id).get("name", stack.id),
-		QualityTier.NAMES[int(stack.q)], " · " + "/".join(names) if not names.is_empty() else ""]
+	if not names.is_empty():
+		item = "、".join(names)+"的"+item
+	return "%s · %s" % [item,QualityTier.NAMES[rating(stack)]]
+
+static func rating(stack: Dictionary) -> int:
+	var score: float = float(stack.get("q",0))
+	for id: String in stack.get("affixes",[]):
+		var record: Dictionary = ConfigDB.entry("affixes",id)
+		for change: float in record.get("stat_modifiers",{}).values():
+			score += minf(absf(change)*2.75,0.72)
+	score += float(stack.get("upgrade",0))*.2
+	return clampi(floori(score),0,QualityTier.NAMES.size()-1)

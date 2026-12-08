@@ -28,6 +28,7 @@ const ITEM_METRES: Dictionary = {
 	"counter_grand":Vector2(1.90,1.85),
 	"fern":Vector2(0.90,0.69), "daisy":Vector2(0.55,0.47), "bamboo":Vector2(0.77,1.03),
 	"lantern":Vector2(0.26,0.45), "vase":Vector2(0.37,0.46), "torch":Vector2(0.50,1.52),
+	"wayfarer_lantern":Vector2(0.34,0.58),
 	"paper_lamp":Vector2(0.65,1.03), "frost_lamp":Vector2(0.60,0.80),
 	"stool":Vector2(0.44,0.49), "bench":Vector2(1.42,0.52), "chair":Vector2(0.51,0.94),
 	"desk":Vector2(1.30,0.93), "books":Vector2(0.69,0.84), "teaset":Vector2(0.92,0.77),

@@ -15,6 +15,7 @@ const ANCHORS: Dictionary = {
 }
 const SPECIFIC_ATTACHMENTS: Dictionary = {
 	"paper_lamp":Vector3(0.69,0.50,17), "lantern":Vector3(0.52,0.44,15), "frost_lamp":Vector3(0.50,0.72,21),
+	"wayfarer_lantern":Vector3(0.52,0.44,16),
 	"torch":Vector3(0.51,0.89,24), "chime":Vector3(0.65,0.60,36), "bell":Vector3(0.53,0.56,38),
 	"bedroll":Vector3(0.52,0.49,38), "fish_pond":Vector3(0.53,0.41,40), "fountain":Vector3(0.50,0.58,47),
 }
@@ -29,7 +30,7 @@ static func needed(row: Dictionary, spec: Dictionary) -> bool:
 	return row.has("use_kind") or not ambient(row,spec).is_empty() or spec.kind=="window"
 
 static func ambient(row: Dictionary, spec: Dictionary) -> String:
-	if spec.id in ["lantern","paper_lamp","frost_lamp","torch","brazier"] and BuildingUse.is_lit(row):
+	if spec.id in ["lantern","wayfarer_lantern","paper_lamp","frost_lamp","torch","brazier"] and BuildingUse.is_lit(row):
 		return "flame"
 	if spec.id=="fountain" and BuildingUse.has_flow(row):
 		return "water"

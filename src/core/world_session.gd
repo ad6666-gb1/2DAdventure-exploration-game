@@ -1,6 +1,8 @@
 class_name WorldSession
 extends Node
 
+const IslandSettlement = preload("res://src/systems/market/settlement.gd")
+
 signal message(player_id: String, text: String)
 signal joined_zone(player_id: String)
 signal world_changed
@@ -16,6 +18,10 @@ var raid: RaidDirector
 var seed_value: int
 var expanded_maps: bool = false
 var voyage_mode: bool = false
+var expansion_mode: bool = false
+var settlement: RefCounted = IslandSettlement.new()
+var merchant: Dictionary = {}
+var discovery_elapsed: float = 0.0
 var campaign: Dictionary = {}
 var campaign_view: Dictionary = {}
 var campaign_elapsed: float = 0.0
@@ -35,13 +41,20 @@ const VOYAGE_SECONDS: float = 4.5
 func _ready() -> void:
 	EventBus.day_started.connect(_new_day)
 
-func begin(config: WorldRulesConfig, world_seed: int, previous: Dictionary = {}, frontier: bool=false,voyage: bool=false) -> void:
+func begin(config: WorldRulesConfig, world_seed: int, previous: Dictionary = {}, frontier: bool=false,voyage: bool=false, expansion: bool=false) -> void:
 	_finish_zone_work(true)
 	prepared_zone = {}
 	rules = config
 	seed_value = int(previous.get("seed",world_seed))
 	if previous.has("rules"):
 		rules.apply(previous.rules)
+	expansion_mode = expansion or bool(previous.get("expansion",false))
+	settlement = IslandSettlement.new()
+	if expansion_mode:
+		rules.natural_nights = true
+	merchant = previous.get("merchant",{})
+	merchant.path = []
+	discovery_elapsed = 0.0
 	ZoneManager.reset(seed_value)
 	TimeManager.reset(rules)
 	TimeManager.restore(previous.get("clock",{}))
@@ -53,6 +66,9 @@ func begin(config: WorldRulesConfig, world_seed: int, previous: Dictionary = {},
 	building_uses.clear()
 	use_serial = 0
 	for player: Dictionary in players.values():
+		if expansion_mode:
+			IslandGear.normalize_slots(player)
+			player.held_slot = clampi(int(player.get("held_slot",-1)),-1,4)
 		player.erase("seat_site")
 		player.erase("use_target")
 		player.erase("voyage_trip")
@@ -86,7 +102,7 @@ func begin(config: WorldRulesConfig, world_seed: int, previous: Dictionary = {},
 	raid.state = previous.get("raid",raid.state)
 	ZoneManager.zones = previous.get("zones",{})
 	if not ZoneManager.zones.has(ZoneManager.HOME):
-		var home: Dictionary = WorldMap.generate(ZoneManager.HOME,seed_value,0,1,frontier,voyage_mode)
+		var home: Dictionary = WorldMap.generate(ZoneManager.HOME,seed_value,0,1,frontier,voyage_mode,rules.map_scale)
 		ZoneManager.zones[ZoneManager.HOME] = home
 		if frontier:
 			market.data.gold = 0
@@ -96,12 +112,20 @@ func begin(config: WorldRulesConfig, world_seed: int, previous: Dictionary = {},
 	guide_elapsed = 0.0
 	for zone: Dictionary in ZoneManager.zones.values():
 		zone.erase("outcomes")
+		zone.erase("stream_chunks")
 		if voyage_mode:
 			_register_harbor(zone)
 		Construction.reindex(zone)
 		for building: Dictionary in zone.buildings.values():
 			_clear_building_use(building)
 			building.erase("seated_by")
+	if expansion_mode:
+		var home: Dictionary = ZoneManager.zones[ZoneManager.HOME]
+		home.expansion_enabled = true
+		if not home.has("capital"):
+			IslandSettlement.install_capital(home)
+			WorldMap.refresh_chart(home)
+		Construction.apply_plot_bonuses(home,market.data.plots)
 	_renew_home_food(TimeManager.day)
 	campaign_view = VoyageCampaign.snapshot(campaign,ZoneManager.zones[ZoneManager.HOME],_campaign_sales(),unlocks) if voyage_mode else {}
 	running = true
@@ -126,6 +150,8 @@ func add_player(uuid: String, display_name: String, appearance: Dictionary = {})
 			player.equipment[entry[0]] = QualityTier.stack_key(entry[1],1)
 	online[uuid] = true
 	var current: Dictionary = players[uuid]
+	if expansion_mode:
+		current.held_slot = clampi(int(current.get("held_slot",-1)),-1,4)
 	current.name = display_name
 	current.appearance = AvatarArt.normalize(appearance if not appearance.is_empty() else current.get("appearance",{}))
 	if not current.get("quick_slots") is Array or current.quick_slots.size()!=5:
@@ -136,6 +162,8 @@ func add_player(uuid: String, display_name: String, appearance: Dictionary = {})
 	current.move = [0.0,0.0]
 	current.sprint = false
 	current.sleeping = false
+	var current_zone: Dictionary = ZoneManager.zones[current.zone]
+	WorldMap.stream(current_zone,_stream_points(current_zone,zone_players(str(current.zone))))
 	return current
 
 func drop_player(uuid: String) -> void:
@@ -164,7 +192,7 @@ func viewport_state(uuid: String) -> Dictionary:
 	var visible: Dictionary = {}
 	for member: Dictionary in zone_players(id):
 		var actor: Dictionary = {}
-		for field: String in ["id","name","x","y","action","facing","hp","max_hp","hunger","stamina","downed","impact","flash","dx","dy","appearance","use_target","seat_site"]:
+		for field: String in ["id","name","x","y","action","facing","hp","max_hp","hunger","stamina","downed","impact","flash","dx","dy","appearance","use_target","seat_site","held_slot"]:
 			if member.has(field):
 				actor[field] = member[field]
 		if float(member.get("contact_left",0.0))>0.0:
@@ -172,12 +200,13 @@ func viewport_state(uuid: String) -> Dictionary:
 			actor.contact_seq = int(member.contact_seq)
 		if member.has("voyage_trip"):
 			actor.voyage_trip = member.voyage_trip
+		if member.has("held_slot"):
+			actor.held_item = str(Inventory.held(member).get("id",""))
 		if member.action in ["tool","eat"]:
 			actor.actor_item = str(member.get("actor_item",""))
-			if member.action=="tool":
-				for field: String in ["action_span","action_left","action_seq","tool_kind","tool_target_x","tool_target_y"]:
-					if member.has(field):
-						actor[field] = member[field]
+			for field: String in ["action_span","action_left","action_seq","tool_kind","tool_target_x","tool_target_y"]:
+				if member.has(field):
+					actor[field] = member[field]
 		elif member.action=="attack":
 			var stack: Dictionary = member.bag.get(member.equipment.get("weapon",""),{})
 			actor.actor_item = str(member.get("attack_item",stack.get("id","starter_sword")))
@@ -227,6 +256,7 @@ func tick(delta: float) -> void:
 				player.action_left = delta+0.12
 			else:
 				_leave_seat(player)
+		_resolve_meal(player,delta)
 		IslandPlayer.pace(player,delta,hours,_walkable)
 		_resolve_gather(player,zone,delta)
 		if player.has("tool_kind") and player.action!="tool":
@@ -240,11 +270,16 @@ func tick(delta: float) -> void:
 		IslandFarm.tick(zone,hours)
 		Crafting.tick(zone,hours*60.0)
 		var locals: Array = occupied.get(zone.id,[])
+		if zone.has("wide"):
+			WorldMap.stream(zone,_stream_points(zone,locals))
+			_stream_wildlife(zone)
 		if zone.id==ZoneManager.HOME or not locals.is_empty():
 			combat.tick(zone,locals,delta,TimeManager.elapsed>=900.0)
 	var home: Dictionary = ZoneManager.zones[ZoneManager.HOME]
 	raid.tick(home,occupied.get(ZoneManager.HOME,[]),delta,combat)
 	market.tick(home,players,delta)
+	if expansion_mode:
+		_simulate_settlement(home,delta)
 	if voyage_mode:
 		campaign_elapsed += delta
 		if campaign_elapsed>=0.30:
@@ -260,6 +295,78 @@ func tick(delta: float) -> void:
 	if autosave >= 60.0:
 		autosave = 0.0
 		_queue_autosave()
+
+func _simulate_settlement(home: Dictionary,delta: float) -> void:
+	var attendees: Dictionary = {}
+	for uuid: String in online:
+		attendees[uuid] = players[uuid]
+	RoamingMerchant.tick(merchant,seed_value,TimeManager.day,delta,ZoneManager.zones,attendees.values(),int(campaign.get("chapter",0)))
+	settlement.tick(home,market.data,combat,delta)
+	discovery_elapsed += delta
+	if discovery_elapsed>=1.0:
+		discovery_elapsed = 0.0
+		settlement.discover(home,ZoneManager.zones,attendees,market.data,TimeManager.day,rng)
+	for area: Dictionary in ZoneManager.zones.values():
+		if area.has("field_visitors"):
+			area.field_visitors.clear()
+	for visitor: Dictionary in market.data.get("refugees",{}).values():
+		_show_field_visitor(visitor)
+	if merchant.get("active",false):
+		_show_field_visitor(merchant)
+
+func _show_field_visitor(visitor: Dictionary) -> void:
+	var area: Dictionary = ZoneManager.zones.get(str(visitor.get("zone","")),{})
+	if area.is_empty():
+		return
+	if not area.has("field_visitors"):
+		area.field_visitors = {}
+	area.field_visitors[visitor.id] = visitor
+
+func _stream_points(zone: Dictionary,locals: Array) -> Array[Vector2]:
+	var points: Array[Vector2] = []
+	if not zone.has("wide"):
+		return points
+	for local: Dictionary in locals:
+		points.append(IslandPlayer.point(local))
+	if zone.id==ZoneManager.HOME:
+		points.append(WorldMap.spawn_point(zone))
+	return points
+
+func _stream_wildlife(zone: Dictionary) -> void:
+	var record: Dictionary = zone.get("wildlife_live",{})
+	var exhausted: Dictionary = zone.get("wildlife_dead",{})
+	var chunks: Dictionary = zone.get("stream_chunks",{})
+	for cell: String in record.keys():
+		var animal: String = str(record[cell])
+		if not animal.is_empty() and not zone.enemies.has(animal):
+			exhausted[cell] = true
+		if not chunks.has(cell):
+			zone.enemies.erase(animal)
+			record.erase(cell)
+	var biome: Dictionary = ConfigDB.entry("biomes",zone.biome)
+	var pool: Array = biome.get("enemy_pool",["hare","hare","slime","boar"])
+	var camp: Vector2 = WorldMap.spawn_point(zone)
+	var lair: Vector2 = ZoneManager.center(WorldMap.boss_tile(zone))
+	for cell: String in chunks:
+		if record.has(cell) or exhausted.has(cell):
+			continue
+		record[cell] = ""
+		var seeded: RandomNumberGenerator = RngUtil.seeded(int(zone.wide.seed),"wildlife:"+cell)
+		if seeded.randf()>0.78:
+			continue
+		var origin: Vector2i = ZoneManager.unkey(cell)*WorldMap.STREAM_SIZE
+		for attempt: int in range(10):
+			var tile: Vector2i = origin+Vector2i(seeded.randi_range(3,WorldMap.STREAM_SIZE-4),seeded.randi_range(3,WorldMap.STREAM_SIZE-4))
+			var at: Vector2 = ZoneManager.center(tile)
+			if at.distance_squared_to(camp)<360.0*360.0 or at.distance_squared_to(lair)<180.0*180.0 or not WorldMap.walkable(zone,at):
+				continue
+			var kind: String = str(pool[seeded.randi_range(0,pool.size()-1)])
+			var creature: Dictionary = combat.create_enemy(zone,kind,at,0.52 if zone.id==ZoneManager.HOME else 1.0)
+			creature.streamed = true
+			record[cell] = creature.id
+			break
+	zone.wildlife_live = record
+	zone.wildlife_dead = exhausted
 
 func _campaign_sales() -> int:
 	if players.is_empty():
@@ -304,7 +411,7 @@ func _weather(player: Dictionary, zone: Dictionary, hours: float) -> void:
 		return
 	var hazard: String = ConfigDB.entry("biomes",zone.biome).ambient_hazard
 	var tile: String = ZoneManager.key(ZoneManager.tile_at(IslandPlayer.point(player)))
-	var patch: bool = zone.terrain.get(tile,"")=="hazard"
+	var patch: bool = WorldMap.surface(zone,ZoneManager.unkey(tile))=="hazard"
 	if hazard=="cold" and not player.buffs.has("warmth"):
 		player.stamina = maxf(0.0,float(player.stamina)-hours*(6.0 if patch else 2.0))
 	if hazard=="heat":
@@ -354,6 +461,47 @@ func command(uuid: String, action: String, args: Dictionary) -> String:
 		if model.is_empty() or BuildingUse.distance_to(model,building,p)>120.0:
 			return "离交互设施太远"
 	match action:
+		"quest":
+			return QuestJournal.update(viewport_state(uuid),args)
+		"claim_plot":
+			if zone.id!=ZoneManager.HOME or not expansion_mode or p.distance_to(point)>246.0:
+				return "走到灰帆岛要申请的地皮附近"
+			return market.acquire(zone,player,ZoneManager.center(tile))
+		"plot_upgrade","plot_expand","plot_repair":
+			var id: String = str(args.get("id",""))
+			var plot: Dictionary = market.data.plots.get(id,{})
+			if zone.id!=ZoneManager.HOME or plot.is_empty() or str(plot.owner)!=uuid or not Construction.plot_rect(plot).grow(115.0).has_point(p):
+				return "请靠近自己的地皮"
+			if action=="plot_repair":
+				return Construction.repair_plot(zone,player,id,market.data.plots)
+			if action=="plot_upgrade":
+				return market.upgrade(player,zone,id)
+			return market.expand(zone,player,id,str(args.get("side","")))
+		"repair":
+			var site: Dictionary = zone.buildings.get(str(args.get("id","")),{})
+			if site.is_empty() or IslandPlayer.point(site).distance_to(p)>140.0:
+				return "请靠近需要维修的建筑"
+			return Construction.repair(zone,player,str(site.id))
+		"merchant_buy","merchant_sell":
+			if not expansion_mode:
+				return ""
+			var wallet: Dictionary = market.account(player)
+			if action=="merchant_buy":
+				return RoamingMerchant.buy(merchant,player,wallet,str(args.get("id","")),rng)
+			return RoamingMerchant.sell(merchant,player,wallet,str(args.get("key","")),int(args.get("count",1)))
+		"recruit_guard","guard_equip","guard_dismiss","guard_patrol":
+			var id: String = str(args.get("id",""))
+			var host: Dictionary = ZoneManager.zones[ZoneManager.HOME]
+			if not expansion_mode:
+				return ""
+			if action=="recruit_guard":
+				return IslandSettlement.recruit(host,market.data,player,id)
+			if action=="guard_equip":
+				return IslandSettlement.equip(market.data,player,id,str(args.get("key","")))
+			if action=="guard_dismiss":
+				return IslandSettlement.dismiss(market.data,player,id)
+			var points: Variant = args.get("points",[])
+			return IslandSettlement.set_patrol(host,market.data,player,id,points) if points is Array else "巡逻路线无效"
 		"interact":
 			return _interact(player,zone,point,str(args.get("target_id","")))
 		"npc_chat":
@@ -369,7 +517,7 @@ func command(uuid: String, action: String, args: Dictionary) -> String:
 				player.action_left = 0.33
 				player.action = "roll"
 			return ""
-		"plant","water","fertilize","harvest":
+		"till","plant","water","fertilize","harvest":
 			if zone.id!=ZoneManager.HOME:
 				return "耕作和养殖需要家园地块"
 			return _work_farm(zone,player,tile,action)
@@ -383,6 +531,9 @@ func command(uuid: String, action: String, args: Dictionary) -> String:
 			if not VoyageCampaign.permits(campaign,rank):
 				return VoyageCampaign.requirement(rank)
 			var spec: Dictionary = ConfigDB.entry("buildings",id)
+			var plan: String = str(spec.get("unlock_blueprint_id",""))
+			if not plan.is_empty() and not unlocks.has(plan):
+				return "先研读这座建筑的行商图纸"
 			var error: String = Construction.place(zone,player,id,point,int(args.get("rot",0)),zone_players(str(zone.id)),
 				{"shared":market.shared(),"plots":market.data.plots})
 			if error.is_empty():
@@ -450,7 +601,12 @@ func command(uuid: String, action: String, args: Dictionary) -> String:
 				Inventory.give(player.bag,cost.item_id,maxi(1,int(float(cost.count)*0.5)))
 			return "已拆除设施，返还部分材料"
 		"bag_use","salvage":
-			return _use_item(player,str(args.get("key","")),action=="salvage")
+			var item_key: String = str(args.get("key",""))
+			if expansion_mode and action=="bag_use":
+				var def: Dictionary = ConfigDB.entry("items",str(player.bag.get(item_key,{}).get("id","")))
+				if def.get("category","") in ["weapon","tool","consumable","seed"]:
+					return "请将物品分配到 1–5 栏并选中"
+			return _use_item(player,item_key,action=="salvage")
 		"quick_assign":
 			var index: int = int(args.get("slot",-1))
 			var key_for_slot: String = str(args.get("key",""))
@@ -460,10 +616,21 @@ func command(uuid: String, action: String, args: Dictionary) -> String:
 				return "行囊里找不到该物品"
 			player.quick_slots[index] = key_for_slot
 			return "已更新快捷栏 %d" % (index+1)
+		"quick_select":
+			var index: int = int(args.get("slot",-1))
+			if not player.has("held_slot") or index< -1 or index>=5:
+				return ""
+			player.held_slot = index
+			var stack: Dictionary = Inventory.held(player)
+			if ConfigDB.entry("items",str(stack.get("id",""))).get("category","")=="seed":
+				_select_seed(player,str(stack.id))
+			return ""
 		"quick_use":
 			var index: int = int(args.get("slot",-1))
 			if index<0 or index>=5 or not player.get("quick_slots") is Array:
 				return ""
+			if player.has("held_slot") and int(player.held_slot)!=index:
+				return "请先选中该快捷栏"
 			var key_for_slot: String = str(player.quick_slots[index])
 			return _use_item(player,key_for_slot,false) if player.bag.has(key_for_slot) else ""
 		"craft":
@@ -478,6 +645,11 @@ func command(uuid: String, action: String, args: Dictionary) -> String:
 				_mark_building_used(zone,building,"work",1.3)
 				_pose_for_building(player,building,"operate",0.9)
 			return result
+		"reforge","upgrade_gear":
+			if not expansion_mode or building.is_empty() or not NetworkManager.has_container_lease(uuid,str(zone.id),str(building.id)):
+				return "请先打开工坊"
+			var item_key: String = str(args.get("key",""))
+			return IslandGear.reforge(player,item_key,building,rng) if action=="reforge" else IslandGear.upgrade(player,item_key,building)
 		"collect_job":
 			if building.is_empty() or not NetworkManager.has_container_lease(uuid,str(zone.id),str(building.id)):
 				return "请先打开工坊面板"
@@ -532,6 +704,9 @@ func command(uuid: String, action: String, args: Dictionary) -> String:
 	return ""
 
 func _at_board(zone: Dictionary,p: Vector2) -> bool:
+	var capital: Dictionary = zone.get("capital",{})
+	if expansion_mode and not capital.is_empty() and IslandPlayer.point(capital).distance_to(p)<132.0:
+		return true
 	for building: Dictionary in zone.buildings.values():
 		if building.kind=="noticeboard" and IslandPlayer.point(building).distance_to(p) < 135:
 			return true
@@ -555,6 +730,14 @@ func _interact(player: Dictionary,zone: Dictionary,point: Vector2,target_id: Str
 	if not target_id.is_empty():
 		if target_id.begins_with("resident:"):
 			return _chat_with(player,zone,target_id)
+		if target_id.begins_with("capital:"):
+			var house: Dictionary = zone.get("town_houses",{}).get(target_id,{})
+			if house.is_empty() or p.distance_to(IslandPlayer.point(house))>120.0:
+				return "请走到建筑门前"
+			_leave_seat(player)
+			_pose_for_building(player,house,"inspect",0.9)
+			var occupant: Dictionary = zone.get("settlers",{}).get(target_id,{})
+			return "%s · %s的住处" % [house.name,occupant.get("name","城内住民")]
 		if target_id==IslandLandmark.TARGET:
 			var marker: Vector2i = IslandLandmark.tile(zone)
 			var base: Vector2 = ZoneManager.center(marker)
@@ -625,6 +808,13 @@ func _chat_with(player: Dictionary,zone: Dictionary,id: String) -> String:
 	if zone.id!=ZoneManager.HOME or player.sleeping or id.is_empty() or id.length()>75:
 		return "附近没有可交谈的住民"
 	_leave_seat(player)
+	var citizen: Dictionary = zone.get("settlers",{}).get(id,{})
+	if not citizen.is_empty():
+		if IslandPlayer.point(player).distance_to(IslandPlayer.point(citizen))>108.0:
+			return "请靠近这位住民"
+		_pose_for_building(player,citizen,"talk",1.5)
+		var voice: String = str(zone.town_houses.get(id,{}).get("name","我的住处"))
+		return "%s：我平时就在%s一带，有空来坐坐。" % [citizen.name,voice]
 	var caption: String = market.chat_with(zone,player,id)
 	var person: Dictionary = zone.visitors.get(id,market.data.clerks.get(id,{}))
 	if person.get("state","")=="attention" and IslandPlayer.point(player).distance_to(IslandPlayer.point(person))<=108:
@@ -654,6 +844,15 @@ func _use_building(player: Dictionary,zone: Dictionary,building: Dictionary,spec
 			building.open = not bool(building.open)
 			caption = "门已打开" if building.open else "门已关上"
 		"sleep":
+			if expansion_mode:
+				var now: float = float(TimeManager.day)*1440.0+float(TimeManager.elapsed)
+				if now<float(player.get("rest_ready",0.0)):
+					return "你刚刚休息过"
+				player.rest_ready = now+90.0
+				player.stamina = minf(float(player.stamina_cap),float(player.stamina)+30.0)
+				_mark_building_used(zone,building,"sleep",2.2)
+				_pose_for_building(player,building,"operate",2.2)
+				return "在床边歇息，体力已恢复"
 			player.sleeping = not bool(player.sleeping)
 			if player.sleeping:
 				TimeManager.ready_leases[player.id] = true
@@ -678,7 +877,7 @@ func _use_building(player: Dictionary,zone: Dictionary,building: Dictionary,spec
 		"garden":
 			caption = _tend_facility(player,zone,tile,spec)
 		"masonry","defense":
-			caption = "%s · 耐久 %d/%d" % [spec.name,roundi(float(building.hp)),int(spec.max_hp)]
+			caption = "%s · 耐久 %d/%d" % [spec.name,roundi(float(building.hp)),roundi(Construction.max_hp(building))]
 			if effect=="defense" and float(building.get("cooldown",0))>0:
 				caption += " · 装填中"
 		"dial":
@@ -802,7 +1001,7 @@ func _near_building(zone: Dictionary, point: Vector2, distance: float) -> Dictio
 			selected = b
 	return selected
 
-func _start_tool(player: Dictionary, point: Vector2, kind: String, item: String) -> float:
+func _start_tool(player: Dictionary, point: Vector2, kind: String, item: String, tempo: float=1.0) -> float:
 	_leave_seat(player)
 	var aim: Vector2 = IslandPlayer.point(player).direction_to(point)
 	if not aim.is_zero_approx():
@@ -810,7 +1009,7 @@ func _start_tool(player: Dictionary, point: Vector2, kind: String, item: String)
 		player.dy = aim.y
 		if absf(aim.x)>0.05:
 			player.facing = -1 if aim.x<0 else 1
-	var span: float = TOOL_SPANS[kind]
+	var span: float = float(TOOL_SPANS[kind])/clampf(tempo,0.75,1.36)
 	player.action = "tool"
 	player.action_left = span
 	player.action_span = span
@@ -828,11 +1027,12 @@ func _clear_tool(player: Dictionary) -> void:
 func _cancel_field_action(player: Dictionary) -> void:
 	player.erase("strike")
 	player.erase("gather_job")
+	player.erase("eat_job")
 	_clear_tool(player)
 	_clear_contact(player)
 	for field: String in ["combat_span","combat_windup","combat_heavy","attack_mode","attack_item","combat_aim_x","combat_aim_y"]:
 		player.erase(field)
-	if player.get("action","") in ["tool","attack"]:
+	if player.get("action","") in ["tool","attack","eat"]:
 		player.action = "idle"
 		player.action_left = 0.0
 
@@ -841,8 +1041,23 @@ func _clear_contact(player: Dictionary) -> void:
 		player.erase(field)
 
 func _work_farm(zone: Dictionary,player: Dictionary,tile: Vector2i,action: String) -> String:
+	if float(player.action_left)>0.0 and player.action in ["tool","attack","roll","eat"] and expansion_mode:
+		return ""
 	var key: String = ZoneManager.key(tile)
 	var before: Dictionary = zone.farms.get(key,{})
+	if player.has("held_slot"):
+		var held: Dictionary = Inventory.held(player)
+		var crop: Dictionary = ConfigDB.entry("crops",str(player.seed if action=="plant" else before.get("seed","")))
+		if action=="plant" and str(held.get("id",""))!=str(crop.get("seed_item_id","")):
+			return "请选中要播种的种子或种群"
+		if action=="plant" and before.is_empty() and not crop.get("husbandry",false):
+			return "请先用锄头耕地，再换成种子"
+		if action in ["till","harvest"] and not crop.get("husbandry",false) and Inventory.held_tool(player,"hoe").is_empty():
+			return "请选中锄头"
+		if action=="water" and Inventory.held_tool(player,"can").is_empty():
+			return "请选中浇水壶"
+		if action=="fertilize" and held.get("id","")!="soil":
+			return "请选中腐殖肥"
 	var old_seed: String = str(before.get("seed",""))
 	var old_fertility: float = float(before.get("fertility",0.0))
 	var old_stamina: float = float(player.stamina)
@@ -851,9 +1066,12 @@ func _work_farm(zone: Dictionary,player: Dictionary,tile: Vector2i,action: Strin
 	if after.is_empty():
 		return result
 	var model: Dictionary = ConfigDB.entry("crops",str(player.seed))
-	var tool: String = str(Inventory.tool(player,"hoe").get("id","starter_hoe"))
+	var tool: String = str(Inventory.held_tool(player,"hoe").get("id","starter_hoe"))
 	var point: Vector2 = ZoneManager.center(tile)
 	match action:
+		"till":
+			if before.is_empty():
+				_start_tool(player,point,"hoe",tool)
 		"plant":
 			if old_seed.is_empty() and not str(after.seed).is_empty():
 				if before.is_empty() and not bool(model.get("husbandry",false)):
@@ -862,7 +1080,7 @@ func _work_farm(zone: Dictionary,player: Dictionary,tile: Vector2i,action: Strin
 					_start_tool(player,point,"plant",str(model.get("seed_item_id","seed_wheat")))
 		"water":
 			if float(player.stamina)<old_stamina:
-				_start_tool(player,point,"water",str(Inventory.tool(player,"water").get("id","bronze_can")))
+				_start_tool(player,point,"water",str(Inventory.held_tool(player,"can").get("id","bronze_can")))
 		"fertilize":
 			if float(after.fertility)>old_fertility:
 				_start_tool(player,point,"fertilize","soil")
@@ -878,7 +1096,7 @@ func _work_farm(zone: Dictionary,player: Dictionary,tile: Vector2i,action: Strin
 	return result
 
 func _gather(player: Dictionary,zone: Dictionary,key: String) -> String:
-	if float(player.action_left)>0.0 and player.action in ["tool","attack","roll"]:
+	if float(player.action_left)>0.0 and player.action in ["tool","attack","roll","eat"]:
 		return ""
 	var prop: Dictionary = zone.props.get(key,{})
 	if prop.is_empty():
@@ -888,16 +1106,21 @@ func _gather(player: Dictionary,zone: Dictionary,key: String) -> String:
 	if contact.distance_to(IslandPlayer.point(player))>reach:
 		return "请靠近可采集资源"
 	var role: String = "axe" if prop.kind=="tree" else ("pick" if prop.kind=="rock" else "hoe")
-	var tool: Dictionary = Inventory.tool(player,role)
+	var tool: Dictionary = Inventory.held_tool(player,role)
+	if player.has("held_slot") and role in ["axe","pick"] and tool.is_empty():
+		return "请选中斧头" if role=="axe" else "请选中矿镐"
+	if player.has("held_slot") and role=="hoe" and not Inventory.held(player).is_empty():
+		return "空手才能采摘 · 按 ` 收起手持物"
 	var model: Dictionary = ConfigDB.entry("items",str(tool.get("id","")))
 	var stats: Dictionary = model.get("stats",{})
-	var cost: float = 0.0 if prop.kind=="bush" and prop.id=="berry" else float(stats.get("stamina_cost",2))
+	var cost: float = 0.0 if prop.kind=="bush" and prop.id=="berry" else float(stats.get("stamina_cost",2))*(1.0+clampf(IslandGear.modifier(tool,"cost"),-0.45,0.3))
 	if cost>0.0 and not Survival.spend(player,cost):
 		return "体力不足"
 	var swing: String = role if role in ["axe","pick"] else "hand"
-	var delay: float = _start_tool(player,contact,swing,str(tool.get("id","starter_"+role)) if swing!="hand" else "")
+	var delay: float = _start_tool(player,contact,swing,str(tool.get("id","starter_"+role)) if swing!="hand" else "",1.0+IslandGear.modifier(tool,"speed"))
 	player.gather_job = {"zone":zone.id,"key":key,"resource":prop.id,"kind":prop.kind,"wait":delay,"reach":reach,
-		"sequence":player.action_seq,"power":maxi(1,floori(float(stats.get("mining",1))*0.7)),"tier":int(tool.get("q",0))}
+		"sequence":player.action_seq,"power":maxi(1,floori(float(stats.get("mining",1))*0.7*IslandGear.upgrade_power(tool)*(1.0+IslandGear.modifier(tool,"power")))),"tier":int(tool.get("q",0)),
+		"yield":IslandGear.modifier(tool,"yield")+IslandGear.attuned(player,"yield"),"quality":IslandGear.modifier(tool,"quality")+IslandGear.attuned(player,"quality")}
 	return ""
 
 func _resolve_gather(player: Dictionary,zone: Dictionary,delta: float) -> void:
@@ -923,10 +1146,11 @@ func _resolve_gather(player: Dictionary,zone: Dictionary,delta: float) -> void:
 	var felled: bool = false
 	if int(prop.hp)==0:
 		var item: Dictionary = ConfigDB.entry("items",prop.id)
-		var q: int = QualityTier.gathered(int(job.tier),0.1,0.0,rng)
+		var q: int = QualityTier.gathered(int(job.tier),0.1+float(job.get("quality",0)),0.0,rng)
 		var amount: int = rng.randi_range(2,4) if prop.kind in ["tree","rock"] else rng.randi_range(1,3)
 		if prop.get("food_patch",false):
 			amount = rng.randi_range(3,5)
+		amount = maxi(1,roundi(amount*(1.0+float(job.get("yield",0)))))
 		var received: int = Inventory.give(player.bag,prop.id,amount,q,rng)
 		felled = received>0
 		if felled:
@@ -934,6 +1158,7 @@ func _resolve_gather(player: Dictionary,zone: Dictionary,delta: float) -> void:
 			result = "采集 %s ×%d · %s" % [item.name,received,QualityTier.NAMES[q]]
 		else:
 			result = "背包已满"
+	WorldMap.remember_prop(zone,key,{} if felled else prop)
 	var away: Vector2 = contact-IslandPlayer.point(player)
 	var side: int = -1 if away.x < -0.8 else 1
 	if absf(away.x)<=0.8:
@@ -956,19 +1181,63 @@ func _use_item(player: Dictionary,key: String,salvage: bool) -> String:
 		Inventory.give(player.bag,"dust",amount,quality)
 		return "已拆解为强化粉尘"
 	if item.category=="consumable":
+		if expansion_mode:
+			if float(player.action_left)>0.0 and player.action in ["eat","tool","roll","attack"]:
+				return ""
+			_leave_seat(player)
+			IslandPlayer.start_eating(player,str(row.id))
+			player.eat_job = {"key":key,"item":row.id,"wait":IslandPlayer.EAT_SPAN*0.56}
+			return ""
 		Survival.eat(player,item.stats,int(row.q))
 		Inventory.remove(player.bag,key,1)
 		return "食用 " + str(item.name)
-	if item.category in ["weapon","armor","tool"]:
+	if expansion_mode and not str(item.get("blueprint_type","")).is_empty():
+		return IslandGear.study(player,key,unlocks)
+	if item.category in ["weapon","armor","tool","accessory","gear"]:
+		if expansion_mode:
+			var role: String = IslandGear.slot(item)
+			if role in IslandGear.WEARABLE_SLOTS:
+				if player.equipment.get(role,"")==key:
+					player.equipment.erase(role)
+					return "已卸下 "+str(item.name)
+				player.equipment[role] = key
+				return "已穿戴 "+str(item.name)
+			return Inventory.title(row)
 		var slot: String = "weapon" if item.category=="weapon" else str(item.tags.back())
 		player.equipment[slot] = key
 		return "已装备 " + str(item.name)
 	if item.category=="seed":
-		for crop: Dictionary in ConfigDB.rows("crops"):
-			if crop.seed_item_id==row.id:
-				player.seed = crop.id
-				return "已选择播种 " + str(ConfigDB.entry("items",crop.harvest_item_id).name)
+		return _select_seed(player,str(row.id))
 	return Inventory.title(row)
+
+func _select_seed(player: Dictionary,id: String) -> String:
+	for crop: Dictionary in ConfigDB.rows("crops"):
+		if crop.seed_item_id==id:
+			player.seed = crop.id
+			return "已选择播种 " + str(ConfigDB.entry("items",crop.harvest_item_id).name)
+	return ""
+
+func _resolve_meal(player: Dictionary,delta: float) -> void:
+	if not player.has("eat_job"):
+		return
+	if player.action!="eat" or float(player.downed)>0.0:
+		player.erase("eat_job")
+		return
+	var job: Dictionary = player.eat_job
+	job.wait = float(job.wait)-delta
+	if float(job.wait)>0.0:
+		return
+	player.erase("eat_job")
+	var row: Dictionary = player.bag.get(job.key,{})
+	if row.is_empty() or row.id!=job.item:
+		return
+	var food: Dictionary = ConfigDB.entry("items",str(row.id))
+	var remaining: float = float(player.action_left)
+	Survival.eat(player,food.stats,int(row.q))
+	player.action_left = remaining
+	Inventory.remove(player.bag,str(job.key),1)
+	IslandCombat.mark_contact(player,"eat")
+	message.emit(player.id,"食用 "+str(food.name))
 
 func _register_harbor(zone: Dictionary) -> void:
 	WorldMap.register_legacy_harbor(zone)
@@ -1020,12 +1289,12 @@ func _travel(player: Dictionary, target: String,land_at_harbor: bool=false) -> S
 			_finish_zone_work(zone_work_id==target)
 			var created: Dictionary = prepared_zone if prepared_zone.get("id","")==id and int(prepared_zone.generated_day)==TimeManager.day else {}
 			if created.is_empty():
-				created = WorldMap.generate(target,seed_value,0,TimeManager.day,expanded_maps,voyage_mode)
+				created = WorldMap.generate(target,seed_value,0,TimeManager.day,expanded_maps,voyage_mode,rules.map_scale)
 			else:
 				prepared_zone = {}
 			if voyage_mode:
 				_register_harbor(created)
-			combat.populate(created,seed_value)
+			_populate_region(created)
 			ZoneManager.zones[id] = created
 	NetworkManager.release_player_leases(str(player.id))
 	_leave_seat(player)
@@ -1039,6 +1308,7 @@ func _travel(player: Dictionary, target: String,land_at_harbor: bool=false) -> S
 	if land_at_harbor and harbor.size()==2:
 		spawn = ZoneManager.center(Vector2i(int(harbor[0]),int(harbor[1])))
 	IslandPlayer.move_to(player,spawn)
+	WorldMap.stream(island,_stream_points(island,zone_players(id)))
 	joined_zone.emit(player.id)
 	return "抵达 " + ("家园岛" if target==ZoneManager.HOME else str(ConfigDB.entry("biomes",target).name))
 
@@ -1051,7 +1321,7 @@ func prepare_biome(biome: String) -> void:
 		return
 	zone_worker = Thread.new()
 	zone_work_id = biome
-	var error: Error = zone_worker.start(WorldMap.generate.bind(biome,seed_value,0,TimeManager.day,expanded_maps,voyage_mode),Thread.PRIORITY_LOW)
+	var error: Error = zone_worker.start(WorldMap.generate.bind(biome,seed_value,0,TimeManager.day,expanded_maps,voyage_mode,rules.map_scale),Thread.PRIORITY_LOW)
 	if error!=OK:
 		zone_worker = null
 		zone_work_id = ""
@@ -1072,15 +1342,22 @@ func reset_biome(id: String) -> String:
 	if not zone_players(key).is_empty():
 		return "请等所有玩家离开副本"
 	var cycle: int = int(ZoneManager.zones[key].cycle)+1
-	var zone: Dictionary = WorldMap.generate(id,seed_value,cycle,TimeManager.day,expanded_maps,voyage_mode)
+	var zone: Dictionary = WorldMap.generate(id,seed_value,cycle,TimeManager.day,expanded_maps,voyage_mode,rules.map_scale)
 	if voyage_mode:
 		_register_harbor(zone)
-	combat.populate(zone,seed_value)
+	_populate_region(zone)
 	ZoneManager.zones[key] = zone
 	for player: Dictionary in players.values():
 		if player.zone==key:
 			IslandPlayer.move_to(player,WorldMap.spawn_point(zone))
 	return "已重置 " + str(ConfigDB.entry("biomes",id).name)
+
+func _populate_region(zone: Dictionary) -> void:
+	if zone.has("wide"):
+		var biome: Dictionary = ConfigDB.entry("biomes",zone.biome)
+		combat.create_enemy(zone,str(biome.boss_id),ZoneManager.center(WorldMap.boss_tile(zone)))
+	else:
+		combat.populate(zone,seed_value)
 
 func _defeated(biome: String,_point: Vector2) -> void:
 	unlocks["key_" + biome] = true
@@ -1092,13 +1369,16 @@ func _damage(player: Dictionary, amount: float) -> void:
 	if float(player.roll_left)>0.0 or float(player.downed)>0.0 or player.sleeping:
 		return
 	var armor: float = 0.0
-	for slot: String in ["hood","coat","boots"]:
+	for slot: String in (["hood","coat","boots"] if not expansion_mode else []):
 		var worn: Dictionary = Inventory.tool(player,slot)
 		if not worn.is_empty():
 			var protection: float = float(ConfigDB.entry("items",worn.id).stats.armor)*QualityTier.power(int(worn.q))
 			for id: String in worn.affixes:
 				protection *= 1.0+float(ConfigDB.entry("affixes",id).stat_modifiers.get("armor",0.0))
 			armor += protection
+	if expansion_mode:
+		armor = IslandGear.protection(player)
+		amount *= 1.0-clampf(IslandGear.attuned(player,"resist"),-0.4,0.55)
 	player.hp = maxf(0.0,float(player.hp)-maxf(1.0,amount-armor*0.55))
 	player.flash = 0.15
 	player.regen_delay = 1.0
@@ -1151,6 +1431,12 @@ func _new_day(day: int,forced: bool) -> void:
 		p.downed = 0.0
 		_cancel_field_action(p)
 	_renew_home_food(day)
+	if expansion_mode:
+		var home: Dictionary = ZoneManager.zones[ZoneManager.HOME]
+		var buildings_before: int = home.get("town_houses",{}).size()
+		IslandSettlement.new_day(home,day)
+		if home.get("town_houses",{}).size()!=buildings_before:
+			WorldMap.refresh_chart(home)
 	market.new_day(day,players)
 	if rules.dungeon_reset_days>0:
 		for zone: Dictionary in ZoneManager.zones.values():
@@ -1176,10 +1462,22 @@ func _queue_autosave() -> void:
 func _save_snapshot() -> Dictionary:
 	var saved_zones: Dictionary = ZoneManager.zones.duplicate()
 	for id: String in saved_zones.keys():
-		if saved_zones[id].has("outcomes"):
+		if saved_zones[id].has("outcomes") or saved_zones[id].has("wide") or saved_zones[id].has("field_visitors"):
 			var persisted: Dictionary = saved_zones[id].duplicate()
 			persisted.erase("outcomes")
+			persisted.erase("field_visitors")
+			if persisted.has("wide"):
+				persisted.props = {}
+				persisted.erase("stream_chunks")
+				persisted.erase("wildlife_live")
+				var enemies: Dictionary = {}
+				for key: String in persisted.enemies:
+					if not persisted.enemies[key].get("streamed",false):
+						enemies[key] = persisted.enemies[key]
+				persisted.enemies = enemies
 			saved_zones[id] = persisted
+	var merchant_save: Dictionary = merchant.duplicate()
+	merchant_save.erase("path")
 	return {"rules":rules.to_dict(),"seed":seed_value,"clock":TimeManager.serialize(),
 		"players":players,"zones":saved_zones,"unlocks":unlocks,"market":market.data,"raid":raid.state,"campaign":campaign,
-		"serial":combat.serial,"rng_state":str(rng.state)}
+		"serial":combat.serial,"rng_state":str(rng.state),"expansion":expansion_mode,"merchant":merchant_save}

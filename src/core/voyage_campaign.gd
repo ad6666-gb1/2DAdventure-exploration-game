@@ -27,12 +27,16 @@ const PANTRY_STAGE: Dictionary = {"roast_game":0,"stew":1,"bread":3,"jam":3,"ton
 	"tea_brew":4,"spore_antidote":3,"astral_pie":7}
 
 static func building_stage(id: String) -> int:
+	if id=="wayfarer_lantern":
+		return 0
 	for rank: int in range(BUILD_UNLOCKS.size()):
 		if id in BUILD_UNLOCKS[rank]:
 			return rank
 	return 2
 
 static func recipe_stage(id: String) -> int:
+	if id=="hand_torch":
+		return 1
 	if PANTRY_STAGE.has(id):
 		return PANTRY_STAGE[id]
 	var material: String = id.trim_prefix("bar_").get_slice("_",0)
