@@ -1,0 +1,3063 @@
+[
+  {
+    "id": "wood_wall",
+    "name": "松木墙",
+    "category": "structure",
+    "grid_size": [
+      1,
+      1
+    ],
+    "free_place": false,
+    "build_cost": [
+      {
+        "item_id": "wood",
+        "count": 2
+      }
+    ],
+    "max_hp": 70,
+    "decor_score": 0,
+    "is_wall": true,
+    "is_door": false,
+    "defense_stats": {
+      "range": 0,
+      "damage": 0,
+      "cooldown": 0,
+      "target_mode": "nearest"
+    },
+    "sprite_path": "res://assets/sprites/buildings/wood_wall.png",
+    "kind": "wall",
+    "material": "wood"
+  },
+  {
+    "id": "wood_floor",
+    "name": "松木铺板",
+    "category": "structure",
+    "grid_size": [
+      1,
+      1
+    ],
+    "free_place": false,
+    "build_cost": [
+      {
+        "item_id": "wood",
+        "count": 2
+      }
+    ],
+    "max_hp": 70,
+    "decor_score": 0,
+    "is_wall": false,
+    "is_door": false,
+    "defense_stats": {
+      "range": 0,
+      "damage": 0,
+      "cooldown": 0,
+      "target_mode": "nearest"
+    },
+    "sprite_path": "res://assets/sprites/buildings/wood_floor.png",
+    "kind": "floor",
+    "material": "wood"
+  },
+  {
+    "id": "wood_door",
+    "name": "松木门",
+    "category": "structure",
+    "grid_size": [
+      1,
+      1
+    ],
+    "free_place": false,
+    "build_cost": [
+      {
+        "item_id": "wood",
+        "count": 3
+      }
+    ],
+    "max_hp": 70,
+    "decor_score": 0,
+    "is_wall": false,
+    "is_door": true,
+    "defense_stats": {
+      "range": 0,
+      "damage": 0,
+      "cooldown": 0,
+      "target_mode": "nearest"
+    },
+    "sprite_path": "res://assets/sprites/buildings/wood_door.png",
+    "kind": "door",
+    "material": "wood"
+  },
+  {
+    "id": "wood_window",
+    "name": "松木窗",
+    "category": "structure",
+    "grid_size": [
+      1,
+      1
+    ],
+    "free_place": false,
+    "build_cost": [
+      {
+        "item_id": "wood",
+        "count": 2
+      }
+    ],
+    "max_hp": 70,
+    "decor_score": 0,
+    "is_wall": true,
+    "is_door": false,
+    "defense_stats": {
+      "range": 0,
+      "damage": 0,
+      "cooldown": 0,
+      "target_mode": "nearest"
+    },
+    "sprite_path": "res://assets/sprites/buildings/wood_window.png",
+    "kind": "window",
+    "material": "wood"
+  },
+  {
+    "id": "stone_wall",
+    "name": "青岩墙",
+    "category": "structure",
+    "grid_size": [
+      1,
+      1
+    ],
+    "free_place": false,
+    "build_cost": [
+      {
+        "item_id": "stone",
+        "count": 2
+      }
+    ],
+    "max_hp": 105,
+    "decor_score": 0,
+    "is_wall": true,
+    "is_door": false,
+    "defense_stats": {
+      "range": 0,
+      "damage": 0,
+      "cooldown": 0,
+      "target_mode": "nearest"
+    },
+    "sprite_path": "res://assets/sprites/buildings/stone_wall.png",
+    "kind": "wall",
+    "material": "stone"
+  },
+  {
+    "id": "stone_floor",
+    "name": "青岩铺板",
+    "category": "structure",
+    "grid_size": [
+      1,
+      1
+    ],
+    "free_place": false,
+    "build_cost": [
+      {
+        "item_id": "stone",
+        "count": 2
+      }
+    ],
+    "max_hp": 105,
+    "decor_score": 0,
+    "is_wall": false,
+    "is_door": false,
+    "defense_stats": {
+      "range": 0,
+      "damage": 0,
+      "cooldown": 0,
+      "target_mode": "nearest"
+    },
+    "sprite_path": "res://assets/sprites/buildings/stone_floor.png",
+    "kind": "floor",
+    "material": "stone"
+  },
+  {
+    "id": "stone_door",
+    "name": "青岩门",
+    "category": "structure",
+    "grid_size": [
+      1,
+      1
+    ],
+    "free_place": false,
+    "build_cost": [
+      {
+        "item_id": "stone",
+        "count": 3
+      }
+    ],
+    "max_hp": 105,
+    "decor_score": 0,
+    "is_wall": false,
+    "is_door": true,
+    "defense_stats": {
+      "range": 0,
+      "damage": 0,
+      "cooldown": 0,
+      "target_mode": "nearest"
+    },
+    "sprite_path": "res://assets/sprites/buildings/stone_door.png",
+    "kind": "door",
+    "material": "stone"
+  },
+  {
+    "id": "stone_window",
+    "name": "青岩窗",
+    "category": "structure",
+    "grid_size": [
+      1,
+      1
+    ],
+    "free_place": false,
+    "build_cost": [
+      {
+        "item_id": "stone",
+        "count": 2
+      }
+    ],
+    "max_hp": 105,
+    "decor_score": 0,
+    "is_wall": true,
+    "is_door": false,
+    "defense_stats": {
+      "range": 0,
+      "damage": 0,
+      "cooldown": 0,
+      "target_mode": "nearest"
+    },
+    "sprite_path": "res://assets/sprites/buildings/stone_window.png",
+    "kind": "window",
+    "material": "stone"
+  },
+  {
+    "id": "copper_wall",
+    "name": "赤铜墙",
+    "category": "structure",
+    "grid_size": [
+      1,
+      1
+    ],
+    "free_place": false,
+    "build_cost": [
+      {
+        "item_id": "copper",
+        "count": 2
+      }
+    ],
+    "max_hp": 140,
+    "decor_score": 0,
+    "is_wall": true,
+    "is_door": false,
+    "defense_stats": {
+      "range": 0,
+      "damage": 0,
+      "cooldown": 0,
+      "target_mode": "nearest"
+    },
+    "sprite_path": "res://assets/sprites/buildings/copper_wall.png",
+    "kind": "wall",
+    "material": "copper"
+  },
+  {
+    "id": "copper_floor",
+    "name": "赤铜铺板",
+    "category": "structure",
+    "grid_size": [
+      1,
+      1
+    ],
+    "free_place": false,
+    "build_cost": [
+      {
+        "item_id": "copper",
+        "count": 2
+      }
+    ],
+    "max_hp": 140,
+    "decor_score": 0,
+    "is_wall": false,
+    "is_door": false,
+    "defense_stats": {
+      "range": 0,
+      "damage": 0,
+      "cooldown": 0,
+      "target_mode": "nearest"
+    },
+    "sprite_path": "res://assets/sprites/buildings/copper_floor.png",
+    "kind": "floor",
+    "material": "copper"
+  },
+  {
+    "id": "copper_door",
+    "name": "赤铜门",
+    "category": "structure",
+    "grid_size": [
+      1,
+      1
+    ],
+    "free_place": false,
+    "build_cost": [
+      {
+        "item_id": "copper",
+        "count": 3
+      }
+    ],
+    "max_hp": 140,
+    "decor_score": 0,
+    "is_wall": false,
+    "is_door": true,
+    "defense_stats": {
+      "range": 0,
+      "damage": 0,
+      "cooldown": 0,
+      "target_mode": "nearest"
+    },
+    "sprite_path": "res://assets/sprites/buildings/copper_door.png",
+    "kind": "door",
+    "material": "copper"
+  },
+  {
+    "id": "copper_window",
+    "name": "赤铜窗",
+    "category": "structure",
+    "grid_size": [
+      1,
+      1
+    ],
+    "free_place": false,
+    "build_cost": [
+      {
+        "item_id": "copper",
+        "count": 2
+      }
+    ],
+    "max_hp": 140,
+    "decor_score": 0,
+    "is_wall": true,
+    "is_door": false,
+    "defense_stats": {
+      "range": 0,
+      "damage": 0,
+      "cooldown": 0,
+      "target_mode": "nearest"
+    },
+    "sprite_path": "res://assets/sprites/buildings/copper_window.png",
+    "kind": "window",
+    "material": "copper"
+  },
+  {
+    "id": "iron_wall",
+    "name": "蓝铁墙",
+    "category": "structure",
+    "grid_size": [
+      1,
+      1
+    ],
+    "free_place": false,
+    "build_cost": [
+      {
+        "item_id": "iron",
+        "count": 2
+      }
+    ],
+    "max_hp": 175,
+    "decor_score": 0,
+    "is_wall": true,
+    "is_door": false,
+    "defense_stats": {
+      "range": 0,
+      "damage": 0,
+      "cooldown": 0,
+      "target_mode": "nearest"
+    },
+    "sprite_path": "res://assets/sprites/buildings/iron_wall.png",
+    "kind": "wall",
+    "material": "iron"
+  },
+  {
+    "id": "iron_floor",
+    "name": "蓝铁铺板",
+    "category": "structure",
+    "grid_size": [
+      1,
+      1
+    ],
+    "free_place": false,
+    "build_cost": [
+      {
+        "item_id": "iron",
+        "count": 2
+      }
+    ],
+    "max_hp": 175,
+    "decor_score": 0,
+    "is_wall": false,
+    "is_door": false,
+    "defense_stats": {
+      "range": 0,
+      "damage": 0,
+      "cooldown": 0,
+      "target_mode": "nearest"
+    },
+    "sprite_path": "res://assets/sprites/buildings/iron_floor.png",
+    "kind": "floor",
+    "material": "iron"
+  },
+  {
+    "id": "iron_door",
+    "name": "蓝铁门",
+    "category": "structure",
+    "grid_size": [
+      1,
+      1
+    ],
+    "free_place": false,
+    "build_cost": [
+      {
+        "item_id": "iron",
+        "count": 3
+      }
+    ],
+    "max_hp": 175,
+    "decor_score": 0,
+    "is_wall": false,
+    "is_door": true,
+    "defense_stats": {
+      "range": 0,
+      "damage": 0,
+      "cooldown": 0,
+      "target_mode": "nearest"
+    },
+    "sprite_path": "res://assets/sprites/buildings/iron_door.png",
+    "kind": "door",
+    "material": "iron"
+  },
+  {
+    "id": "iron_window",
+    "name": "蓝铁窗",
+    "category": "structure",
+    "grid_size": [
+      1,
+      1
+    ],
+    "free_place": false,
+    "build_cost": [
+      {
+        "item_id": "iron",
+        "count": 2
+      }
+    ],
+    "max_hp": 175,
+    "decor_score": 0,
+    "is_wall": true,
+    "is_door": false,
+    "defense_stats": {
+      "range": 0,
+      "damage": 0,
+      "cooldown": 0,
+      "target_mode": "nearest"
+    },
+    "sprite_path": "res://assets/sprites/buildings/iron_window.png",
+    "kind": "window",
+    "material": "iron"
+  },
+  {
+    "id": "obsidian_wall",
+    "name": "黑曜墙",
+    "category": "structure",
+    "grid_size": [
+      1,
+      1
+    ],
+    "free_place": false,
+    "build_cost": [
+      {
+        "item_id": "obsidian",
+        "count": 2
+      }
+    ],
+    "max_hp": 210,
+    "decor_score": 0,
+    "is_wall": true,
+    "is_door": false,
+    "defense_stats": {
+      "range": 0,
+      "damage": 0,
+      "cooldown": 0,
+      "target_mode": "nearest"
+    },
+    "sprite_path": "res://assets/sprites/buildings/obsidian_wall.png",
+    "kind": "wall",
+    "material": "obsidian"
+  },
+  {
+    "id": "obsidian_floor",
+    "name": "黑曜铺板",
+    "category": "structure",
+    "grid_size": [
+      1,
+      1
+    ],
+    "free_place": false,
+    "build_cost": [
+      {
+        "item_id": "obsidian",
+        "count": 2
+      }
+    ],
+    "max_hp": 210,
+    "decor_score": 0,
+    "is_wall": false,
+    "is_door": false,
+    "defense_stats": {
+      "range": 0,
+      "damage": 0,
+      "cooldown": 0,
+      "target_mode": "nearest"
+    },
+    "sprite_path": "res://assets/sprites/buildings/obsidian_floor.png",
+    "kind": "floor",
+    "material": "obsidian"
+  },
+  {
+    "id": "obsidian_door",
+    "name": "黑曜门",
+    "category": "structure",
+    "grid_size": [
+      1,
+      1
+    ],
+    "free_place": false,
+    "build_cost": [
+      {
+        "item_id": "obsidian",
+        "count": 3
+      }
+    ],
+    "max_hp": 210,
+    "decor_score": 0,
+    "is_wall": false,
+    "is_door": true,
+    "defense_stats": {
+      "range": 0,
+      "damage": 0,
+      "cooldown": 0,
+      "target_mode": "nearest"
+    },
+    "sprite_path": "res://assets/sprites/buildings/obsidian_door.png",
+    "kind": "door",
+    "material": "obsidian"
+  },
+  {
+    "id": "obsidian_window",
+    "name": "黑曜窗",
+    "category": "structure",
+    "grid_size": [
+      1,
+      1
+    ],
+    "free_place": false,
+    "build_cost": [
+      {
+        "item_id": "obsidian",
+        "count": 2
+      }
+    ],
+    "max_hp": 210,
+    "decor_score": 0,
+    "is_wall": true,
+    "is_door": false,
+    "defense_stats": {
+      "range": 0,
+      "damage": 0,
+      "cooldown": 0,
+      "target_mode": "nearest"
+    },
+    "sprite_path": "res://assets/sprites/buildings/obsidian_window.png",
+    "kind": "window",
+    "material": "obsidian"
+  },
+  {
+    "id": "silver_wall",
+    "name": "冰银墙",
+    "category": "structure",
+    "grid_size": [
+      1,
+      1
+    ],
+    "free_place": false,
+    "build_cost": [
+      {
+        "item_id": "silver",
+        "count": 2
+      }
+    ],
+    "max_hp": 245,
+    "decor_score": 0,
+    "is_wall": true,
+    "is_door": false,
+    "defense_stats": {
+      "range": 0,
+      "damage": 0,
+      "cooldown": 0,
+      "target_mode": "nearest"
+    },
+    "sprite_path": "res://assets/sprites/buildings/silver_wall.png",
+    "kind": "wall",
+    "material": "silver"
+  },
+  {
+    "id": "silver_floor",
+    "name": "冰银铺板",
+    "category": "structure",
+    "grid_size": [
+      1,
+      1
+    ],
+    "free_place": false,
+    "build_cost": [
+      {
+        "item_id": "silver",
+        "count": 2
+      }
+    ],
+    "max_hp": 245,
+    "decor_score": 0,
+    "is_wall": false,
+    "is_door": false,
+    "defense_stats": {
+      "range": 0,
+      "damage": 0,
+      "cooldown": 0,
+      "target_mode": "nearest"
+    },
+    "sprite_path": "res://assets/sprites/buildings/silver_floor.png",
+    "kind": "floor",
+    "material": "silver"
+  },
+  {
+    "id": "silver_door",
+    "name": "冰银门",
+    "category": "structure",
+    "grid_size": [
+      1,
+      1
+    ],
+    "free_place": false,
+    "build_cost": [
+      {
+        "item_id": "silver",
+        "count": 3
+      }
+    ],
+    "max_hp": 245,
+    "decor_score": 0,
+    "is_wall": false,
+    "is_door": true,
+    "defense_stats": {
+      "range": 0,
+      "damage": 0,
+      "cooldown": 0,
+      "target_mode": "nearest"
+    },
+    "sprite_path": "res://assets/sprites/buildings/silver_door.png",
+    "kind": "door",
+    "material": "silver"
+  },
+  {
+    "id": "silver_window",
+    "name": "冰银窗",
+    "category": "structure",
+    "grid_size": [
+      1,
+      1
+    ],
+    "free_place": false,
+    "build_cost": [
+      {
+        "item_id": "silver",
+        "count": 2
+      }
+    ],
+    "max_hp": 245,
+    "decor_score": 0,
+    "is_wall": true,
+    "is_door": false,
+    "defense_stats": {
+      "range": 0,
+      "damage": 0,
+      "cooldown": 0,
+      "target_mode": "nearest"
+    },
+    "sprite_path": "res://assets/sprites/buildings/silver_window.png",
+    "kind": "window",
+    "material": "silver"
+  },
+  {
+    "id": "workbench",
+    "name": "木工台",
+    "category": "production",
+    "grid_size": [
+      2,
+      1
+    ],
+    "free_place": false,
+    "build_cost": [
+      {
+        "item_id": "wood",
+        "count": 5
+      },
+      {
+        "item_id": "stone",
+        "count": 3
+      }
+    ],
+    "max_hp": 120,
+    "decor_score": 0,
+    "is_wall": false,
+    "is_door": false,
+    "defense_stats": {
+      "range": 0,
+      "damage": 0,
+      "cooldown": 0,
+      "target_mode": "nearest"
+    },
+    "sprite_path": "res://assets/sprites/buildings/workbench.png",
+    "station": "workbench",
+    "station_tier": 1,
+    "kind": "station"
+  },
+  {
+    "id": "carpenter",
+    "name": "细木作坊",
+    "category": "production",
+    "grid_size": [
+      2,
+      1
+    ],
+    "free_place": false,
+    "build_cost": [
+      {
+        "item_id": "wood",
+        "count": 6
+      },
+      {
+        "item_id": "stone",
+        "count": 4
+      }
+    ],
+    "max_hp": 120,
+    "decor_score": 0,
+    "is_wall": false,
+    "is_door": false,
+    "defense_stats": {
+      "range": 0,
+      "damage": 0,
+      "cooldown": 0,
+      "target_mode": "nearest"
+    },
+    "sprite_path": "res://assets/sprites/buildings/carpenter.png",
+    "station": "workbench",
+    "station_tier": 2,
+    "kind": "station"
+  },
+  {
+    "id": "furnace",
+    "name": "炼炉",
+    "category": "production",
+    "grid_size": [
+      2,
+      1
+    ],
+    "free_place": false,
+    "build_cost": [
+      {
+        "item_id": "wood",
+        "count": 7
+      },
+      {
+        "item_id": "stone",
+        "count": 5
+      }
+    ],
+    "max_hp": 120,
+    "decor_score": 0,
+    "is_wall": false,
+    "is_door": false,
+    "defense_stats": {
+      "range": 0,
+      "damage": 0,
+      "cooldown": 0,
+      "target_mode": "nearest"
+    },
+    "sprite_path": "res://assets/sprites/buildings/furnace.png",
+    "station": "furnace",
+    "station_tier": 3,
+    "kind": "station"
+  },
+  {
+    "id": "kiln",
+    "name": "炭窑",
+    "category": "production",
+    "grid_size": [
+      2,
+      1
+    ],
+    "free_place": false,
+    "build_cost": [
+      {
+        "item_id": "wood",
+        "count": 5
+      },
+      {
+        "item_id": "stone",
+        "count": 6
+      }
+    ],
+    "max_hp": 120,
+    "decor_score": 0,
+    "is_wall": false,
+    "is_door": false,
+    "defense_stats": {
+      "range": 0,
+      "damage": 0,
+      "cooldown": 0,
+      "target_mode": "nearest"
+    },
+    "sprite_path": "res://assets/sprites/buildings/kiln.png",
+    "station": "furnace",
+    "station_tier": 1,
+    "kind": "station"
+  },
+  {
+    "id": "smelter",
+    "name": "鼓风高炉",
+    "category": "production",
+    "grid_size": [
+      2,
+      1
+    ],
+    "free_place": false,
+    "build_cost": [
+      {
+        "item_id": "wood",
+        "count": 6
+      },
+      {
+        "item_id": "stone",
+        "count": 3
+      }
+    ],
+    "max_hp": 120,
+    "decor_score": 0,
+    "is_wall": false,
+    "is_door": false,
+    "defense_stats": {
+      "range": 0,
+      "damage": 0,
+      "cooldown": 0,
+      "target_mode": "nearest"
+    },
+    "sprite_path": "res://assets/sprites/buildings/smelter.png",
+    "station": "furnace",
+    "station_tier": 2,
+    "kind": "station"
+  },
+  {
+    "id": "cooking_pot",
+    "name": "炖锅",
+    "category": "production",
+    "grid_size": [
+      2,
+      1
+    ],
+    "free_place": false,
+    "build_cost": [
+      {
+        "item_id": "wood",
+        "count": 7
+      },
+      {
+        "item_id": "stone",
+        "count": 4
+      }
+    ],
+    "max_hp": 120,
+    "decor_score": 0,
+    "is_wall": false,
+    "is_door": false,
+    "defense_stats": {
+      "range": 0,
+      "damage": 0,
+      "cooldown": 0,
+      "target_mode": "nearest"
+    },
+    "sprite_path": "res://assets/sprites/buildings/cooking_pot.png",
+    "station": "cooking_pot",
+    "station_tier": 3,
+    "kind": "station"
+  },
+  {
+    "id": "oven",
+    "name": "面包炉",
+    "category": "production",
+    "grid_size": [
+      2,
+      1
+    ],
+    "free_place": false,
+    "build_cost": [
+      {
+        "item_id": "wood",
+        "count": 5
+      },
+      {
+        "item_id": "stone",
+        "count": 5
+      }
+    ],
+    "max_hp": 120,
+    "decor_score": 0,
+    "is_wall": false,
+    "is_door": false,
+    "defense_stats": {
+      "range": 0,
+      "damage": 0,
+      "cooldown": 0,
+      "target_mode": "nearest"
+    },
+    "sprite_path": "res://assets/sprites/buildings/oven.png",
+    "station": "cooking_pot",
+    "station_tier": 1,
+    "kind": "station"
+  },
+  {
+    "id": "smoker",
+    "name": "熏烤架",
+    "category": "production",
+    "grid_size": [
+      2,
+      1
+    ],
+    "free_place": false,
+    "build_cost": [
+      {
+        "item_id": "wood",
+        "count": 6
+      },
+      {
+        "item_id": "stone",
+        "count": 6
+      }
+    ],
+    "max_hp": 120,
+    "decor_score": 0,
+    "is_wall": false,
+    "is_door": false,
+    "defense_stats": {
+      "range": 0,
+      "damage": 0,
+      "cooldown": 0,
+      "target_mode": "nearest"
+    },
+    "sprite_path": "res://assets/sprites/buildings/smoker.png",
+    "station": "cooking_pot",
+    "station_tier": 2,
+    "kind": "station"
+  },
+  {
+    "id": "alchemy_table",
+    "name": "炼金台",
+    "category": "production",
+    "grid_size": [
+      2,
+      1
+    ],
+    "free_place": false,
+    "build_cost": [
+      {
+        "item_id": "wood",
+        "count": 7
+      },
+      {
+        "item_id": "stone",
+        "count": 3
+      }
+    ],
+    "max_hp": 120,
+    "decor_score": 0,
+    "is_wall": false,
+    "is_door": false,
+    "defense_stats": {
+      "range": 0,
+      "damage": 0,
+      "cooldown": 0,
+      "target_mode": "nearest"
+    },
+    "sprite_path": "res://assets/sprites/buildings/alchemy_table.png",
+    "station": "alchemy_table",
+    "station_tier": 3,
+    "kind": "station"
+  },
+  {
+    "id": "distillery",
+    "name": "蒸馏台",
+    "category": "production",
+    "grid_size": [
+      2,
+      1
+    ],
+    "free_place": false,
+    "build_cost": [
+      {
+        "item_id": "wood",
+        "count": 5
+      },
+      {
+        "item_id": "stone",
+        "count": 4
+      }
+    ],
+    "max_hp": 120,
+    "decor_score": 0,
+    "is_wall": false,
+    "is_door": false,
+    "defense_stats": {
+      "range": 0,
+      "damage": 0,
+      "cooldown": 0,
+      "target_mode": "nearest"
+    },
+    "sprite_path": "res://assets/sprites/buildings/distillery.png",
+    "station": "alchemy_table",
+    "station_tier": 1,
+    "kind": "station"
+  },
+  {
+    "id": "anvil",
+    "name": "铁砧",
+    "category": "production",
+    "grid_size": [
+      2,
+      1
+    ],
+    "free_place": false,
+    "build_cost": [
+      {
+        "item_id": "wood",
+        "count": 6
+      },
+      {
+        "item_id": "stone",
+        "count": 5
+      }
+    ],
+    "max_hp": 120,
+    "decor_score": 0,
+    "is_wall": false,
+    "is_door": false,
+    "defense_stats": {
+      "range": 0,
+      "damage": 0,
+      "cooldown": 0,
+      "target_mode": "nearest"
+    },
+    "sprite_path": "res://assets/sprites/buildings/anvil.png",
+    "station": "anvil",
+    "station_tier": 2,
+    "kind": "station"
+  },
+  {
+    "id": "forge",
+    "name": "铸造台",
+    "category": "production",
+    "grid_size": [
+      2,
+      1
+    ],
+    "free_place": false,
+    "build_cost": [
+      {
+        "item_id": "wood",
+        "count": 7
+      },
+      {
+        "item_id": "stone",
+        "count": 6
+      }
+    ],
+    "max_hp": 120,
+    "decor_score": 0,
+    "is_wall": false,
+    "is_door": false,
+    "defense_stats": {
+      "range": 0,
+      "damage": 0,
+      "cooldown": 0,
+      "target_mode": "nearest"
+    },
+    "sprite_path": "res://assets/sprites/buildings/forge.png",
+    "station": "anvil",
+    "station_tier": 3,
+    "kind": "station"
+  },
+  {
+    "id": "apiary",
+    "name": "蜂房",
+    "category": "production",
+    "grid_size": [
+      1,
+      1
+    ],
+    "free_place": false,
+    "build_cost": [
+      {
+        "item_id": "wood",
+        "count": 5
+      },
+      {
+        "item_id": "stone",
+        "count": 3
+      },
+      {
+        "item_id": "fiber",
+        "count": 2
+      }
+    ],
+    "max_hp": 120,
+    "decor_score": 0,
+    "is_wall": false,
+    "is_door": false,
+    "defense_stats": {
+      "range": 0,
+      "damage": 0,
+      "cooldown": 0,
+      "target_mode": "nearest"
+    },
+    "sprite_path": "res://assets/sprites/buildings/apiary.png",
+    "kind": "facility",
+    "facility": "apiary"
+  },
+  {
+    "id": "animal_pen",
+    "name": "牲畜圈",
+    "category": "production",
+    "grid_size": [
+      1,
+      1
+    ],
+    "free_place": false,
+    "build_cost": [
+      {
+        "item_id": "wood",
+        "count": 5
+      },
+      {
+        "item_id": "stone",
+        "count": 3
+      },
+      {
+        "item_id": "fiber",
+        "count": 2
+      }
+    ],
+    "max_hp": 120,
+    "decor_score": 0,
+    "is_wall": false,
+    "is_door": false,
+    "defense_stats": {
+      "range": 0,
+      "damage": 0,
+      "cooldown": 0,
+      "target_mode": "nearest"
+    },
+    "sprite_path": "res://assets/sprites/buildings/animal_pen.png",
+    "kind": "facility",
+    "facility": "animal_pen"
+  },
+  {
+    "id": "fish_pond",
+    "name": "养殖池",
+    "category": "production",
+    "grid_size": [
+      1,
+      1
+    ],
+    "free_place": false,
+    "build_cost": [
+      {
+        "item_id": "wood",
+        "count": 5
+      },
+      {
+        "item_id": "stone",
+        "count": 3
+      },
+      {
+        "item_id": "fiber",
+        "count": 2
+      }
+    ],
+    "max_hp": 120,
+    "decor_score": 0,
+    "is_wall": false,
+    "is_door": false,
+    "defense_stats": {
+      "range": 0,
+      "damage": 0,
+      "cooldown": 0,
+      "target_mode": "nearest"
+    },
+    "sprite_path": "res://assets/sprites/buildings/fish_pond.png",
+    "kind": "facility",
+    "facility": "fish_pond"
+  },
+  {
+    "id": "silkworm_box",
+    "name": "蚕室",
+    "category": "production",
+    "grid_size": [
+      1,
+      1
+    ],
+    "free_place": false,
+    "build_cost": [
+      {
+        "item_id": "wood",
+        "count": 5
+      },
+      {
+        "item_id": "stone",
+        "count": 3
+      },
+      {
+        "item_id": "fiber",
+        "count": 2
+      }
+    ],
+    "max_hp": 120,
+    "decor_score": 0,
+    "is_wall": false,
+    "is_door": false,
+    "defense_stats": {
+      "range": 0,
+      "damage": 0,
+      "cooldown": 0,
+      "target_mode": "nearest"
+    },
+    "sprite_path": "res://assets/sprites/buildings/silkworm_box.png",
+    "kind": "facility",
+    "facility": "silkworm_box"
+  },
+  {
+    "id": "garden_plot",
+    "name": "耕种箱",
+    "category": "production",
+    "grid_size": [
+      1,
+      1
+    ],
+    "free_place": false,
+    "build_cost": [
+      {
+        "item_id": "wood",
+        "count": 5
+      },
+      {
+        "item_id": "stone",
+        "count": 3
+      },
+      {
+        "item_id": "fiber",
+        "count": 2
+      }
+    ],
+    "max_hp": 120,
+    "decor_score": 0,
+    "is_wall": false,
+    "is_door": false,
+    "defense_stats": {
+      "range": 0,
+      "damage": 0,
+      "cooldown": 0,
+      "target_mode": "nearest"
+    },
+    "sprite_path": "res://assets/sprites/buildings/garden_plot.png",
+    "kind": "facility",
+    "facility": "garden"
+  },
+  {
+    "id": "shelf",
+    "name": "松木货架",
+    "category": "market",
+    "grid_size": [
+      1,
+      1
+    ],
+    "free_place": false,
+    "build_cost": [
+      {
+        "item_id": "wood",
+        "count": 4
+      },
+      {
+        "item_id": "stone",
+        "count": 1
+      }
+    ],
+    "max_hp": 120,
+    "decor_score": 0,
+    "is_wall": false,
+    "is_door": false,
+    "defense_stats": {
+      "range": 0,
+      "damage": 0,
+      "cooldown": 0,
+      "target_mode": "nearest"
+    },
+    "sprite_path": "res://assets/sprites/buildings/shelf.png",
+    "kind": "shelf",
+    "capacity": 12
+  },
+  {
+    "id": "shelf_stone",
+    "name": "石质陈列柜",
+    "category": "market",
+    "grid_size": [
+      1,
+      1
+    ],
+    "free_place": false,
+    "build_cost": [
+      {
+        "item_id": "wood",
+        "count": 5
+      },
+      {
+        "item_id": "stone",
+        "count": 2
+      }
+    ],
+    "max_hp": 120,
+    "decor_score": 0,
+    "is_wall": false,
+    "is_door": false,
+    "defense_stats": {
+      "range": 0,
+      "damage": 0,
+      "cooldown": 0,
+      "target_mode": "nearest"
+    },
+    "sprite_path": "res://assets/sprites/buildings/shelf_stone.png",
+    "kind": "shelf",
+    "capacity": 16
+  },
+  {
+    "id": "shelf_glass",
+    "name": "玻璃展架",
+    "category": "market",
+    "grid_size": [
+      1,
+      1
+    ],
+    "free_place": false,
+    "build_cost": [
+      {
+        "item_id": "wood",
+        "count": 6
+      },
+      {
+        "item_id": "stone",
+        "count": 3
+      }
+    ],
+    "max_hp": 120,
+    "decor_score": 0,
+    "is_wall": false,
+    "is_door": false,
+    "defense_stats": {
+      "range": 0,
+      "damage": 0,
+      "cooldown": 0,
+      "target_mode": "nearest"
+    },
+    "sprite_path": "res://assets/sprites/buildings/shelf_glass.png",
+    "kind": "shelf",
+    "capacity": 20
+  },
+  {
+    "id": "shelf_cold",
+    "name": "冷藏货架",
+    "category": "market",
+    "grid_size": [
+      1,
+      1
+    ],
+    "free_place": false,
+    "build_cost": [
+      {
+        "item_id": "wood",
+        "count": 7
+      },
+      {
+        "item_id": "stone",
+        "count": 4
+      }
+    ],
+    "max_hp": 120,
+    "decor_score": 0,
+    "is_wall": false,
+    "is_door": false,
+    "defense_stats": {
+      "range": 0,
+      "damage": 0,
+      "cooldown": 0,
+      "target_mode": "nearest"
+    },
+    "sprite_path": "res://assets/sprites/buildings/shelf_cold.png",
+    "kind": "shelf",
+    "capacity": 24
+  },
+  {
+    "id": "shelf_gilded",
+    "name": "镀金货架",
+    "category": "market",
+    "grid_size": [
+      1,
+      1
+    ],
+    "free_place": false,
+    "build_cost": [
+      {
+        "item_id": "wood",
+        "count": 8
+      },
+      {
+        "item_id": "stone",
+        "count": 1
+      }
+    ],
+    "max_hp": 120,
+    "decor_score": 0,
+    "is_wall": false,
+    "is_door": false,
+    "defense_stats": {
+      "range": 0,
+      "damage": 0,
+      "cooldown": 0,
+      "target_mode": "nearest"
+    },
+    "sprite_path": "res://assets/sprites/buildings/shelf_gilded.png",
+    "kind": "shelf",
+    "capacity": 12
+  },
+  {
+    "id": "counter",
+    "name": "木纹收银台",
+    "category": "market",
+    "grid_size": [
+      1,
+      1
+    ],
+    "free_place": false,
+    "build_cost": [
+      {
+        "item_id": "wood",
+        "count": 9
+      },
+      {
+        "item_id": "stone",
+        "count": 2
+      }
+    ],
+    "max_hp": 120,
+    "decor_score": 0,
+    "is_wall": false,
+    "is_door": false,
+    "defense_stats": {
+      "range": 0,
+      "damage": 0,
+      "cooldown": 0,
+      "target_mode": "nearest"
+    },
+    "sprite_path": "res://assets/sprites/buildings/counter.png",
+    "kind": "counter",
+    "capacity": 16
+  },
+  {
+    "id": "counter_grand",
+    "name": "会馆收银台",
+    "category": "market",
+    "grid_size": [
+      1,
+      1
+    ],
+    "free_place": false,
+    "build_cost": [
+      {
+        "item_id": "wood",
+        "count": 4
+      },
+      {
+        "item_id": "stone",
+        "count": 3
+      }
+    ],
+    "max_hp": 120,
+    "decor_score": 0,
+    "is_wall": false,
+    "is_door": false,
+    "defense_stats": {
+      "range": 0,
+      "damage": 0,
+      "cooldown": 0,
+      "target_mode": "nearest"
+    },
+    "sprite_path": "res://assets/sprites/buildings/counter_grand.png",
+    "kind": "counter",
+    "capacity": 20
+  },
+  {
+    "id": "market_sign",
+    "name": "挂式店招",
+    "category": "market",
+    "grid_size": [
+      1,
+      1
+    ],
+    "free_place": false,
+    "build_cost": [
+      {
+        "item_id": "wood",
+        "count": 5
+      },
+      {
+        "item_id": "stone",
+        "count": 4
+      }
+    ],
+    "max_hp": 120,
+    "decor_score": 0,
+    "is_wall": false,
+    "is_door": false,
+    "defense_stats": {
+      "range": 0,
+      "damage": 0,
+      "cooldown": 0,
+      "target_mode": "nearest"
+    },
+    "sprite_path": "res://assets/sprites/buildings/market_sign.png",
+    "kind": "sign",
+    "capacity": 24
+  },
+  {
+    "id": "banner_sign",
+    "name": "行商旌旗",
+    "category": "market",
+    "grid_size": [
+      1,
+      1
+    ],
+    "free_place": false,
+    "build_cost": [
+      {
+        "item_id": "wood",
+        "count": 6
+      },
+      {
+        "item_id": "stone",
+        "count": 1
+      }
+    ],
+    "max_hp": 120,
+    "decor_score": 0,
+    "is_wall": false,
+    "is_door": false,
+    "defense_stats": {
+      "range": 0,
+      "damage": 0,
+      "cooldown": 0,
+      "target_mode": "nearest"
+    },
+    "sprite_path": "res://assets/sprites/buildings/banner_sign.png",
+    "kind": "sign",
+    "capacity": 12
+  },
+  {
+    "id": "stock_chest",
+    "name": "补货箱",
+    "category": "market",
+    "grid_size": [
+      1,
+      1
+    ],
+    "free_place": false,
+    "build_cost": [
+      {
+        "item_id": "wood",
+        "count": 7
+      },
+      {
+        "item_id": "stone",
+        "count": 2
+      }
+    ],
+    "max_hp": 120,
+    "decor_score": 0,
+    "is_wall": false,
+    "is_door": false,
+    "defense_stats": {
+      "range": 0,
+      "damage": 0,
+      "cooldown": 0,
+      "target_mode": "nearest"
+    },
+    "sprite_path": "res://assets/sprites/buildings/stock_chest.png",
+    "kind": "storage",
+    "capacity": 16
+  },
+  {
+    "id": "noticeboard",
+    "name": "招募板",
+    "category": "market",
+    "grid_size": [
+      1,
+      1
+    ],
+    "free_place": false,
+    "build_cost": [
+      {
+        "item_id": "wood",
+        "count": 8
+      },
+      {
+        "item_id": "stone",
+        "count": 3
+      }
+    ],
+    "max_hp": 120,
+    "decor_score": 0,
+    "is_wall": false,
+    "is_door": false,
+    "defense_stats": {
+      "range": 0,
+      "damage": 0,
+      "cooldown": 0,
+      "target_mode": "nearest"
+    },
+    "sprite_path": "res://assets/sprites/buildings/noticeboard.png",
+    "kind": "board",
+    "capacity": 20
+  },
+  {
+    "id": "pack_chest",
+    "name": "旅行木箱",
+    "category": "market",
+    "grid_size": [
+      1,
+      1
+    ],
+    "free_place": false,
+    "build_cost": [
+      {
+        "item_id": "wood",
+        "count": 9
+      },
+      {
+        "item_id": "stone",
+        "count": 4
+      }
+    ],
+    "max_hp": 120,
+    "decor_score": 0,
+    "is_wall": false,
+    "is_door": false,
+    "defense_stats": {
+      "range": 0,
+      "damage": 0,
+      "cooldown": 0,
+      "target_mode": "nearest"
+    },
+    "sprite_path": "res://assets/sprites/buildings/pack_chest.png",
+    "kind": "storage",
+    "capacity": 24
+  },
+  {
+    "id": "arrow_tower",
+    "name": "木制箭塔",
+    "category": "defense",
+    "grid_size": [
+      1,
+      1
+    ],
+    "free_place": false,
+    "build_cost": [
+      {
+        "item_id": "wood",
+        "count": 6
+      },
+      {
+        "item_id": "stone",
+        "count": 7
+      },
+      {
+        "item_id": "copper",
+        "count": 2
+      }
+    ],
+    "max_hp": 180,
+    "decor_score": 0,
+    "is_wall": false,
+    "is_door": false,
+    "defense_stats": {
+      "range": 145,
+      "damage": 20,
+      "cooldown": 1.1,
+      "target_mode": "nearest"
+    },
+    "sprite_path": "res://assets/sprites/buildings/arrow_tower.png",
+    "kind": "nearest"
+  },
+  {
+    "id": "longbow_tower",
+    "name": "长弓哨塔",
+    "category": "defense",
+    "grid_size": [
+      1,
+      1
+    ],
+    "free_place": false,
+    "build_cost": [
+      {
+        "item_id": "wood",
+        "count": 6
+      },
+      {
+        "item_id": "stone",
+        "count": 8
+      },
+      {
+        "item_id": "copper",
+        "count": 3
+      }
+    ],
+    "max_hp": 210,
+    "decor_score": 0,
+    "is_wall": false,
+    "is_door": false,
+    "defense_stats": {
+      "range": 154,
+      "damage": 27,
+      "cooldown": 1.17,
+      "target_mode": "farthest"
+    },
+    "sprite_path": "res://assets/sprites/buildings/longbow_tower.png",
+    "kind": "farthest"
+  },
+  {
+    "id": "ballista",
+    "name": "碎甲弩台",
+    "category": "defense",
+    "grid_size": [
+      1,
+      1
+    ],
+    "free_place": false,
+    "build_cost": [
+      {
+        "item_id": "wood",
+        "count": 6
+      },
+      {
+        "item_id": "stone",
+        "count": 9
+      },
+      {
+        "item_id": "copper",
+        "count": 4
+      }
+    ],
+    "max_hp": 240,
+    "decor_score": 0,
+    "is_wall": false,
+    "is_door": false,
+    "defense_stats": {
+      "range": 163,
+      "damage": 34,
+      "cooldown": 1.24,
+      "target_mode": "strongest"
+    },
+    "sprite_path": "res://assets/sprites/buildings/ballista.png",
+    "kind": "strongest"
+  },
+  {
+    "id": "arcane_tower",
+    "name": "魔导塔",
+    "category": "defense",
+    "grid_size": [
+      1,
+      1
+    ],
+    "free_place": false,
+    "build_cost": [
+      {
+        "item_id": "wood",
+        "count": 6
+      },
+      {
+        "item_id": "stone",
+        "count": 10
+      },
+      {
+        "item_id": "copper",
+        "count": 5
+      }
+    ],
+    "max_hp": 270,
+    "decor_score": 0,
+    "is_wall": false,
+    "is_door": false,
+    "defense_stats": {
+      "range": 172,
+      "damage": 41,
+      "cooldown": 1.31,
+      "target_mode": "splash"
+    },
+    "sprite_path": "res://assets/sprites/buildings/arcane_tower.png",
+    "kind": "splash"
+  },
+  {
+    "id": "frost_tower",
+    "name": "雪芯尖塔",
+    "category": "defense",
+    "grid_size": [
+      1,
+      1
+    ],
+    "free_place": false,
+    "build_cost": [
+      {
+        "item_id": "wood",
+        "count": 6
+      },
+      {
+        "item_id": "stone",
+        "count": 11
+      },
+      {
+        "item_id": "copper",
+        "count": 6
+      }
+    ],
+    "max_hp": 300,
+    "decor_score": 0,
+    "is_wall": false,
+    "is_door": false,
+    "defense_stats": {
+      "range": 181,
+      "damage": 48,
+      "cooldown": 1.38,
+      "target_mode": "slow"
+    },
+    "sprite_path": "res://assets/sprites/buildings/frost_tower.png",
+    "kind": "slow"
+  },
+  {
+    "id": "spikes",
+    "name": "磐石地刺",
+    "category": "defense",
+    "grid_size": [
+      1,
+      1
+    ],
+    "free_place": false,
+    "build_cost": [
+      {
+        "item_id": "wood",
+        "count": 6
+      },
+      {
+        "item_id": "stone",
+        "count": 12
+      },
+      {
+        "item_id": "copper",
+        "count": 7
+      }
+    ],
+    "max_hp": 330,
+    "decor_score": 0,
+    "is_wall": false,
+    "is_door": false,
+    "defense_stats": {
+      "range": 42,
+      "damage": 55,
+      "cooldown": 1.45,
+      "target_mode": "trap"
+    },
+    "sprite_path": "res://assets/sprites/buildings/spikes.png",
+    "kind": "trap"
+  },
+  {
+    "id": "snare",
+    "name": "缠根陷阱",
+    "category": "defense",
+    "grid_size": [
+      1,
+      1
+    ],
+    "free_place": false,
+    "build_cost": [
+      {
+        "item_id": "wood",
+        "count": 6
+      },
+      {
+        "item_id": "stone",
+        "count": 13
+      },
+      {
+        "item_id": "copper",
+        "count": 8
+      }
+    ],
+    "max_hp": 360,
+    "decor_score": 0,
+    "is_wall": false,
+    "is_door": false,
+    "defense_stats": {
+      "range": 199,
+      "damage": 62,
+      "cooldown": 1.52,
+      "target_mode": "slow"
+    },
+    "sprite_path": "res://assets/sprites/buildings/snare.png",
+    "kind": "slow"
+  },
+  {
+    "id": "star_tower",
+    "name": "星辉雷柱",
+    "category": "defense",
+    "grid_size": [
+      1,
+      1
+    ],
+    "free_place": false,
+    "build_cost": [
+      {
+        "item_id": "wood",
+        "count": 6
+      },
+      {
+        "item_id": "stone",
+        "count": 14
+      },
+      {
+        "item_id": "copper",
+        "count": 9
+      }
+    ],
+    "max_hp": 390,
+    "decor_score": 0,
+    "is_wall": false,
+    "is_door": false,
+    "defense_stats": {
+      "range": 208,
+      "damage": 69,
+      "cooldown": 1.59,
+      "target_mode": "splash"
+    },
+    "sprite_path": "res://assets/sprites/buildings/star_tower.png",
+    "kind": "splash"
+  },
+  {
+    "id": "fern",
+    "name": "陶盆蕨",
+    "category": "decor",
+    "grid_size": [
+      1,
+      1
+    ],
+    "free_place": true,
+    "build_cost": [
+      {
+        "item_id": "wood",
+        "count": 2
+      },
+      {
+        "item_id": "fiber",
+        "count": 1
+      }
+    ],
+    "max_hp": 85,
+    "decor_score": 1,
+    "is_wall": false,
+    "is_door": false,
+    "defense_stats": {
+      "range": 0,
+      "damage": 0,
+      "cooldown": 0,
+      "target_mode": "nearest"
+    },
+    "sprite_path": "res://assets/sprites/buildings/fern.png",
+    "kind": "decor"
+  },
+  {
+    "id": "daisy",
+    "name": "雏菊盆",
+    "category": "decor",
+    "grid_size": [
+      1,
+      1
+    ],
+    "free_place": true,
+    "build_cost": [
+      {
+        "item_id": "wood",
+        "count": 3
+      },
+      {
+        "item_id": "fiber",
+        "count": 2
+      }
+    ],
+    "max_hp": 85,
+    "decor_score": 2,
+    "is_wall": false,
+    "is_door": false,
+    "defense_stats": {
+      "range": 0,
+      "damage": 0,
+      "cooldown": 0,
+      "target_mode": "nearest"
+    },
+    "sprite_path": "res://assets/sprites/buildings/daisy.png",
+    "kind": "decor"
+  },
+  {
+    "id": "bamboo",
+    "name": "矮竹盆",
+    "category": "decor",
+    "grid_size": [
+      1,
+      1
+    ],
+    "free_place": true,
+    "build_cost": [
+      {
+        "item_id": "wood",
+        "count": 4
+      },
+      {
+        "item_id": "fiber",
+        "count": 3
+      }
+    ],
+    "max_hp": 85,
+    "decor_score": 3,
+    "is_wall": false,
+    "is_door": false,
+    "defense_stats": {
+      "range": 0,
+      "damage": 0,
+      "cooldown": 0,
+      "target_mode": "nearest"
+    },
+    "sprite_path": "res://assets/sprites/buildings/bamboo.png",
+    "kind": "decor"
+  },
+  {
+    "id": "torch",
+    "name": "松脂灯",
+    "category": "decor",
+    "grid_size": [
+      1,
+      1
+    ],
+    "free_place": true,
+    "build_cost": [
+      {
+        "item_id": "wood",
+        "count": 5
+      },
+      {
+        "item_id": "fiber",
+        "count": 1
+      }
+    ],
+    "max_hp": 85,
+    "decor_score": 4,
+    "is_wall": false,
+    "is_door": false,
+    "defense_stats": {
+      "range": 0,
+      "damage": 0,
+      "cooldown": 0,
+      "target_mode": "nearest"
+    },
+    "sprite_path": "res://assets/sprites/buildings/torch.png",
+    "kind": "decor"
+  },
+  {
+    "id": "lantern",
+    "name": "琥珀提灯",
+    "category": "decor",
+    "grid_size": [
+      1,
+      1
+    ],
+    "free_place": true,
+    "build_cost": [
+      {
+        "item_id": "wood",
+        "count": 2
+      },
+      {
+        "item_id": "fiber",
+        "count": 2
+      }
+    ],
+    "max_hp": 85,
+    "decor_score": 5,
+    "is_wall": false,
+    "is_door": false,
+    "defense_stats": {
+      "range": 0,
+      "damage": 0,
+      "cooldown": 0,
+      "target_mode": "nearest"
+    },
+    "sprite_path": "res://assets/sprites/buildings/lantern.png",
+    "kind": "decor"
+  },
+  {
+    "id": "paper_lamp",
+    "name": "纸灯笼",
+    "category": "decor",
+    "grid_size": [
+      1,
+      1
+    ],
+    "free_place": true,
+    "build_cost": [
+      {
+        "item_id": "wood",
+        "count": 3
+      },
+      {
+        "item_id": "fiber",
+        "count": 3
+      }
+    ],
+    "max_hp": 85,
+    "decor_score": 6,
+    "is_wall": false,
+    "is_door": false,
+    "defense_stats": {
+      "range": 0,
+      "damage": 0,
+      "cooldown": 0,
+      "target_mode": "nearest"
+    },
+    "sprite_path": "res://assets/sprites/buildings/paper_lamp.png",
+    "kind": "decor"
+  },
+  {
+    "id": "frost_lamp",
+    "name": "冰霜壁灯",
+    "category": "decor",
+    "grid_size": [
+      1,
+      1
+    ],
+    "free_place": true,
+    "build_cost": [
+      {
+        "item_id": "wood",
+        "count": 4
+      },
+      {
+        "item_id": "fiber",
+        "count": 1
+      }
+    ],
+    "max_hp": 85,
+    "decor_score": 7,
+    "is_wall": false,
+    "is_door": false,
+    "defense_stats": {
+      "range": 0,
+      "damage": 0,
+      "cooldown": 0,
+      "target_mode": "nearest"
+    },
+    "sprite_path": "res://assets/sprites/buildings/frost_lamp.png",
+    "kind": "decor"
+  },
+  {
+    "id": "carpet",
+    "name": "织纹毯",
+    "category": "decor",
+    "grid_size": [
+      1,
+      1
+    ],
+    "free_place": true,
+    "build_cost": [
+      {
+        "item_id": "wood",
+        "count": 5
+      },
+      {
+        "item_id": "fiber",
+        "count": 2
+      }
+    ],
+    "max_hp": 85,
+    "decor_score": 1,
+    "is_wall": false,
+    "is_door": false,
+    "defense_stats": {
+      "range": 0,
+      "damage": 0,
+      "cooldown": 0,
+      "target_mode": "nearest"
+    },
+    "sprite_path": "res://assets/sprites/buildings/carpet.png",
+    "kind": "decor"
+  },
+  {
+    "id": "runner",
+    "name": "行商长毯",
+    "category": "decor",
+    "grid_size": [
+      1,
+      1
+    ],
+    "free_place": true,
+    "build_cost": [
+      {
+        "item_id": "wood",
+        "count": 2
+      },
+      {
+        "item_id": "fiber",
+        "count": 3
+      }
+    ],
+    "max_hp": 85,
+    "decor_score": 2,
+    "is_wall": false,
+    "is_door": false,
+    "defense_stats": {
+      "range": 0,
+      "damage": 0,
+      "cooldown": 0,
+      "target_mode": "nearest"
+    },
+    "sprite_path": "res://assets/sprites/buildings/runner.png",
+    "kind": "decor"
+  },
+  {
+    "id": "canvas",
+    "name": "海风挂画",
+    "category": "decor",
+    "grid_size": [
+      1,
+      1
+    ],
+    "free_place": true,
+    "build_cost": [
+      {
+        "item_id": "wood",
+        "count": 3
+      },
+      {
+        "item_id": "fiber",
+        "count": 1
+      }
+    ],
+    "max_hp": 85,
+    "decor_score": 3,
+    "is_wall": false,
+    "is_door": false,
+    "defense_stats": {
+      "range": 0,
+      "damage": 0,
+      "cooldown": 0,
+      "target_mode": "nearest"
+    },
+    "sprite_path": "res://assets/sprites/buildings/canvas.png",
+    "kind": "decor"
+  },
+  {
+    "id": "map",
+    "name": "拓荒地图",
+    "category": "decor",
+    "grid_size": [
+      1,
+      1
+    ],
+    "free_place": true,
+    "build_cost": [
+      {
+        "item_id": "wood",
+        "count": 4
+      },
+      {
+        "item_id": "fiber",
+        "count": 2
+      }
+    ],
+    "max_hp": 85,
+    "decor_score": 4,
+    "is_wall": false,
+    "is_door": false,
+    "defense_stats": {
+      "range": 0,
+      "damage": 0,
+      "cooldown": 0,
+      "target_mode": "nearest"
+    },
+    "sprite_path": "res://assets/sprites/buildings/map.png",
+    "kind": "decor"
+  },
+  {
+    "id": "framed_leaf",
+    "name": "压叶画框",
+    "category": "decor",
+    "grid_size": [
+      1,
+      1
+    ],
+    "free_place": true,
+    "build_cost": [
+      {
+        "item_id": "wood",
+        "count": 5
+      },
+      {
+        "item_id": "fiber",
+        "count": 3
+      }
+    ],
+    "max_hp": 85,
+    "decor_score": 5,
+    "is_wall": false,
+    "is_door": false,
+    "defense_stats": {
+      "range": 0,
+      "damage": 0,
+      "cooldown": 0,
+      "target_mode": "nearest"
+    },
+    "sprite_path": "res://assets/sprites/buildings/framed_leaf.png",
+    "kind": "decor"
+  },
+  {
+    "id": "books",
+    "name": "旅行书架",
+    "category": "decor",
+    "grid_size": [
+      1,
+      1
+    ],
+    "free_place": true,
+    "build_cost": [
+      {
+        "item_id": "wood",
+        "count": 2
+      },
+      {
+        "item_id": "fiber",
+        "count": 1
+      }
+    ],
+    "max_hp": 85,
+    "decor_score": 6,
+    "is_wall": false,
+    "is_door": false,
+    "defense_stats": {
+      "range": 0,
+      "damage": 0,
+      "cooldown": 0,
+      "target_mode": "nearest"
+    },
+    "sprite_path": "res://assets/sprites/buildings/books.png",
+    "kind": "decor"
+  },
+  {
+    "id": "desk",
+    "name": "账簿书桌",
+    "category": "decor",
+    "grid_size": [
+      1,
+      1
+    ],
+    "free_place": true,
+    "build_cost": [
+      {
+        "item_id": "wood",
+        "count": 3
+      },
+      {
+        "item_id": "fiber",
+        "count": 2
+      }
+    ],
+    "max_hp": 85,
+    "decor_score": 7,
+    "is_wall": false,
+    "is_door": false,
+    "defense_stats": {
+      "range": 0,
+      "damage": 0,
+      "cooldown": 0,
+      "target_mode": "nearest"
+    },
+    "sprite_path": "res://assets/sprites/buildings/desk.png",
+    "kind": "decor"
+  },
+  {
+    "id": "stool",
+    "name": "矮脚凳",
+    "category": "decor",
+    "grid_size": [
+      1,
+      1
+    ],
+    "free_place": true,
+    "build_cost": [
+      {
+        "item_id": "wood",
+        "count": 4
+      },
+      {
+        "item_id": "fiber",
+        "count": 3
+      }
+    ],
+    "max_hp": 85,
+    "decor_score": 1,
+    "is_wall": false,
+    "is_door": false,
+    "defense_stats": {
+      "range": 0,
+      "damage": 0,
+      "cooldown": 0,
+      "target_mode": "nearest"
+    },
+    "sprite_path": "res://assets/sprites/buildings/stool.png",
+    "kind": "decor"
+  },
+  {
+    "id": "bench",
+    "name": "松木长椅",
+    "category": "decor",
+    "grid_size": [
+      1,
+      1
+    ],
+    "free_place": true,
+    "build_cost": [
+      {
+        "item_id": "wood",
+        "count": 5
+      },
+      {
+        "item_id": "fiber",
+        "count": 1
+      }
+    ],
+    "max_hp": 85,
+    "decor_score": 2,
+    "is_wall": false,
+    "is_door": false,
+    "defense_stats": {
+      "range": 0,
+      "damage": 0,
+      "cooldown": 0,
+      "target_mode": "nearest"
+    },
+    "sprite_path": "res://assets/sprites/buildings/bench.png",
+    "kind": "decor"
+  },
+  {
+    "id": "chair",
+    "name": "藤编椅",
+    "category": "decor",
+    "grid_size": [
+      1,
+      1
+    ],
+    "free_place": true,
+    "build_cost": [
+      {
+        "item_id": "wood",
+        "count": 2
+      },
+      {
+        "item_id": "fiber",
+        "count": 2
+      }
+    ],
+    "max_hp": 85,
+    "decor_score": 3,
+    "is_wall": false,
+    "is_door": false,
+    "defense_stats": {
+      "range": 0,
+      "damage": 0,
+      "cooldown": 0,
+      "target_mode": "nearest"
+    },
+    "sprite_path": "res://assets/sprites/buildings/chair.png",
+    "kind": "decor"
+  },
+  {
+    "id": "clock",
+    "name": "旧时钟",
+    "category": "decor",
+    "grid_size": [
+      1,
+      1
+    ],
+    "free_place": true,
+    "build_cost": [
+      {
+        "item_id": "wood",
+        "count": 3
+      },
+      {
+        "item_id": "fiber",
+        "count": 3
+      }
+    ],
+    "max_hp": 85,
+    "decor_score": 4,
+    "is_wall": false,
+    "is_door": false,
+    "defense_stats": {
+      "range": 0,
+      "damage": 0,
+      "cooldown": 0,
+      "target_mode": "nearest"
+    },
+    "sprite_path": "res://assets/sprites/buildings/clock.png",
+    "kind": "decor"
+  },
+  {
+    "id": "vase",
+    "name": "青陶花瓶",
+    "category": "decor",
+    "grid_size": [
+      1,
+      1
+    ],
+    "free_place": true,
+    "build_cost": [
+      {
+        "item_id": "wood",
+        "count": 4
+      },
+      {
+        "item_id": "fiber",
+        "count": 1
+      }
+    ],
+    "max_hp": 85,
+    "decor_score": 5,
+    "is_wall": false,
+    "is_door": false,
+    "defense_stats": {
+      "range": 0,
+      "damage": 0,
+      "cooldown": 0,
+      "target_mode": "nearest"
+    },
+    "sprite_path": "res://assets/sprites/buildings/vase.png",
+    "kind": "decor"
+  },
+  {
+    "id": "bell",
+    "name": "风铃",
+    "category": "decor",
+    "grid_size": [
+      1,
+      1
+    ],
+    "free_place": true,
+    "build_cost": [
+      {
+        "item_id": "wood",
+        "count": 5
+      },
+      {
+        "item_id": "fiber",
+        "count": 2
+      }
+    ],
+    "max_hp": 85,
+    "decor_score": 6,
+    "is_wall": false,
+    "is_door": false,
+    "defense_stats": {
+      "range": 0,
+      "damage": 0,
+      "cooldown": 0,
+      "target_mode": "nearest"
+    },
+    "sprite_path": "res://assets/sprites/buildings/bell.png",
+    "kind": "decor"
+  },
+  {
+    "id": "fountain",
+    "name": "庭院喷泉",
+    "category": "decor",
+    "grid_size": [
+      1,
+      1
+    ],
+    "free_place": true,
+    "build_cost": [
+      {
+        "item_id": "wood",
+        "count": 2
+      },
+      {
+        "item_id": "fiber",
+        "count": 3
+      }
+    ],
+    "max_hp": 85,
+    "decor_score": 7,
+    "is_wall": false,
+    "is_door": false,
+    "defense_stats": {
+      "range": 0,
+      "damage": 0,
+      "cooldown": 0,
+      "target_mode": "nearest"
+    },
+    "sprite_path": "res://assets/sprites/buildings/fountain.png",
+    "kind": "decor"
+  },
+  {
+    "id": "statue",
+    "name": "鹿王雕像",
+    "category": "decor",
+    "grid_size": [
+      1,
+      1
+    ],
+    "free_place": true,
+    "build_cost": [
+      {
+        "item_id": "wood",
+        "count": 3
+      },
+      {
+        "item_id": "fiber",
+        "count": 1
+      }
+    ],
+    "max_hp": 85,
+    "decor_score": 1,
+    "is_wall": false,
+    "is_door": false,
+    "defense_stats": {
+      "range": 0,
+      "damage": 0,
+      "cooldown": 0,
+      "target_mode": "nearest"
+    },
+    "sprite_path": "res://assets/sprites/buildings/statue.png",
+    "kind": "decor"
+  },
+  {
+    "id": "totem",
+    "name": "菌林图腾",
+    "category": "decor",
+    "grid_size": [
+      1,
+      1
+    ],
+    "free_place": true,
+    "build_cost": [
+      {
+        "item_id": "wood",
+        "count": 4
+      },
+      {
+        "item_id": "fiber",
+        "count": 2
+      }
+    ],
+    "max_hp": 85,
+    "decor_score": 2,
+    "is_wall": false,
+    "is_door": false,
+    "defense_stats": {
+      "range": 0,
+      "damage": 0,
+      "cooldown": 0,
+      "target_mode": "nearest"
+    },
+    "sprite_path": "res://assets/sprites/buildings/totem.png",
+    "kind": "decor"
+  },
+  {
+    "id": "banner",
+    "name": "行会旗帜",
+    "category": "decor",
+    "grid_size": [
+      1,
+      1
+    ],
+    "free_place": true,
+    "build_cost": [
+      {
+        "item_id": "wood",
+        "count": 5
+      },
+      {
+        "item_id": "fiber",
+        "count": 3
+      }
+    ],
+    "max_hp": 85,
+    "decor_score": 3,
+    "is_wall": false,
+    "is_door": false,
+    "defense_stats": {
+      "range": 0,
+      "damage": 0,
+      "cooldown": 0,
+      "target_mode": "nearest"
+    },
+    "sprite_path": "res://assets/sprites/buildings/banner.png",
+    "kind": "decor"
+  },
+  {
+    "id": "bedroll",
+    "name": "旅行软垫",
+    "category": "decor",
+    "grid_size": [
+      1,
+      1
+    ],
+    "free_place": true,
+    "build_cost": [
+      {
+        "item_id": "wood",
+        "count": 2
+      },
+      {
+        "item_id": "fiber",
+        "count": 1
+      }
+    ],
+    "max_hp": 85,
+    "decor_score": 4,
+    "is_wall": false,
+    "is_door": false,
+    "defense_stats": {
+      "range": 0,
+      "damage": 0,
+      "cooldown": 0,
+      "target_mode": "nearest"
+    },
+    "sprite_path": "res://assets/sprites/buildings/bedroll.png",
+    "kind": "bed"
+  },
+  {
+    "id": "bed",
+    "name": "白棉床",
+    "category": "decor",
+    "grid_size": [
+      1,
+      1
+    ],
+    "free_place": true,
+    "build_cost": [
+      {
+        "item_id": "wood",
+        "count": 3
+      },
+      {
+        "item_id": "fiber",
+        "count": 2
+      }
+    ],
+    "max_hp": 85,
+    "decor_score": 5,
+    "is_wall": false,
+    "is_door": false,
+    "defense_stats": {
+      "range": 0,
+      "damage": 0,
+      "cooldown": 0,
+      "target_mode": "nearest"
+    },
+    "sprite_path": "res://assets/sprites/buildings/bed.png",
+    "kind": "bed"
+  },
+  {
+    "id": "bath",
+    "name": "木浴桶",
+    "category": "decor",
+    "grid_size": [
+      1,
+      1
+    ],
+    "free_place": true,
+    "build_cost": [
+      {
+        "item_id": "wood",
+        "count": 4
+      },
+      {
+        "item_id": "fiber",
+        "count": 3
+      }
+    ],
+    "max_hp": 85,
+    "decor_score": 6,
+    "is_wall": false,
+    "is_door": false,
+    "defense_stats": {
+      "range": 0,
+      "damage": 0,
+      "cooldown": 0,
+      "target_mode": "nearest"
+    },
+    "sprite_path": "res://assets/sprites/buildings/bath.png",
+    "kind": "decor"
+  },
+  {
+    "id": "rack",
+    "name": "墙上工具架",
+    "category": "decor",
+    "grid_size": [
+      1,
+      1
+    ],
+    "free_place": true,
+    "build_cost": [
+      {
+        "item_id": "wood",
+        "count": 5
+      },
+      {
+        "item_id": "fiber",
+        "count": 1
+      }
+    ],
+    "max_hp": 85,
+    "decor_score": 7,
+    "is_wall": false,
+    "is_door": false,
+    "defense_stats": {
+      "range": 0,
+      "damage": 0,
+      "cooldown": 0,
+      "target_mode": "nearest"
+    },
+    "sprite_path": "res://assets/sprites/buildings/rack.png",
+    "kind": "decor"
+  },
+  {
+    "id": "wheel",
+    "name": "闲置水车",
+    "category": "decor",
+    "grid_size": [
+      1,
+      1
+    ],
+    "free_place": true,
+    "build_cost": [
+      {
+        "item_id": "wood",
+        "count": 2
+      },
+      {
+        "item_id": "fiber",
+        "count": 2
+      }
+    ],
+    "max_hp": 85,
+    "decor_score": 1,
+    "is_wall": false,
+    "is_door": false,
+    "defense_stats": {
+      "range": 0,
+      "damage": 0,
+      "cooldown": 0,
+      "target_mode": "nearest"
+    },
+    "sprite_path": "res://assets/sprites/buildings/wheel.png",
+    "kind": "decor"
+  },
+  {
+    "id": "scarecrow",
+    "name": "草帽稻草人",
+    "category": "decor",
+    "grid_size": [
+      1,
+      1
+    ],
+    "free_place": true,
+    "build_cost": [
+      {
+        "item_id": "wood",
+        "count": 3
+      },
+      {
+        "item_id": "fiber",
+        "count": 3
+      }
+    ],
+    "max_hp": 85,
+    "decor_score": 2,
+    "is_wall": false,
+    "is_door": false,
+    "defense_stats": {
+      "range": 0,
+      "damage": 0,
+      "cooldown": 0,
+      "target_mode": "nearest"
+    },
+    "sprite_path": "res://assets/sprites/buildings/scarecrow.png",
+    "kind": "decor"
+  },
+  {
+    "id": "chime",
+    "name": "星砂摇铃",
+    "category": "decor",
+    "grid_size": [
+      1,
+      1
+    ],
+    "free_place": true,
+    "build_cost": [
+      {
+        "item_id": "wood",
+        "count": 4
+      },
+      {
+        "item_id": "fiber",
+        "count": 1
+      }
+    ],
+    "max_hp": 85,
+    "decor_score": 3,
+    "is_wall": false,
+    "is_door": false,
+    "defense_stats": {
+      "range": 0,
+      "damage": 0,
+      "cooldown": 0,
+      "target_mode": "nearest"
+    },
+    "sprite_path": "res://assets/sprites/buildings/chime.png",
+    "kind": "decor"
+  },
+  {
+    "id": "teaset",
+    "name": "釉色茶具",
+    "category": "decor",
+    "grid_size": [
+      1,
+      1
+    ],
+    "free_place": true,
+    "build_cost": [
+      {
+        "item_id": "wood",
+        "count": 5
+      },
+      {
+        "item_id": "fiber",
+        "count": 2
+      }
+    ],
+    "max_hp": 85,
+    "decor_score": 4,
+    "is_wall": false,
+    "is_door": false,
+    "defense_stats": {
+      "range": 0,
+      "damage": 0,
+      "cooldown": 0,
+      "target_mode": "nearest"
+    },
+    "sprite_path": "res://assets/sprites/buildings/teaset.png",
+    "kind": "decor"
+  },
+  {
+    "id": "bed_ash",
+    "name": "灰木双层床",
+    "category": "decor",
+    "grid_size": [
+      1,
+      1
+    ],
+    "free_place": true,
+    "build_cost": [
+      {
+        "item_id": "wood",
+        "count": 2
+      },
+      {
+        "item_id": "fiber",
+        "count": 3
+      }
+    ],
+    "max_hp": 85,
+    "decor_score": 5,
+    "is_wall": false,
+    "is_door": false,
+    "defense_stats": {
+      "range": 0,
+      "damage": 0,
+      "cooldown": 0,
+      "target_mode": "nearest"
+    },
+    "sprite_path": "res://assets/sprites/buildings/bed_ash.png",
+    "kind": "bed"
+  },
+  {
+    "id": "bed_tide",
+    "name": "潮纹凉床",
+    "category": "decor",
+    "grid_size": [
+      1,
+      1
+    ],
+    "free_place": true,
+    "build_cost": [
+      {
+        "item_id": "wood",
+        "count": 3
+      },
+      {
+        "item_id": "fiber",
+        "count": 1
+      }
+    ],
+    "max_hp": 85,
+    "decor_score": 6,
+    "is_wall": false,
+    "is_door": false,
+    "defense_stats": {
+      "range": 0,
+      "damage": 0,
+      "cooldown": 0,
+      "target_mode": "nearest"
+    },
+    "sprite_path": "res://assets/sprites/buildings/bed_tide.png",
+    "kind": "bed"
+  }
+]

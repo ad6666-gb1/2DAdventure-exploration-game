@@ -1,0 +1,1684 @@
+[
+  {
+    "id": "roast_game",
+    "station_type": "cooking_pot",
+    "inputs": [
+      {
+        "item_id": "game_meat",
+        "count": 1
+      },
+      {
+        "item_id": "wood",
+        "count": 1
+      }
+    ],
+    "output_item_id": "roast_game",
+    "output_count": 1,
+    "craft_time_sec": 6,
+    "unlock_blueprint_id": null
+  },
+  {
+    "id": "bar_bronze",
+    "station_type": "furnace",
+    "inputs": [
+      {
+        "item_id": "copper",
+        "count": 3
+      },
+      {
+        "item_id": "coal",
+        "count": 1
+      }
+    ],
+    "output_item_id": "bar_bronze",
+    "output_count": 1,
+    "craft_time_sec": 6,
+    "unlock_blueprint_id": null
+  },
+  {
+    "id": "bronze_sword",
+    "station_type": "anvil",
+    "inputs": [
+      {
+        "item_id": "bar_bronze",
+        "count": 3
+      },
+      {
+        "item_id": "wood",
+        "count": 2
+      },
+      {
+        "item_id": "fiber",
+        "count": 1
+      }
+    ],
+    "output_item_id": "bronze_sword",
+    "output_count": 1,
+    "craft_time_sec": 8,
+    "unlock_blueprint_id": null
+  },
+  {
+    "id": "bronze_spear",
+    "station_type": "anvil",
+    "inputs": [
+      {
+        "item_id": "bar_bronze",
+        "count": 3
+      },
+      {
+        "item_id": "wood",
+        "count": 2
+      },
+      {
+        "item_id": "fiber",
+        "count": 1
+      }
+    ],
+    "output_item_id": "bronze_spear",
+    "output_count": 1,
+    "craft_time_sec": 8,
+    "unlock_blueprint_id": null
+  },
+  {
+    "id": "bronze_bow",
+    "station_type": "anvil",
+    "inputs": [
+      {
+        "item_id": "bar_bronze",
+        "count": 3
+      },
+      {
+        "item_id": "wood",
+        "count": 2
+      },
+      {
+        "item_id": "fiber",
+        "count": 1
+      }
+    ],
+    "output_item_id": "bronze_bow",
+    "output_count": 1,
+    "craft_time_sec": 8,
+    "unlock_blueprint_id": null
+  },
+  {
+    "id": "bronze_crossbow",
+    "station_type": "anvil",
+    "inputs": [
+      {
+        "item_id": "bar_bronze",
+        "count": 3
+      },
+      {
+        "item_id": "wood",
+        "count": 2
+      },
+      {
+        "item_id": "fiber",
+        "count": 1
+      }
+    ],
+    "output_item_id": "bronze_crossbow",
+    "output_count": 1,
+    "craft_time_sec": 8,
+    "unlock_blueprint_id": null
+  },
+  {
+    "id": "bronze_staff",
+    "station_type": "anvil",
+    "inputs": [
+      {
+        "item_id": "bar_bronze",
+        "count": 3
+      },
+      {
+        "item_id": "wood",
+        "count": 2
+      },
+      {
+        "item_id": "fiber",
+        "count": 1
+      }
+    ],
+    "output_item_id": "bronze_staff",
+    "output_count": 1,
+    "craft_time_sec": 8,
+    "unlock_blueprint_id": null
+  },
+  {
+    "id": "bronze_hood",
+    "station_type": "anvil",
+    "inputs": [
+      {
+        "item_id": "bar_bronze",
+        "count": 2
+      },
+      {
+        "item_id": "hide",
+        "count": 1
+      }
+    ],
+    "output_item_id": "bronze_hood",
+    "output_count": 1,
+    "craft_time_sec": 7,
+    "unlock_blueprint_id": null
+  },
+  {
+    "id": "bronze_coat",
+    "station_type": "anvil",
+    "inputs": [
+      {
+        "item_id": "bar_bronze",
+        "count": 3
+      },
+      {
+        "item_id": "hide",
+        "count": 2
+      }
+    ],
+    "output_item_id": "bronze_coat",
+    "output_count": 1,
+    "craft_time_sec": 7,
+    "unlock_blueprint_id": null
+  },
+  {
+    "id": "bronze_boots",
+    "station_type": "anvil",
+    "inputs": [
+      {
+        "item_id": "bar_bronze",
+        "count": 2
+      },
+      {
+        "item_id": "hide",
+        "count": 1
+      }
+    ],
+    "output_item_id": "bronze_boots",
+    "output_count": 1,
+    "craft_time_sec": 7,
+    "unlock_blueprint_id": null
+  },
+  {
+    "id": "bronze_pick",
+    "station_type": "workbench",
+    "inputs": [
+      {
+        "item_id": "bar_bronze",
+        "count": 2
+      },
+      {
+        "item_id": "wood",
+        "count": 2
+      }
+    ],
+    "output_item_id": "bronze_pick",
+    "output_count": 1,
+    "craft_time_sec": 5,
+    "unlock_blueprint_id": null
+  },
+  {
+    "id": "bronze_axe",
+    "station_type": "workbench",
+    "inputs": [
+      {
+        "item_id": "bar_bronze",
+        "count": 2
+      },
+      {
+        "item_id": "wood",
+        "count": 2
+      }
+    ],
+    "output_item_id": "bronze_axe",
+    "output_count": 1,
+    "craft_time_sec": 5,
+    "unlock_blueprint_id": null
+  },
+  {
+    "id": "bronze_hoe",
+    "station_type": "workbench",
+    "inputs": [
+      {
+        "item_id": "bar_bronze",
+        "count": 2
+      },
+      {
+        "item_id": "wood",
+        "count": 2
+      }
+    ],
+    "output_item_id": "bronze_hoe",
+    "output_count": 1,
+    "craft_time_sec": 5,
+    "unlock_blueprint_id": null
+  },
+  {
+    "id": "bronze_can",
+    "station_type": "workbench",
+    "inputs": [
+      {
+        "item_id": "bar_bronze",
+        "count": 2
+      },
+      {
+        "item_id": "wood",
+        "count": 2
+      }
+    ],
+    "output_item_id": "bronze_can",
+    "output_count": 1,
+    "craft_time_sec": 5,
+    "unlock_blueprint_id": null
+  },
+  {
+    "id": "bar_mycelium",
+    "station_type": "furnace",
+    "inputs": [
+      {
+        "item_id": "tin",
+        "count": 3
+      },
+      {
+        "item_id": "coal",
+        "count": 1
+      }
+    ],
+    "output_item_id": "bar_mycelium",
+    "output_count": 1,
+    "craft_time_sec": 7,
+    "unlock_blueprint_id": "key_meadow"
+  },
+  {
+    "id": "mycelium_sword",
+    "station_type": "anvil",
+    "inputs": [
+      {
+        "item_id": "bar_mycelium",
+        "count": 3
+      },
+      {
+        "item_id": "wood",
+        "count": 2
+      },
+      {
+        "item_id": "fiber",
+        "count": 1
+      }
+    ],
+    "output_item_id": "mycelium_sword",
+    "output_count": 1,
+    "craft_time_sec": 10,
+    "unlock_blueprint_id": "key_meadow"
+  },
+  {
+    "id": "mycelium_spear",
+    "station_type": "anvil",
+    "inputs": [
+      {
+        "item_id": "bar_mycelium",
+        "count": 3
+      },
+      {
+        "item_id": "wood",
+        "count": 2
+      },
+      {
+        "item_id": "fiber",
+        "count": 1
+      }
+    ],
+    "output_item_id": "mycelium_spear",
+    "output_count": 1,
+    "craft_time_sec": 10,
+    "unlock_blueprint_id": "key_meadow"
+  },
+  {
+    "id": "mycelium_bow",
+    "station_type": "anvil",
+    "inputs": [
+      {
+        "item_id": "bar_mycelium",
+        "count": 3
+      },
+      {
+        "item_id": "wood",
+        "count": 2
+      },
+      {
+        "item_id": "fiber",
+        "count": 1
+      }
+    ],
+    "output_item_id": "mycelium_bow",
+    "output_count": 1,
+    "craft_time_sec": 10,
+    "unlock_blueprint_id": "key_meadow"
+  },
+  {
+    "id": "mycelium_crossbow",
+    "station_type": "anvil",
+    "inputs": [
+      {
+        "item_id": "bar_mycelium",
+        "count": 3
+      },
+      {
+        "item_id": "wood",
+        "count": 2
+      },
+      {
+        "item_id": "fiber",
+        "count": 1
+      }
+    ],
+    "output_item_id": "mycelium_crossbow",
+    "output_count": 1,
+    "craft_time_sec": 10,
+    "unlock_blueprint_id": "key_meadow"
+  },
+  {
+    "id": "mycelium_staff",
+    "station_type": "anvil",
+    "inputs": [
+      {
+        "item_id": "bar_mycelium",
+        "count": 3
+      },
+      {
+        "item_id": "wood",
+        "count": 2
+      },
+      {
+        "item_id": "fiber",
+        "count": 1
+      }
+    ],
+    "output_item_id": "mycelium_staff",
+    "output_count": 1,
+    "craft_time_sec": 10,
+    "unlock_blueprint_id": "key_meadow"
+  },
+  {
+    "id": "mycelium_hood",
+    "station_type": "anvil",
+    "inputs": [
+      {
+        "item_id": "bar_mycelium",
+        "count": 2
+      },
+      {
+        "item_id": "hide",
+        "count": 1
+      }
+    ],
+    "output_item_id": "mycelium_hood",
+    "output_count": 1,
+    "craft_time_sec": 8,
+    "unlock_blueprint_id": "key_meadow"
+  },
+  {
+    "id": "mycelium_coat",
+    "station_type": "anvil",
+    "inputs": [
+      {
+        "item_id": "bar_mycelium",
+        "count": 3
+      },
+      {
+        "item_id": "hide",
+        "count": 2
+      }
+    ],
+    "output_item_id": "mycelium_coat",
+    "output_count": 1,
+    "craft_time_sec": 8,
+    "unlock_blueprint_id": "key_meadow"
+  },
+  {
+    "id": "mycelium_boots",
+    "station_type": "anvil",
+    "inputs": [
+      {
+        "item_id": "bar_mycelium",
+        "count": 2
+      },
+      {
+        "item_id": "hide",
+        "count": 1
+      }
+    ],
+    "output_item_id": "mycelium_boots",
+    "output_count": 1,
+    "craft_time_sec": 8,
+    "unlock_blueprint_id": "key_meadow"
+  },
+  {
+    "id": "mycelium_pick",
+    "station_type": "workbench",
+    "inputs": [
+      {
+        "item_id": "bar_mycelium",
+        "count": 2
+      },
+      {
+        "item_id": "wood",
+        "count": 2
+      }
+    ],
+    "output_item_id": "mycelium_pick",
+    "output_count": 1,
+    "craft_time_sec": 6,
+    "unlock_blueprint_id": "key_meadow"
+  },
+  {
+    "id": "mycelium_axe",
+    "station_type": "workbench",
+    "inputs": [
+      {
+        "item_id": "bar_mycelium",
+        "count": 2
+      },
+      {
+        "item_id": "wood",
+        "count": 2
+      }
+    ],
+    "output_item_id": "mycelium_axe",
+    "output_count": 1,
+    "craft_time_sec": 6,
+    "unlock_blueprint_id": "key_meadow"
+  },
+  {
+    "id": "mycelium_hoe",
+    "station_type": "workbench",
+    "inputs": [
+      {
+        "item_id": "bar_mycelium",
+        "count": 2
+      },
+      {
+        "item_id": "wood",
+        "count": 2
+      }
+    ],
+    "output_item_id": "mycelium_hoe",
+    "output_count": 1,
+    "craft_time_sec": 6,
+    "unlock_blueprint_id": "key_meadow"
+  },
+  {
+    "id": "mycelium_can",
+    "station_type": "workbench",
+    "inputs": [
+      {
+        "item_id": "bar_mycelium",
+        "count": 2
+      },
+      {
+        "item_id": "wood",
+        "count": 2
+      }
+    ],
+    "output_item_id": "mycelium_can",
+    "output_count": 1,
+    "craft_time_sec": 6,
+    "unlock_blueprint_id": "key_meadow"
+  },
+  {
+    "id": "bar_tidal",
+    "station_type": "furnace",
+    "inputs": [
+      {
+        "item_id": "iron",
+        "count": 3
+      },
+      {
+        "item_id": "coal",
+        "count": 1
+      }
+    ],
+    "output_item_id": "bar_tidal",
+    "output_count": 1,
+    "craft_time_sec": 8,
+    "unlock_blueprint_id": "key_fungal"
+  },
+  {
+    "id": "tidal_sword",
+    "station_type": "anvil",
+    "inputs": [
+      {
+        "item_id": "bar_tidal",
+        "count": 3
+      },
+      {
+        "item_id": "wood",
+        "count": 2
+      },
+      {
+        "item_id": "fiber",
+        "count": 2
+      }
+    ],
+    "output_item_id": "tidal_sword",
+    "output_count": 1,
+    "craft_time_sec": 12,
+    "unlock_blueprint_id": "key_fungal"
+  },
+  {
+    "id": "tidal_spear",
+    "station_type": "anvil",
+    "inputs": [
+      {
+        "item_id": "bar_tidal",
+        "count": 3
+      },
+      {
+        "item_id": "wood",
+        "count": 2
+      },
+      {
+        "item_id": "fiber",
+        "count": 2
+      }
+    ],
+    "output_item_id": "tidal_spear",
+    "output_count": 1,
+    "craft_time_sec": 12,
+    "unlock_blueprint_id": "key_fungal"
+  },
+  {
+    "id": "tidal_bow",
+    "station_type": "anvil",
+    "inputs": [
+      {
+        "item_id": "bar_tidal",
+        "count": 3
+      },
+      {
+        "item_id": "wood",
+        "count": 2
+      },
+      {
+        "item_id": "fiber",
+        "count": 2
+      }
+    ],
+    "output_item_id": "tidal_bow",
+    "output_count": 1,
+    "craft_time_sec": 12,
+    "unlock_blueprint_id": "key_fungal"
+  },
+  {
+    "id": "tidal_crossbow",
+    "station_type": "anvil",
+    "inputs": [
+      {
+        "item_id": "bar_tidal",
+        "count": 3
+      },
+      {
+        "item_id": "wood",
+        "count": 2
+      },
+      {
+        "item_id": "fiber",
+        "count": 2
+      }
+    ],
+    "output_item_id": "tidal_crossbow",
+    "output_count": 1,
+    "craft_time_sec": 12,
+    "unlock_blueprint_id": "key_fungal"
+  },
+  {
+    "id": "tidal_staff",
+    "station_type": "anvil",
+    "inputs": [
+      {
+        "item_id": "bar_tidal",
+        "count": 3
+      },
+      {
+        "item_id": "wood",
+        "count": 2
+      },
+      {
+        "item_id": "fiber",
+        "count": 2
+      }
+    ],
+    "output_item_id": "tidal_staff",
+    "output_count": 1,
+    "craft_time_sec": 12,
+    "unlock_blueprint_id": "key_fungal"
+  },
+  {
+    "id": "tidal_hood",
+    "station_type": "anvil",
+    "inputs": [
+      {
+        "item_id": "bar_tidal",
+        "count": 2
+      },
+      {
+        "item_id": "hide",
+        "count": 1
+      }
+    ],
+    "output_item_id": "tidal_hood",
+    "output_count": 1,
+    "craft_time_sec": 9,
+    "unlock_blueprint_id": "key_fungal"
+  },
+  {
+    "id": "tidal_coat",
+    "station_type": "anvil",
+    "inputs": [
+      {
+        "item_id": "bar_tidal",
+        "count": 3
+      },
+      {
+        "item_id": "hide",
+        "count": 2
+      }
+    ],
+    "output_item_id": "tidal_coat",
+    "output_count": 1,
+    "craft_time_sec": 9,
+    "unlock_blueprint_id": "key_fungal"
+  },
+  {
+    "id": "tidal_boots",
+    "station_type": "anvil",
+    "inputs": [
+      {
+        "item_id": "bar_tidal",
+        "count": 2
+      },
+      {
+        "item_id": "hide",
+        "count": 1
+      }
+    ],
+    "output_item_id": "tidal_boots",
+    "output_count": 1,
+    "craft_time_sec": 9,
+    "unlock_blueprint_id": "key_fungal"
+  },
+  {
+    "id": "tidal_pick",
+    "station_type": "workbench",
+    "inputs": [
+      {
+        "item_id": "bar_tidal",
+        "count": 2
+      },
+      {
+        "item_id": "wood",
+        "count": 2
+      }
+    ],
+    "output_item_id": "tidal_pick",
+    "output_count": 1,
+    "craft_time_sec": 7,
+    "unlock_blueprint_id": "key_fungal"
+  },
+  {
+    "id": "tidal_axe",
+    "station_type": "workbench",
+    "inputs": [
+      {
+        "item_id": "bar_tidal",
+        "count": 2
+      },
+      {
+        "item_id": "wood",
+        "count": 2
+      }
+    ],
+    "output_item_id": "tidal_axe",
+    "output_count": 1,
+    "craft_time_sec": 7,
+    "unlock_blueprint_id": "key_fungal"
+  },
+  {
+    "id": "tidal_hoe",
+    "station_type": "workbench",
+    "inputs": [
+      {
+        "item_id": "bar_tidal",
+        "count": 2
+      },
+      {
+        "item_id": "wood",
+        "count": 2
+      }
+    ],
+    "output_item_id": "tidal_hoe",
+    "output_count": 1,
+    "craft_time_sec": 7,
+    "unlock_blueprint_id": "key_fungal"
+  },
+  {
+    "id": "tidal_can",
+    "station_type": "workbench",
+    "inputs": [
+      {
+        "item_id": "bar_tidal",
+        "count": 2
+      },
+      {
+        "item_id": "wood",
+        "count": 2
+      }
+    ],
+    "output_item_id": "tidal_can",
+    "output_count": 1,
+    "craft_time_sec": 7,
+    "unlock_blueprint_id": "key_fungal"
+  },
+  {
+    "id": "bar_ember",
+    "station_type": "furnace",
+    "inputs": [
+      {
+        "item_id": "obsidian",
+        "count": 3
+      },
+      {
+        "item_id": "coal",
+        "count": 1
+      }
+    ],
+    "output_item_id": "bar_ember",
+    "output_count": 1,
+    "craft_time_sec": 9,
+    "unlock_blueprint_id": "key_ruins"
+  },
+  {
+    "id": "ember_sword",
+    "station_type": "anvil",
+    "inputs": [
+      {
+        "item_id": "bar_ember",
+        "count": 3
+      },
+      {
+        "item_id": "wood",
+        "count": 2
+      },
+      {
+        "item_id": "fiber",
+        "count": 2
+      }
+    ],
+    "output_item_id": "ember_sword",
+    "output_count": 1,
+    "craft_time_sec": 14,
+    "unlock_blueprint_id": "key_ruins"
+  },
+  {
+    "id": "ember_spear",
+    "station_type": "anvil",
+    "inputs": [
+      {
+        "item_id": "bar_ember",
+        "count": 3
+      },
+      {
+        "item_id": "wood",
+        "count": 2
+      },
+      {
+        "item_id": "fiber",
+        "count": 2
+      }
+    ],
+    "output_item_id": "ember_spear",
+    "output_count": 1,
+    "craft_time_sec": 14,
+    "unlock_blueprint_id": "key_ruins"
+  },
+  {
+    "id": "ember_bow",
+    "station_type": "anvil",
+    "inputs": [
+      {
+        "item_id": "bar_ember",
+        "count": 3
+      },
+      {
+        "item_id": "wood",
+        "count": 2
+      },
+      {
+        "item_id": "fiber",
+        "count": 2
+      }
+    ],
+    "output_item_id": "ember_bow",
+    "output_count": 1,
+    "craft_time_sec": 14,
+    "unlock_blueprint_id": "key_ruins"
+  },
+  {
+    "id": "ember_crossbow",
+    "station_type": "anvil",
+    "inputs": [
+      {
+        "item_id": "bar_ember",
+        "count": 3
+      },
+      {
+        "item_id": "wood",
+        "count": 2
+      },
+      {
+        "item_id": "fiber",
+        "count": 2
+      }
+    ],
+    "output_item_id": "ember_crossbow",
+    "output_count": 1,
+    "craft_time_sec": 14,
+    "unlock_blueprint_id": "key_ruins"
+  },
+  {
+    "id": "ember_staff",
+    "station_type": "anvil",
+    "inputs": [
+      {
+        "item_id": "bar_ember",
+        "count": 3
+      },
+      {
+        "item_id": "wood",
+        "count": 2
+      },
+      {
+        "item_id": "fiber",
+        "count": 2
+      }
+    ],
+    "output_item_id": "ember_staff",
+    "output_count": 1,
+    "craft_time_sec": 14,
+    "unlock_blueprint_id": "key_ruins"
+  },
+  {
+    "id": "ember_hood",
+    "station_type": "anvil",
+    "inputs": [
+      {
+        "item_id": "bar_ember",
+        "count": 2
+      },
+      {
+        "item_id": "hide",
+        "count": 1
+      }
+    ],
+    "output_item_id": "ember_hood",
+    "output_count": 1,
+    "craft_time_sec": 10,
+    "unlock_blueprint_id": "key_ruins"
+  },
+  {
+    "id": "ember_coat",
+    "station_type": "anvil",
+    "inputs": [
+      {
+        "item_id": "bar_ember",
+        "count": 3
+      },
+      {
+        "item_id": "hide",
+        "count": 2
+      }
+    ],
+    "output_item_id": "ember_coat",
+    "output_count": 1,
+    "craft_time_sec": 10,
+    "unlock_blueprint_id": "key_ruins"
+  },
+  {
+    "id": "ember_boots",
+    "station_type": "anvil",
+    "inputs": [
+      {
+        "item_id": "bar_ember",
+        "count": 2
+      },
+      {
+        "item_id": "hide",
+        "count": 1
+      }
+    ],
+    "output_item_id": "ember_boots",
+    "output_count": 1,
+    "craft_time_sec": 10,
+    "unlock_blueprint_id": "key_ruins"
+  },
+  {
+    "id": "ember_pick",
+    "station_type": "workbench",
+    "inputs": [
+      {
+        "item_id": "bar_ember",
+        "count": 2
+      },
+      {
+        "item_id": "wood",
+        "count": 2
+      }
+    ],
+    "output_item_id": "ember_pick",
+    "output_count": 1,
+    "craft_time_sec": 8,
+    "unlock_blueprint_id": "key_ruins"
+  },
+  {
+    "id": "ember_axe",
+    "station_type": "workbench",
+    "inputs": [
+      {
+        "item_id": "bar_ember",
+        "count": 2
+      },
+      {
+        "item_id": "wood",
+        "count": 2
+      }
+    ],
+    "output_item_id": "ember_axe",
+    "output_count": 1,
+    "craft_time_sec": 8,
+    "unlock_blueprint_id": "key_ruins"
+  },
+  {
+    "id": "ember_hoe",
+    "station_type": "workbench",
+    "inputs": [
+      {
+        "item_id": "bar_ember",
+        "count": 2
+      },
+      {
+        "item_id": "wood",
+        "count": 2
+      }
+    ],
+    "output_item_id": "ember_hoe",
+    "output_count": 1,
+    "craft_time_sec": 8,
+    "unlock_blueprint_id": "key_ruins"
+  },
+  {
+    "id": "ember_can",
+    "station_type": "workbench",
+    "inputs": [
+      {
+        "item_id": "bar_ember",
+        "count": 2
+      },
+      {
+        "item_id": "wood",
+        "count": 2
+      }
+    ],
+    "output_item_id": "ember_can",
+    "output_count": 1,
+    "craft_time_sec": 8,
+    "unlock_blueprint_id": "key_ruins"
+  },
+  {
+    "id": "bar_glacier",
+    "station_type": "furnace",
+    "inputs": [
+      {
+        "item_id": "silver",
+        "count": 3
+      },
+      {
+        "item_id": "coal",
+        "count": 1
+      }
+    ],
+    "output_item_id": "bar_glacier",
+    "output_count": 1,
+    "craft_time_sec": 10,
+    "unlock_blueprint_id": "key_volcanic"
+  },
+  {
+    "id": "glacier_sword",
+    "station_type": "anvil",
+    "inputs": [
+      {
+        "item_id": "bar_glacier",
+        "count": 3
+      },
+      {
+        "item_id": "wood",
+        "count": 2
+      },
+      {
+        "item_id": "fiber",
+        "count": 3
+      }
+    ],
+    "output_item_id": "glacier_sword",
+    "output_count": 1,
+    "craft_time_sec": 16,
+    "unlock_blueprint_id": "key_volcanic"
+  },
+  {
+    "id": "glacier_spear",
+    "station_type": "anvil",
+    "inputs": [
+      {
+        "item_id": "bar_glacier",
+        "count": 3
+      },
+      {
+        "item_id": "wood",
+        "count": 2
+      },
+      {
+        "item_id": "fiber",
+        "count": 3
+      }
+    ],
+    "output_item_id": "glacier_spear",
+    "output_count": 1,
+    "craft_time_sec": 16,
+    "unlock_blueprint_id": "key_volcanic"
+  },
+  {
+    "id": "glacier_bow",
+    "station_type": "anvil",
+    "inputs": [
+      {
+        "item_id": "bar_glacier",
+        "count": 3
+      },
+      {
+        "item_id": "wood",
+        "count": 2
+      },
+      {
+        "item_id": "fiber",
+        "count": 3
+      }
+    ],
+    "output_item_id": "glacier_bow",
+    "output_count": 1,
+    "craft_time_sec": 16,
+    "unlock_blueprint_id": "key_volcanic"
+  },
+  {
+    "id": "glacier_crossbow",
+    "station_type": "anvil",
+    "inputs": [
+      {
+        "item_id": "bar_glacier",
+        "count": 3
+      },
+      {
+        "item_id": "wood",
+        "count": 2
+      },
+      {
+        "item_id": "fiber",
+        "count": 3
+      }
+    ],
+    "output_item_id": "glacier_crossbow",
+    "output_count": 1,
+    "craft_time_sec": 16,
+    "unlock_blueprint_id": "key_volcanic"
+  },
+  {
+    "id": "glacier_staff",
+    "station_type": "anvil",
+    "inputs": [
+      {
+        "item_id": "bar_glacier",
+        "count": 3
+      },
+      {
+        "item_id": "wood",
+        "count": 2
+      },
+      {
+        "item_id": "fiber",
+        "count": 3
+      }
+    ],
+    "output_item_id": "glacier_staff",
+    "output_count": 1,
+    "craft_time_sec": 16,
+    "unlock_blueprint_id": "key_volcanic"
+  },
+  {
+    "id": "glacier_hood",
+    "station_type": "anvil",
+    "inputs": [
+      {
+        "item_id": "bar_glacier",
+        "count": 2
+      },
+      {
+        "item_id": "hide",
+        "count": 1
+      }
+    ],
+    "output_item_id": "glacier_hood",
+    "output_count": 1,
+    "craft_time_sec": 11,
+    "unlock_blueprint_id": "key_volcanic"
+  },
+  {
+    "id": "glacier_coat",
+    "station_type": "anvil",
+    "inputs": [
+      {
+        "item_id": "bar_glacier",
+        "count": 3
+      },
+      {
+        "item_id": "hide",
+        "count": 2
+      }
+    ],
+    "output_item_id": "glacier_coat",
+    "output_count": 1,
+    "craft_time_sec": 11,
+    "unlock_blueprint_id": "key_volcanic"
+  },
+  {
+    "id": "glacier_boots",
+    "station_type": "anvil",
+    "inputs": [
+      {
+        "item_id": "bar_glacier",
+        "count": 2
+      },
+      {
+        "item_id": "hide",
+        "count": 1
+      }
+    ],
+    "output_item_id": "glacier_boots",
+    "output_count": 1,
+    "craft_time_sec": 11,
+    "unlock_blueprint_id": "key_volcanic"
+  },
+  {
+    "id": "glacier_pick",
+    "station_type": "workbench",
+    "inputs": [
+      {
+        "item_id": "bar_glacier",
+        "count": 2
+      },
+      {
+        "item_id": "wood",
+        "count": 2
+      }
+    ],
+    "output_item_id": "glacier_pick",
+    "output_count": 1,
+    "craft_time_sec": 9,
+    "unlock_blueprint_id": "key_volcanic"
+  },
+  {
+    "id": "glacier_axe",
+    "station_type": "workbench",
+    "inputs": [
+      {
+        "item_id": "bar_glacier",
+        "count": 2
+      },
+      {
+        "item_id": "wood",
+        "count": 2
+      }
+    ],
+    "output_item_id": "glacier_axe",
+    "output_count": 1,
+    "craft_time_sec": 9,
+    "unlock_blueprint_id": "key_volcanic"
+  },
+  {
+    "id": "glacier_hoe",
+    "station_type": "workbench",
+    "inputs": [
+      {
+        "item_id": "bar_glacier",
+        "count": 2
+      },
+      {
+        "item_id": "wood",
+        "count": 2
+      }
+    ],
+    "output_item_id": "glacier_hoe",
+    "output_count": 1,
+    "craft_time_sec": 9,
+    "unlock_blueprint_id": "key_volcanic"
+  },
+  {
+    "id": "glacier_can",
+    "station_type": "workbench",
+    "inputs": [
+      {
+        "item_id": "bar_glacier",
+        "count": 2
+      },
+      {
+        "item_id": "wood",
+        "count": 2
+      }
+    ],
+    "output_item_id": "glacier_can",
+    "output_count": 1,
+    "craft_time_sec": 9,
+    "unlock_blueprint_id": "key_volcanic"
+  },
+  {
+    "id": "bar_astral",
+    "station_type": "furnace",
+    "inputs": [
+      {
+        "item_id": "starstone",
+        "count": 3
+      },
+      {
+        "item_id": "coal",
+        "count": 1
+      }
+    ],
+    "output_item_id": "bar_astral",
+    "output_count": 1,
+    "craft_time_sec": 11,
+    "unlock_blueprint_id": "key_winter"
+  },
+  {
+    "id": "astral_sword",
+    "station_type": "anvil",
+    "inputs": [
+      {
+        "item_id": "bar_astral",
+        "count": 3
+      },
+      {
+        "item_id": "wood",
+        "count": 2
+      },
+      {
+        "item_id": "fiber",
+        "count": 3
+      }
+    ],
+    "output_item_id": "astral_sword",
+    "output_count": 1,
+    "craft_time_sec": 18,
+    "unlock_blueprint_id": "key_winter"
+  },
+  {
+    "id": "astral_spear",
+    "station_type": "anvil",
+    "inputs": [
+      {
+        "item_id": "bar_astral",
+        "count": 3
+      },
+      {
+        "item_id": "wood",
+        "count": 2
+      },
+      {
+        "item_id": "fiber",
+        "count": 3
+      }
+    ],
+    "output_item_id": "astral_spear",
+    "output_count": 1,
+    "craft_time_sec": 18,
+    "unlock_blueprint_id": "key_winter"
+  },
+  {
+    "id": "astral_bow",
+    "station_type": "anvil",
+    "inputs": [
+      {
+        "item_id": "bar_astral",
+        "count": 3
+      },
+      {
+        "item_id": "wood",
+        "count": 2
+      },
+      {
+        "item_id": "fiber",
+        "count": 3
+      }
+    ],
+    "output_item_id": "astral_bow",
+    "output_count": 1,
+    "craft_time_sec": 18,
+    "unlock_blueprint_id": "key_winter"
+  },
+  {
+    "id": "astral_crossbow",
+    "station_type": "anvil",
+    "inputs": [
+      {
+        "item_id": "bar_astral",
+        "count": 3
+      },
+      {
+        "item_id": "wood",
+        "count": 2
+      },
+      {
+        "item_id": "fiber",
+        "count": 3
+      }
+    ],
+    "output_item_id": "astral_crossbow",
+    "output_count": 1,
+    "craft_time_sec": 18,
+    "unlock_blueprint_id": "key_winter"
+  },
+  {
+    "id": "astral_staff",
+    "station_type": "anvil",
+    "inputs": [
+      {
+        "item_id": "bar_astral",
+        "count": 3
+      },
+      {
+        "item_id": "wood",
+        "count": 2
+      },
+      {
+        "item_id": "fiber",
+        "count": 3
+      }
+    ],
+    "output_item_id": "astral_staff",
+    "output_count": 1,
+    "craft_time_sec": 18,
+    "unlock_blueprint_id": "key_winter"
+  },
+  {
+    "id": "astral_hood",
+    "station_type": "anvil",
+    "inputs": [
+      {
+        "item_id": "bar_astral",
+        "count": 2
+      },
+      {
+        "item_id": "hide",
+        "count": 1
+      }
+    ],
+    "output_item_id": "astral_hood",
+    "output_count": 1,
+    "craft_time_sec": 12,
+    "unlock_blueprint_id": "key_winter"
+  },
+  {
+    "id": "astral_coat",
+    "station_type": "anvil",
+    "inputs": [
+      {
+        "item_id": "bar_astral",
+        "count": 3
+      },
+      {
+        "item_id": "hide",
+        "count": 2
+      }
+    ],
+    "output_item_id": "astral_coat",
+    "output_count": 1,
+    "craft_time_sec": 12,
+    "unlock_blueprint_id": "key_winter"
+  },
+  {
+    "id": "astral_boots",
+    "station_type": "anvil",
+    "inputs": [
+      {
+        "item_id": "bar_astral",
+        "count": 2
+      },
+      {
+        "item_id": "hide",
+        "count": 1
+      }
+    ],
+    "output_item_id": "astral_boots",
+    "output_count": 1,
+    "craft_time_sec": 12,
+    "unlock_blueprint_id": "key_winter"
+  },
+  {
+    "id": "astral_pick",
+    "station_type": "workbench",
+    "inputs": [
+      {
+        "item_id": "bar_astral",
+        "count": 2
+      },
+      {
+        "item_id": "wood",
+        "count": 2
+      }
+    ],
+    "output_item_id": "astral_pick",
+    "output_count": 1,
+    "craft_time_sec": 10,
+    "unlock_blueprint_id": "key_winter"
+  },
+  {
+    "id": "astral_axe",
+    "station_type": "workbench",
+    "inputs": [
+      {
+        "item_id": "bar_astral",
+        "count": 2
+      },
+      {
+        "item_id": "wood",
+        "count": 2
+      }
+    ],
+    "output_item_id": "astral_axe",
+    "output_count": 1,
+    "craft_time_sec": 10,
+    "unlock_blueprint_id": "key_winter"
+  },
+  {
+    "id": "astral_hoe",
+    "station_type": "workbench",
+    "inputs": [
+      {
+        "item_id": "bar_astral",
+        "count": 2
+      },
+      {
+        "item_id": "wood",
+        "count": 2
+      }
+    ],
+    "output_item_id": "astral_hoe",
+    "output_count": 1,
+    "craft_time_sec": 10,
+    "unlock_blueprint_id": "key_winter"
+  },
+  {
+    "id": "astral_can",
+    "station_type": "workbench",
+    "inputs": [
+      {
+        "item_id": "bar_astral",
+        "count": 2
+      },
+      {
+        "item_id": "wood",
+        "count": 2
+      }
+    ],
+    "output_item_id": "astral_can",
+    "output_count": 1,
+    "craft_time_sec": 10,
+    "unlock_blueprint_id": "key_winter"
+  },
+  {
+    "id": "stew",
+    "station_type": "cooking_pot",
+    "inputs": [
+      {
+        "item_id": "carrot",
+        "count": 2
+      },
+      {
+        "item_id": "potato",
+        "count": 1
+      }
+    ],
+    "output_item_id": "stew",
+    "output_count": 1,
+    "craft_time_sec": 9.5,
+    "unlock_blueprint_id": null
+  },
+  {
+    "id": "bread",
+    "station_type": "cooking_pot",
+    "inputs": [
+      {
+        "item_id": "wheat",
+        "count": 3
+      }
+    ],
+    "output_item_id": "bread",
+    "output_count": 1,
+    "craft_time_sec": 8.8,
+    "unlock_blueprint_id": null
+  },
+  {
+    "id": "jam",
+    "station_type": "cooking_pot",
+    "inputs": [
+      {
+        "item_id": "berry",
+        "count": 4
+      },
+      {
+        "item_id": "honey",
+        "count": 1
+      }
+    ],
+    "output_item_id": "jam",
+    "output_count": 1,
+    "craft_time_sec": 9.4,
+    "unlock_blueprint_id": null
+  },
+  {
+    "id": "tonic",
+    "station_type": "alchemy_table",
+    "inputs": [
+      {
+        "item_id": "mint",
+        "count": 2
+      },
+      {
+        "item_id": "water",
+        "count": 1
+      }
+    ],
+    "output_item_id": "tonic",
+    "output_count": 1,
+    "craft_time_sec": 7.5,
+    "unlock_blueprint_id": null
+  },
+  {
+    "id": "broth",
+    "station_type": "cooking_pot",
+    "inputs": [
+      {
+        "item_id": "trout",
+        "count": 1
+      },
+      {
+        "item_id": "onion",
+        "count": 1
+      }
+    ],
+    "output_item_id": "broth",
+    "output_count": 1,
+    "craft_time_sec": 10.8,
+    "unlock_blueprint_id": null
+  },
+  {
+    "id": "tea_brew",
+    "station_type": "cooking_pot",
+    "inputs": [
+      {
+        "item_id": "tea",
+        "count": 2
+      },
+      {
+        "item_id": "water",
+        "count": 1
+      }
+    ],
+    "output_item_id": "tea_brew",
+    "output_count": 1,
+    "craft_time_sec": 7.8,
+    "unlock_blueprint_id": null
+  },
+  {
+    "id": "spore_antidote",
+    "station_type": "alchemy_table",
+    "inputs": [
+      {
+        "item_id": "nightcap",
+        "count": 1
+      },
+      {
+        "item_id": "sage",
+        "count": 2
+      }
+    ],
+    "output_item_id": "spore_antidote",
+    "output_count": 1,
+    "craft_time_sec": 6.0,
+    "unlock_blueprint_id": null
+  },
+  {
+    "id": "astral_pie",
+    "station_type": "cooking_pot",
+    "inputs": [
+      {
+        "item_id": "moonberry",
+        "count": 2
+      },
+      {
+        "item_id": "wheat",
+        "count": 2
+      }
+    ],
+    "output_item_id": "astral_pie",
+    "output_count": 1,
+    "craft_time_sec": 12.2,
+    "unlock_blueprint_id": null
+  }
+]

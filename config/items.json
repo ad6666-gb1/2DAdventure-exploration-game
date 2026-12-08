@@ -1,0 +1,4618 @@
+[
+  {
+    "id": "wood",
+    "name": "原木",
+    "category": "material",
+    "base_price": 5,
+    "max_stack": 99,
+    "tags": [
+      "material",
+      "forage"
+    ],
+    "sprite_path": "res://assets/sprites/items/wood.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1.0,
+      "stamina_cost": 0,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0
+    }
+  },
+  {
+    "id": "stone",
+    "name": "碎石",
+    "category": "material",
+    "base_price": 4,
+    "max_stack": 99,
+    "tags": [
+      "material",
+      "forage"
+    ],
+    "sprite_path": "res://assets/sprites/items/stone.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1.0,
+      "stamina_cost": 0,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0
+    }
+  },
+  {
+    "id": "fiber",
+    "name": "草纤维",
+    "category": "material",
+    "base_price": 4,
+    "max_stack": 99,
+    "tags": [
+      "material",
+      "forage"
+    ],
+    "sprite_path": "res://assets/sprites/items/fiber.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1.0,
+      "stamina_cost": 0,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0
+    }
+  },
+  {
+    "id": "berry",
+    "name": "野浆果",
+    "category": "consumable",
+    "base_price": 7,
+    "max_stack": 99,
+    "tags": [
+      "food",
+      "forage"
+    ],
+    "sprite_path": "res://assets/sprites/items/berry.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1.0,
+      "stamina_cost": 0,
+      "hunger_restore": 9,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0
+    }
+  },
+  {
+    "id": "soil",
+    "name": "腐殖肥",
+    "category": "material",
+    "base_price": 8,
+    "max_stack": 99,
+    "tags": [
+      "material",
+      "forage"
+    ],
+    "sprite_path": "res://assets/sprites/items/soil.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1.0,
+      "stamina_cost": 0,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0
+    }
+  },
+  {
+    "id": "water",
+    "name": "泉水",
+    "category": "material",
+    "base_price": 3,
+    "max_stack": 99,
+    "tags": [
+      "material",
+      "forage"
+    ],
+    "sprite_path": "res://assets/sprites/items/water.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1.0,
+      "stamina_cost": 0,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0
+    }
+  },
+  {
+    "id": "coal",
+    "name": "燃煤",
+    "category": "material",
+    "base_price": 10,
+    "max_stack": 99,
+    "tags": [
+      "material",
+      "forage"
+    ],
+    "sprite_path": "res://assets/sprites/items/coal.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1.0,
+      "stamina_cost": 0,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0
+    }
+  },
+  {
+    "id": "hide",
+    "name": "兽皮",
+    "category": "material",
+    "base_price": 12,
+    "max_stack": 99,
+    "tags": [
+      "material",
+      "ore"
+    ],
+    "sprite_path": "res://assets/sprites/items/hide.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1.0,
+      "stamina_cost": 0,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0
+    }
+  },
+  {
+    "id": "bone",
+    "name": "硬骨",
+    "category": "material",
+    "base_price": 10,
+    "max_stack": 99,
+    "tags": [
+      "material",
+      "forage"
+    ],
+    "sprite_path": "res://assets/sprites/items/bone.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1.0,
+      "stamina_cost": 0,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0
+    }
+  },
+  {
+    "id": "gel",
+    "name": "凝胶",
+    "category": "material",
+    "base_price": 9,
+    "max_stack": 99,
+    "tags": [
+      "material",
+      "forage"
+    ],
+    "sprite_path": "res://assets/sprites/items/gel.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1.0,
+      "stamina_cost": 0,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0
+    }
+  },
+  {
+    "id": "scale",
+    "name": "怪物鳞片",
+    "category": "material",
+    "base_price": 16,
+    "max_stack": 99,
+    "tags": [
+      "material",
+      "ore"
+    ],
+    "sprite_path": "res://assets/sprites/items/scale.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1.0,
+      "stamina_cost": 0,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0
+    }
+  },
+  {
+    "id": "dust",
+    "name": "强化粉尘",
+    "category": "material",
+    "base_price": 13,
+    "max_stack": 99,
+    "tags": [
+      "material",
+      "ore"
+    ],
+    "sprite_path": "res://assets/sprites/items/dust.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1.0,
+      "stamina_cost": 0,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0
+    }
+  },
+  {
+    "id": "glow",
+    "name": "萤光粉",
+    "category": "material",
+    "base_price": 12,
+    "max_stack": 99,
+    "tags": [
+      "material",
+      "ore"
+    ],
+    "sprite_path": "res://assets/sprites/items/glow.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1.0,
+      "stamina_cost": 0,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0
+    }
+  },
+  {
+    "id": "pearl",
+    "name": "潮汐珍珠",
+    "category": "material",
+    "base_price": 26,
+    "max_stack": 99,
+    "tags": [
+      "material",
+      "ore"
+    ],
+    "sprite_path": "res://assets/sprites/items/pearl.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1.0,
+      "stamina_cost": 0,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0
+    }
+  },
+  {
+    "id": "copper",
+    "name": "赤铜矿",
+    "category": "material",
+    "base_price": 11,
+    "max_stack": 99,
+    "tags": [
+      "material",
+      "ore"
+    ],
+    "sprite_path": "res://assets/sprites/items/copper.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1.0,
+      "stamina_cost": 0,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0
+    }
+  },
+  {
+    "id": "tin",
+    "name": "锡白矿",
+    "category": "material",
+    "base_price": 14,
+    "max_stack": 99,
+    "tags": [
+      "material",
+      "ore"
+    ],
+    "sprite_path": "res://assets/sprites/items/tin.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1.0,
+      "stamina_cost": 0,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0
+    }
+  },
+  {
+    "id": "iron",
+    "name": "蓝铁矿",
+    "category": "material",
+    "base_price": 18,
+    "max_stack": 99,
+    "tags": [
+      "material",
+      "ore"
+    ],
+    "sprite_path": "res://assets/sprites/items/iron.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1.0,
+      "stamina_cost": 0,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0
+    }
+  },
+  {
+    "id": "obsidian",
+    "name": "黑曜矿",
+    "category": "material",
+    "base_price": 22,
+    "max_stack": 99,
+    "tags": [
+      "material",
+      "ore"
+    ],
+    "sprite_path": "res://assets/sprites/items/obsidian.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1.0,
+      "stamina_cost": 0,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0
+    }
+  },
+  {
+    "id": "silver",
+    "name": "冰银矿",
+    "category": "material",
+    "base_price": 26,
+    "max_stack": 99,
+    "tags": [
+      "material",
+      "ore"
+    ],
+    "sprite_path": "res://assets/sprites/items/silver.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1.0,
+      "stamina_cost": 0,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0
+    }
+  },
+  {
+    "id": "starstone",
+    "name": "星辉原石",
+    "category": "material",
+    "base_price": 35,
+    "max_stack": 99,
+    "tags": [
+      "material",
+      "ore"
+    ],
+    "sprite_path": "res://assets/sprites/items/starstone.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1.0,
+      "stamina_cost": 0,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0
+    }
+  },
+  {
+    "id": "game_meat",
+    "name": "鲜野味",
+    "category": "consumable",
+    "base_price": 11,
+    "max_stack": 99,
+    "tags": [
+      "food",
+      "game",
+      "forage"
+    ],
+    "sprite_path": "res://assets/sprites/items/game_meat.svg",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1.0,
+      "stamina_cost": 0,
+      "hunger_restore": 15,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0
+    }
+  },
+  {
+    "id": "roast_game",
+    "name": "松火烤野味",
+    "category": "consumable",
+    "base_price": 32,
+    "max_stack": 99,
+    "tags": [
+      "food",
+      "game",
+      "crafted"
+    ],
+    "sprite_path": "res://assets/sprites/items/roast_game.svg",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1.0,
+      "stamina_cost": 0,
+      "hunger_restore": 37,
+      "hp_restore": 5,
+      "buff_id": "endurance",
+      "buff_duration": 70
+    }
+  },
+  {
+    "id": "starter_sword",
+    "name": "拓荒短剑",
+    "category": "weapon",
+    "base_price": 12,
+    "max_stack": 1,
+    "tags": [
+      "melee"
+    ],
+    "sprite_path": "res://assets/sprites/items/starter_sword.png",
+    "stats": {
+      "damage": 24,
+      "attack_speed": 0.45,
+      "stamina_cost": 3,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0,
+      "range": 72
+    }
+  },
+  {
+    "id": "starter_pick",
+    "name": "旧矿镐",
+    "category": "tool",
+    "base_price": 12,
+    "max_stack": 1,
+    "tags": [
+      "pick"
+    ],
+    "sprite_path": "res://assets/sprites/items/starter_pick.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1.0,
+      "stamina_cost": 4,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0,
+      "tier": 1
+    }
+  },
+  {
+    "id": "starter_hoe",
+    "name": "木柄锄",
+    "category": "tool",
+    "base_price": 12,
+    "max_stack": 1,
+    "tags": [
+      "hoe"
+    ],
+    "sprite_path": "res://assets/sprites/items/starter_hoe.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1.0,
+      "stamina_cost": 2,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0,
+      "tier": 1
+    }
+  },
+  {
+    "id": "starter_axe",
+    "name": "拓荒斧",
+    "category": "tool",
+    "base_price": 12,
+    "max_stack": 1,
+    "tags": [
+      "axe"
+    ],
+    "sprite_path": "res://assets/sprites/items/starter_axe.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1.0,
+      "stamina_cost": 3,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0,
+      "tier": 1
+    }
+  },
+  {
+    "id": "seed_wheat",
+    "name": "小麦种子",
+    "category": "seed",
+    "base_price": 5,
+    "max_stack": 99,
+    "tags": [
+      "food"
+    ],
+    "sprite_path": "res://assets/sprites/items/seed_wheat.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1.0,
+      "stamina_cost": 0,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0
+    }
+  },
+  {
+    "id": "wheat",
+    "name": "小麦",
+    "category": "consumable",
+    "base_price": 12,
+    "max_stack": 99,
+    "tags": [
+      "food",
+      "produce"
+    ],
+    "sprite_path": "res://assets/sprites/items/wheat.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1.0,
+      "stamina_cost": 0,
+      "hunger_restore": 5,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0
+    }
+  },
+  {
+    "id": "mut_wheat",
+    "name": "异变小麦",
+    "category": "consumable",
+    "base_price": 30,
+    "max_stack": 99,
+    "tags": [
+      "food",
+      "rare",
+      "produce"
+    ],
+    "sprite_path": "res://assets/sprites/items/mut_wheat.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1.0,
+      "stamina_cost": 0,
+      "hunger_restore": 18,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0
+    }
+  },
+  {
+    "id": "seed_carrot",
+    "name": "胡萝卜种子",
+    "category": "seed",
+    "base_price": 5,
+    "max_stack": 99,
+    "tags": [
+      "food"
+    ],
+    "sprite_path": "res://assets/sprites/items/seed_carrot.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1.0,
+      "stamina_cost": 0,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0
+    }
+  },
+  {
+    "id": "carrot",
+    "name": "胡萝卜",
+    "category": "consumable",
+    "base_price": 13,
+    "max_stack": 99,
+    "tags": [
+      "food",
+      "produce"
+    ],
+    "sprite_path": "res://assets/sprites/items/carrot.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1.0,
+      "stamina_cost": 0,
+      "hunger_restore": 6,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0
+    }
+  },
+  {
+    "id": "mut_carrot",
+    "name": "异变胡萝卜",
+    "category": "consumable",
+    "base_price": 32,
+    "max_stack": 99,
+    "tags": [
+      "food",
+      "rare",
+      "produce"
+    ],
+    "sprite_path": "res://assets/sprites/items/mut_carrot.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1.0,
+      "stamina_cost": 0,
+      "hunger_restore": 18,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0
+    }
+  },
+  {
+    "id": "seed_turnip",
+    "name": "芜菁种子",
+    "category": "seed",
+    "base_price": 5,
+    "max_stack": 99,
+    "tags": [
+      "food"
+    ],
+    "sprite_path": "res://assets/sprites/items/seed_turnip.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1.0,
+      "stamina_cost": 0,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0
+    }
+  },
+  {
+    "id": "turnip",
+    "name": "芜菁",
+    "category": "consumable",
+    "base_price": 14,
+    "max_stack": 99,
+    "tags": [
+      "food",
+      "produce"
+    ],
+    "sprite_path": "res://assets/sprites/items/turnip.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1.0,
+      "stamina_cost": 0,
+      "hunger_restore": 7,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0
+    }
+  },
+  {
+    "id": "mut_turnip",
+    "name": "异变芜菁",
+    "category": "consumable",
+    "base_price": 34,
+    "max_stack": 99,
+    "tags": [
+      "food",
+      "rare",
+      "produce"
+    ],
+    "sprite_path": "res://assets/sprites/items/mut_turnip.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1.0,
+      "stamina_cost": 0,
+      "hunger_restore": 18,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0
+    }
+  },
+  {
+    "id": "seed_potato",
+    "name": "土豆种子",
+    "category": "seed",
+    "base_price": 6,
+    "max_stack": 99,
+    "tags": [
+      "food"
+    ],
+    "sprite_path": "res://assets/sprites/items/seed_potato.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1.0,
+      "stamina_cost": 0,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0
+    }
+  },
+  {
+    "id": "potato",
+    "name": "土豆",
+    "category": "consumable",
+    "base_price": 15,
+    "max_stack": 99,
+    "tags": [
+      "food",
+      "produce"
+    ],
+    "sprite_path": "res://assets/sprites/items/potato.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1.0,
+      "stamina_cost": 0,
+      "hunger_restore": 8,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0
+    }
+  },
+  {
+    "id": "mut_potato",
+    "name": "异变土豆",
+    "category": "consumable",
+    "base_price": 36,
+    "max_stack": 99,
+    "tags": [
+      "food",
+      "rare",
+      "produce"
+    ],
+    "sprite_path": "res://assets/sprites/items/mut_potato.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1.0,
+      "stamina_cost": 0,
+      "hunger_restore": 18,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0
+    }
+  },
+  {
+    "id": "seed_lettuce",
+    "name": "莴苣种子",
+    "category": "seed",
+    "base_price": 6,
+    "max_stack": 99,
+    "tags": [
+      "food"
+    ],
+    "sprite_path": "res://assets/sprites/items/seed_lettuce.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1.0,
+      "stamina_cost": 0,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0
+    }
+  },
+  {
+    "id": "lettuce",
+    "name": "莴苣",
+    "category": "consumable",
+    "base_price": 16,
+    "max_stack": 99,
+    "tags": [
+      "food",
+      "produce"
+    ],
+    "sprite_path": "res://assets/sprites/items/lettuce.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1.0,
+      "stamina_cost": 0,
+      "hunger_restore": 9,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0
+    }
+  },
+  {
+    "id": "mut_lettuce",
+    "name": "异变莴苣",
+    "category": "consumable",
+    "base_price": 38,
+    "max_stack": 99,
+    "tags": [
+      "food",
+      "rare",
+      "produce"
+    ],
+    "sprite_path": "res://assets/sprites/items/mut_lettuce.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1.0,
+      "stamina_cost": 0,
+      "hunger_restore": 18,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0
+    }
+  },
+  {
+    "id": "seed_cabbage",
+    "name": "卷心菜种子",
+    "category": "seed",
+    "base_price": 6,
+    "max_stack": 99,
+    "tags": [
+      "food"
+    ],
+    "sprite_path": "res://assets/sprites/items/seed_cabbage.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1.0,
+      "stamina_cost": 0,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0
+    }
+  },
+  {
+    "id": "cabbage",
+    "name": "卷心菜",
+    "category": "consumable",
+    "base_price": 17,
+    "max_stack": 99,
+    "tags": [
+      "food",
+      "produce"
+    ],
+    "sprite_path": "res://assets/sprites/items/cabbage.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1.0,
+      "stamina_cost": 0,
+      "hunger_restore": 10,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0
+    }
+  },
+  {
+    "id": "mut_cabbage",
+    "name": "异变卷心菜",
+    "category": "consumable",
+    "base_price": 40,
+    "max_stack": 99,
+    "tags": [
+      "food",
+      "rare",
+      "produce"
+    ],
+    "sprite_path": "res://assets/sprites/items/mut_cabbage.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1.0,
+      "stamina_cost": 0,
+      "hunger_restore": 18,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0
+    }
+  },
+  {
+    "id": "seed_corn",
+    "name": "甜玉米种子",
+    "category": "seed",
+    "base_price": 7,
+    "max_stack": 99,
+    "tags": [
+      "food"
+    ],
+    "sprite_path": "res://assets/sprites/items/seed_corn.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1.0,
+      "stamina_cost": 0,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0
+    }
+  },
+  {
+    "id": "corn",
+    "name": "甜玉米",
+    "category": "consumable",
+    "base_price": 18,
+    "max_stack": 99,
+    "tags": [
+      "food",
+      "produce"
+    ],
+    "sprite_path": "res://assets/sprites/items/corn.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1.0,
+      "stamina_cost": 0,
+      "hunger_restore": 11,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0
+    }
+  },
+  {
+    "id": "mut_corn",
+    "name": "异变甜玉米",
+    "category": "consumable",
+    "base_price": 42,
+    "max_stack": 99,
+    "tags": [
+      "food",
+      "rare",
+      "produce"
+    ],
+    "sprite_path": "res://assets/sprites/items/mut_corn.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1.0,
+      "stamina_cost": 0,
+      "hunger_restore": 18,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0
+    }
+  },
+  {
+    "id": "seed_onion",
+    "name": "甜洋葱种子",
+    "category": "seed",
+    "base_price": 7,
+    "max_stack": 99,
+    "tags": [
+      "food"
+    ],
+    "sprite_path": "res://assets/sprites/items/seed_onion.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1.0,
+      "stamina_cost": 0,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0
+    }
+  },
+  {
+    "id": "onion",
+    "name": "甜洋葱",
+    "category": "consumable",
+    "base_price": 19,
+    "max_stack": 99,
+    "tags": [
+      "food",
+      "produce"
+    ],
+    "sprite_path": "res://assets/sprites/items/onion.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1.0,
+      "stamina_cost": 0,
+      "hunger_restore": 5,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0
+    }
+  },
+  {
+    "id": "mut_onion",
+    "name": "异变甜洋葱",
+    "category": "consumable",
+    "base_price": 44,
+    "max_stack": 99,
+    "tags": [
+      "food",
+      "rare",
+      "produce"
+    ],
+    "sprite_path": "res://assets/sprites/items/mut_onion.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1.0,
+      "stamina_cost": 0,
+      "hunger_restore": 18,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0
+    }
+  },
+  {
+    "id": "seed_tomato",
+    "name": "番茄种子",
+    "category": "seed",
+    "base_price": 7,
+    "max_stack": 99,
+    "tags": [
+      "food"
+    ],
+    "sprite_path": "res://assets/sprites/items/seed_tomato.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1.0,
+      "stamina_cost": 0,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0
+    }
+  },
+  {
+    "id": "tomato",
+    "name": "番茄",
+    "category": "consumable",
+    "base_price": 20,
+    "max_stack": 99,
+    "tags": [
+      "food",
+      "produce"
+    ],
+    "sprite_path": "res://assets/sprites/items/tomato.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1.0,
+      "stamina_cost": 0,
+      "hunger_restore": 6,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0
+    }
+  },
+  {
+    "id": "mut_tomato",
+    "name": "异变番茄",
+    "category": "consumable",
+    "base_price": 46,
+    "max_stack": 99,
+    "tags": [
+      "food",
+      "rare",
+      "produce"
+    ],
+    "sprite_path": "res://assets/sprites/items/mut_tomato.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1.0,
+      "stamina_cost": 0,
+      "hunger_restore": 18,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0
+    }
+  },
+  {
+    "id": "seed_bean",
+    "name": "豆荚种子",
+    "category": "seed",
+    "base_price": 8,
+    "max_stack": 99,
+    "tags": [
+      "food"
+    ],
+    "sprite_path": "res://assets/sprites/items/seed_bean.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1.0,
+      "stamina_cost": 0,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0
+    }
+  },
+  {
+    "id": "bean",
+    "name": "豆荚",
+    "category": "consumable",
+    "base_price": 21,
+    "max_stack": 99,
+    "tags": [
+      "food",
+      "produce"
+    ],
+    "sprite_path": "res://assets/sprites/items/bean.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1.0,
+      "stamina_cost": 0,
+      "hunger_restore": 7,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0
+    }
+  },
+  {
+    "id": "mut_bean",
+    "name": "异变豆荚",
+    "category": "consumable",
+    "base_price": 48,
+    "max_stack": 99,
+    "tags": [
+      "food",
+      "rare",
+      "produce"
+    ],
+    "sprite_path": "res://assets/sprites/items/mut_bean.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1.0,
+      "stamina_cost": 0,
+      "hunger_restore": 18,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0
+    }
+  },
+  {
+    "id": "seed_beet",
+    "name": "甜菜种子",
+    "category": "seed",
+    "base_price": 8,
+    "max_stack": 99,
+    "tags": [
+      "food"
+    ],
+    "sprite_path": "res://assets/sprites/items/seed_beet.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1.0,
+      "stamina_cost": 0,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0
+    }
+  },
+  {
+    "id": "beet",
+    "name": "甜菜",
+    "category": "consumable",
+    "base_price": 22,
+    "max_stack": 99,
+    "tags": [
+      "food",
+      "produce"
+    ],
+    "sprite_path": "res://assets/sprites/items/beet.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1.0,
+      "stamina_cost": 0,
+      "hunger_restore": 8,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0
+    }
+  },
+  {
+    "id": "mut_beet",
+    "name": "异变甜菜",
+    "category": "consumable",
+    "base_price": 50,
+    "max_stack": 99,
+    "tags": [
+      "food",
+      "rare",
+      "produce"
+    ],
+    "sprite_path": "res://assets/sprites/items/mut_beet.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1.0,
+      "stamina_cost": 0,
+      "hunger_restore": 18,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0
+    }
+  },
+  {
+    "id": "seed_pumpkin",
+    "name": "蜜南瓜种子",
+    "category": "seed",
+    "base_price": 8,
+    "max_stack": 99,
+    "tags": [
+      "food"
+    ],
+    "sprite_path": "res://assets/sprites/items/seed_pumpkin.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1.0,
+      "stamina_cost": 0,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0
+    }
+  },
+  {
+    "id": "pumpkin",
+    "name": "蜜南瓜",
+    "category": "consumable",
+    "base_price": 23,
+    "max_stack": 99,
+    "tags": [
+      "food",
+      "produce"
+    ],
+    "sprite_path": "res://assets/sprites/items/pumpkin.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1.0,
+      "stamina_cost": 0,
+      "hunger_restore": 9,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0
+    }
+  },
+  {
+    "id": "mut_pumpkin",
+    "name": "异变蜜南瓜",
+    "category": "consumable",
+    "base_price": 52,
+    "max_stack": 99,
+    "tags": [
+      "food",
+      "rare",
+      "produce"
+    ],
+    "sprite_path": "res://assets/sprites/items/mut_pumpkin.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1.0,
+      "stamina_cost": 0,
+      "hunger_restore": 18,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0
+    }
+  },
+  {
+    "id": "seed_flax",
+    "name": "亚麻种子",
+    "category": "seed",
+    "base_price": 9,
+    "max_stack": 99,
+    "tags": [
+      "fiber"
+    ],
+    "sprite_path": "res://assets/sprites/items/seed_flax.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1.0,
+      "stamina_cost": 0,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0
+    }
+  },
+  {
+    "id": "flax",
+    "name": "亚麻",
+    "category": "material",
+    "base_price": 24,
+    "max_stack": 99,
+    "tags": [
+      "fiber",
+      "produce"
+    ],
+    "sprite_path": "res://assets/sprites/items/flax.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1.0,
+      "stamina_cost": 0,
+      "hunger_restore": 10,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0
+    }
+  },
+  {
+    "id": "mut_flax",
+    "name": "异变亚麻",
+    "category": "material",
+    "base_price": 54,
+    "max_stack": 99,
+    "tags": [
+      "fiber",
+      "rare",
+      "produce"
+    ],
+    "sprite_path": "res://assets/sprites/items/mut_flax.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1.0,
+      "stamina_cost": 0,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0
+    }
+  },
+  {
+    "id": "seed_cotton",
+    "name": "棉花种子",
+    "category": "seed",
+    "base_price": 9,
+    "max_stack": 99,
+    "tags": [
+      "fiber"
+    ],
+    "sprite_path": "res://assets/sprites/items/seed_cotton.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1.0,
+      "stamina_cost": 0,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0
+    }
+  },
+  {
+    "id": "cotton",
+    "name": "棉花",
+    "category": "material",
+    "base_price": 25,
+    "max_stack": 99,
+    "tags": [
+      "fiber",
+      "produce"
+    ],
+    "sprite_path": "res://assets/sprites/items/cotton.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1.0,
+      "stamina_cost": 0,
+      "hunger_restore": 11,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0
+    }
+  },
+  {
+    "id": "mut_cotton",
+    "name": "异变棉花",
+    "category": "material",
+    "base_price": 56,
+    "max_stack": 99,
+    "tags": [
+      "fiber",
+      "rare",
+      "produce"
+    ],
+    "sprite_path": "res://assets/sprites/items/mut_cotton.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1.0,
+      "stamina_cost": 0,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0
+    }
+  },
+  {
+    "id": "seed_hop",
+    "name": "啤酒花种子",
+    "category": "seed",
+    "base_price": 9,
+    "max_stack": 99,
+    "tags": [
+      "fiber"
+    ],
+    "sprite_path": "res://assets/sprites/items/seed_hop.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1.0,
+      "stamina_cost": 0,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0
+    }
+  },
+  {
+    "id": "hop",
+    "name": "啤酒花",
+    "category": "material",
+    "base_price": 26,
+    "max_stack": 99,
+    "tags": [
+      "fiber",
+      "produce"
+    ],
+    "sprite_path": "res://assets/sprites/items/hop.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1.0,
+      "stamina_cost": 0,
+      "hunger_restore": 5,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0
+    }
+  },
+  {
+    "id": "mut_hop",
+    "name": "异变啤酒花",
+    "category": "material",
+    "base_price": 58,
+    "max_stack": 99,
+    "tags": [
+      "fiber",
+      "rare",
+      "produce"
+    ],
+    "sprite_path": "res://assets/sprites/items/mut_hop.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1.0,
+      "stamina_cost": 0,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0
+    }
+  },
+  {
+    "id": "seed_tea",
+    "name": "新茶种子",
+    "category": "seed",
+    "base_price": 10,
+    "max_stack": 99,
+    "tags": [
+      "fiber"
+    ],
+    "sprite_path": "res://assets/sprites/items/seed_tea.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1.0,
+      "stamina_cost": 0,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0
+    }
+  },
+  {
+    "id": "tea",
+    "name": "新茶",
+    "category": "material",
+    "base_price": 27,
+    "max_stack": 99,
+    "tags": [
+      "fiber",
+      "produce"
+    ],
+    "sprite_path": "res://assets/sprites/items/tea.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1.0,
+      "stamina_cost": 0,
+      "hunger_restore": 6,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0
+    }
+  },
+  {
+    "id": "mut_tea",
+    "name": "异变新茶",
+    "category": "material",
+    "base_price": 60,
+    "max_stack": 99,
+    "tags": [
+      "fiber",
+      "rare",
+      "produce"
+    ],
+    "sprite_path": "res://assets/sprites/items/mut_tea.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1.0,
+      "stamina_cost": 0,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0
+    }
+  },
+  {
+    "id": "seed_dye",
+    "name": "靛蓝草种子",
+    "category": "seed",
+    "base_price": 10,
+    "max_stack": 99,
+    "tags": [
+      "fiber"
+    ],
+    "sprite_path": "res://assets/sprites/items/seed_dye.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1.0,
+      "stamina_cost": 0,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0
+    }
+  },
+  {
+    "id": "dye",
+    "name": "靛蓝草",
+    "category": "material",
+    "base_price": 28,
+    "max_stack": 99,
+    "tags": [
+      "fiber",
+      "produce"
+    ],
+    "sprite_path": "res://assets/sprites/items/dye.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1.0,
+      "stamina_cost": 0,
+      "hunger_restore": 7,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0
+    }
+  },
+  {
+    "id": "mut_dye",
+    "name": "异变靛蓝草",
+    "category": "material",
+    "base_price": 62,
+    "max_stack": 99,
+    "tags": [
+      "fiber",
+      "rare",
+      "produce"
+    ],
+    "sprite_path": "res://assets/sprites/items/mut_dye.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1.0,
+      "stamina_cost": 0,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0
+    }
+  },
+  {
+    "id": "seed_mint",
+    "name": "野薄荷种子",
+    "category": "seed",
+    "base_price": 10,
+    "max_stack": 99,
+    "tags": [
+      "herb"
+    ],
+    "sprite_path": "res://assets/sprites/items/seed_mint.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1.0,
+      "stamina_cost": 0,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0
+    }
+  },
+  {
+    "id": "mint",
+    "name": "野薄荷",
+    "category": "material",
+    "base_price": 29,
+    "max_stack": 99,
+    "tags": [
+      "herb",
+      "produce"
+    ],
+    "sprite_path": "res://assets/sprites/items/mint.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1.0,
+      "stamina_cost": 0,
+      "hunger_restore": 8,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0
+    }
+  },
+  {
+    "id": "mut_mint",
+    "name": "异变野薄荷",
+    "category": "material",
+    "base_price": 64,
+    "max_stack": 99,
+    "tags": [
+      "herb",
+      "rare",
+      "produce"
+    ],
+    "sprite_path": "res://assets/sprites/items/mut_mint.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1.0,
+      "stamina_cost": 0,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0
+    }
+  },
+  {
+    "id": "seed_sage",
+    "name": "鼠尾草种子",
+    "category": "seed",
+    "base_price": 11,
+    "max_stack": 99,
+    "tags": [
+      "herb"
+    ],
+    "sprite_path": "res://assets/sprites/items/seed_sage.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1.0,
+      "stamina_cost": 0,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0
+    }
+  },
+  {
+    "id": "sage",
+    "name": "鼠尾草",
+    "category": "material",
+    "base_price": 30,
+    "max_stack": 99,
+    "tags": [
+      "herb",
+      "produce"
+    ],
+    "sprite_path": "res://assets/sprites/items/sage.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1.0,
+      "stamina_cost": 0,
+      "hunger_restore": 9,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0
+    }
+  },
+  {
+    "id": "mut_sage",
+    "name": "异变鼠尾草",
+    "category": "material",
+    "base_price": 66,
+    "max_stack": 99,
+    "tags": [
+      "herb",
+      "rare",
+      "produce"
+    ],
+    "sprite_path": "res://assets/sprites/items/mut_sage.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1.0,
+      "stamina_cost": 0,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0
+    }
+  },
+  {
+    "id": "seed_ginger",
+    "name": "老姜种子",
+    "category": "seed",
+    "base_price": 11,
+    "max_stack": 99,
+    "tags": [
+      "herb"
+    ],
+    "sprite_path": "res://assets/sprites/items/seed_ginger.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1.0,
+      "stamina_cost": 0,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0
+    }
+  },
+  {
+    "id": "ginger",
+    "name": "老姜",
+    "category": "material",
+    "base_price": 31,
+    "max_stack": 99,
+    "tags": [
+      "herb",
+      "produce"
+    ],
+    "sprite_path": "res://assets/sprites/items/ginger.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1.0,
+      "stamina_cost": 0,
+      "hunger_restore": 10,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0
+    }
+  },
+  {
+    "id": "mut_ginger",
+    "name": "异变老姜",
+    "category": "material",
+    "base_price": 68,
+    "max_stack": 99,
+    "tags": [
+      "herb",
+      "rare",
+      "produce"
+    ],
+    "sprite_path": "res://assets/sprites/items/mut_ginger.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1.0,
+      "stamina_cost": 0,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0
+    }
+  },
+  {
+    "id": "seed_nightcap",
+    "name": "幽光菇种子",
+    "category": "seed",
+    "base_price": 11,
+    "max_stack": 99,
+    "tags": [
+      "herb"
+    ],
+    "sprite_path": "res://assets/sprites/items/seed_nightcap.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1.0,
+      "stamina_cost": 0,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0
+    }
+  },
+  {
+    "id": "nightcap",
+    "name": "幽光菇",
+    "category": "material",
+    "base_price": 32,
+    "max_stack": 99,
+    "tags": [
+      "herb",
+      "produce"
+    ],
+    "sprite_path": "res://assets/sprites/items/nightcap.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1.0,
+      "stamina_cost": 0,
+      "hunger_restore": 11,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0
+    }
+  },
+  {
+    "id": "mut_nightcap",
+    "name": "异变幽光菇",
+    "category": "material",
+    "base_price": 70,
+    "max_stack": 99,
+    "tags": [
+      "herb",
+      "rare",
+      "produce"
+    ],
+    "sprite_path": "res://assets/sprites/items/mut_nightcap.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1.0,
+      "stamina_cost": 0,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0
+    }
+  },
+  {
+    "id": "seed_kelp",
+    "name": "潮息藻种子",
+    "category": "seed",
+    "base_price": 12,
+    "max_stack": 99,
+    "tags": [
+      "herb"
+    ],
+    "sprite_path": "res://assets/sprites/items/seed_kelp.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1.0,
+      "stamina_cost": 0,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0
+    }
+  },
+  {
+    "id": "kelp",
+    "name": "潮息藻",
+    "category": "material",
+    "base_price": 33,
+    "max_stack": 99,
+    "tags": [
+      "herb",
+      "produce"
+    ],
+    "sprite_path": "res://assets/sprites/items/kelp.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1.0,
+      "stamina_cost": 0,
+      "hunger_restore": 5,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0
+    }
+  },
+  {
+    "id": "mut_kelp",
+    "name": "异变潮息藻",
+    "category": "material",
+    "base_price": 72,
+    "max_stack": 99,
+    "tags": [
+      "herb",
+      "rare",
+      "produce"
+    ],
+    "sprite_path": "res://assets/sprites/items/mut_kelp.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1.0,
+      "stamina_cost": 0,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0
+    }
+  },
+  {
+    "id": "seed_emberroot",
+    "name": "火绒根种子",
+    "category": "seed",
+    "base_price": 12,
+    "max_stack": 99,
+    "tags": [
+      "herb"
+    ],
+    "sprite_path": "res://assets/sprites/items/seed_emberroot.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1.0,
+      "stamina_cost": 0,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0
+    }
+  },
+  {
+    "id": "emberroot",
+    "name": "火绒根",
+    "category": "material",
+    "base_price": 34,
+    "max_stack": 99,
+    "tags": [
+      "herb",
+      "produce"
+    ],
+    "sprite_path": "res://assets/sprites/items/emberroot.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1.0,
+      "stamina_cost": 0,
+      "hunger_restore": 6,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0
+    }
+  },
+  {
+    "id": "mut_emberroot",
+    "name": "异变火绒根",
+    "category": "material",
+    "base_price": 74,
+    "max_stack": 99,
+    "tags": [
+      "herb",
+      "rare",
+      "produce"
+    ],
+    "sprite_path": "res://assets/sprites/items/mut_emberroot.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1.0,
+      "stamina_cost": 0,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0
+    }
+  },
+  {
+    "id": "seed_frostbell",
+    "name": "冰铃花种子",
+    "category": "seed",
+    "base_price": 12,
+    "max_stack": 99,
+    "tags": [
+      "herb"
+    ],
+    "sprite_path": "res://assets/sprites/items/seed_frostbell.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1.0,
+      "stamina_cost": 0,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0
+    }
+  },
+  {
+    "id": "frostbell",
+    "name": "冰铃花",
+    "category": "material",
+    "base_price": 35,
+    "max_stack": 99,
+    "tags": [
+      "herb",
+      "produce"
+    ],
+    "sprite_path": "res://assets/sprites/items/frostbell.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1.0,
+      "stamina_cost": 0,
+      "hunger_restore": 7,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0
+    }
+  },
+  {
+    "id": "mut_frostbell",
+    "name": "异变冰铃花",
+    "category": "material",
+    "base_price": 76,
+    "max_stack": 99,
+    "tags": [
+      "herb",
+      "rare",
+      "produce"
+    ],
+    "sprite_path": "res://assets/sprites/items/mut_frostbell.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1.0,
+      "stamina_cost": 0,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0
+    }
+  },
+  {
+    "id": "seed_starvine",
+    "name": "星藤种子",
+    "category": "seed",
+    "base_price": 13,
+    "max_stack": 99,
+    "tags": [
+      "herb"
+    ],
+    "sprite_path": "res://assets/sprites/items/seed_starvine.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1.0,
+      "stamina_cost": 0,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0
+    }
+  },
+  {
+    "id": "starvine",
+    "name": "星藤",
+    "category": "material",
+    "base_price": 36,
+    "max_stack": 99,
+    "tags": [
+      "herb",
+      "produce"
+    ],
+    "sprite_path": "res://assets/sprites/items/starvine.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1.0,
+      "stamina_cost": 0,
+      "hunger_restore": 8,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0
+    }
+  },
+  {
+    "id": "mut_starvine",
+    "name": "异变星藤",
+    "category": "material",
+    "base_price": 78,
+    "max_stack": 99,
+    "tags": [
+      "herb",
+      "rare",
+      "produce"
+    ],
+    "sprite_path": "res://assets/sprites/items/mut_starvine.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1.0,
+      "stamina_cost": 0,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0
+    }
+  },
+  {
+    "id": "seed_moonberry",
+    "name": "月莓种子",
+    "category": "seed",
+    "base_price": 13,
+    "max_stack": 99,
+    "tags": [
+      "herb"
+    ],
+    "sprite_path": "res://assets/sprites/items/seed_moonberry.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1.0,
+      "stamina_cost": 0,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0
+    }
+  },
+  {
+    "id": "moonberry",
+    "name": "月莓",
+    "category": "material",
+    "base_price": 37,
+    "max_stack": 99,
+    "tags": [
+      "herb",
+      "produce"
+    ],
+    "sprite_path": "res://assets/sprites/items/moonberry.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1.0,
+      "stamina_cost": 0,
+      "hunger_restore": 9,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0
+    }
+  },
+  {
+    "id": "mut_moonberry",
+    "name": "异变月莓",
+    "category": "material",
+    "base_price": 80,
+    "max_stack": 99,
+    "tags": [
+      "herb",
+      "rare",
+      "produce"
+    ],
+    "sprite_path": "res://assets/sprites/items/mut_moonberry.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1.0,
+      "stamina_cost": 0,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0
+    }
+  },
+  {
+    "id": "stock_honey",
+    "name": "野花蜜种群",
+    "category": "seed",
+    "base_price": 13,
+    "max_stack": 99,
+    "tags": [
+      "animal"
+    ],
+    "sprite_path": "res://assets/sprites/items/stock_honey.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1.0,
+      "stamina_cost": 0,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0
+    }
+  },
+  {
+    "id": "honey",
+    "name": "野花蜜",
+    "category": "consumable",
+    "base_price": 38,
+    "max_stack": 99,
+    "tags": [
+      "animal",
+      "produce"
+    ],
+    "sprite_path": "res://assets/sprites/items/honey.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1.0,
+      "stamina_cost": 0,
+      "hunger_restore": 10,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0
+    }
+  },
+  {
+    "id": "mut_honey",
+    "name": "异变野花蜜",
+    "category": "material",
+    "base_price": 82,
+    "max_stack": 99,
+    "tags": [
+      "animal",
+      "rare",
+      "produce"
+    ],
+    "sprite_path": "res://assets/sprites/items/mut_honey.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1.0,
+      "stamina_cost": 0,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0
+    }
+  },
+  {
+    "id": "stock_egg",
+    "name": "散养鸡蛋种群",
+    "category": "seed",
+    "base_price": 14,
+    "max_stack": 99,
+    "tags": [
+      "animal"
+    ],
+    "sprite_path": "res://assets/sprites/items/stock_egg.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1.0,
+      "stamina_cost": 0,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0
+    }
+  },
+  {
+    "id": "egg",
+    "name": "散养鸡蛋",
+    "category": "consumable",
+    "base_price": 39,
+    "max_stack": 99,
+    "tags": [
+      "animal",
+      "produce"
+    ],
+    "sprite_path": "res://assets/sprites/items/egg.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1.0,
+      "stamina_cost": 0,
+      "hunger_restore": 11,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0
+    }
+  },
+  {
+    "id": "mut_egg",
+    "name": "异变散养鸡蛋",
+    "category": "material",
+    "base_price": 84,
+    "max_stack": 99,
+    "tags": [
+      "animal",
+      "rare",
+      "produce"
+    ],
+    "sprite_path": "res://assets/sprites/items/mut_egg.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1.0,
+      "stamina_cost": 0,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0
+    }
+  },
+  {
+    "id": "stock_milk",
+    "name": "羊乳种群",
+    "category": "seed",
+    "base_price": 14,
+    "max_stack": 99,
+    "tags": [
+      "animal"
+    ],
+    "sprite_path": "res://assets/sprites/items/stock_milk.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1.0,
+      "stamina_cost": 0,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0
+    }
+  },
+  {
+    "id": "milk",
+    "name": "羊乳",
+    "category": "consumable",
+    "base_price": 40,
+    "max_stack": 99,
+    "tags": [
+      "animal",
+      "produce"
+    ],
+    "sprite_path": "res://assets/sprites/items/milk.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1.0,
+      "stamina_cost": 0,
+      "hunger_restore": 5,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0
+    }
+  },
+  {
+    "id": "mut_milk",
+    "name": "异变羊乳",
+    "category": "material",
+    "base_price": 86,
+    "max_stack": 99,
+    "tags": [
+      "animal",
+      "rare",
+      "produce"
+    ],
+    "sprite_path": "res://assets/sprites/items/mut_milk.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1.0,
+      "stamina_cost": 0,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0
+    }
+  },
+  {
+    "id": "stock_trout",
+    "name": "溪鳟种群",
+    "category": "seed",
+    "base_price": 14,
+    "max_stack": 99,
+    "tags": [
+      "animal"
+    ],
+    "sprite_path": "res://assets/sprites/items/stock_trout.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1.0,
+      "stamina_cost": 0,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0
+    }
+  },
+  {
+    "id": "trout",
+    "name": "溪鳟",
+    "category": "consumable",
+    "base_price": 41,
+    "max_stack": 99,
+    "tags": [
+      "animal",
+      "produce"
+    ],
+    "sprite_path": "res://assets/sprites/items/trout.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1.0,
+      "stamina_cost": 0,
+      "hunger_restore": 6,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0
+    }
+  },
+  {
+    "id": "mut_trout",
+    "name": "异变溪鳟",
+    "category": "material",
+    "base_price": 88,
+    "max_stack": 99,
+    "tags": [
+      "animal",
+      "rare",
+      "produce"
+    ],
+    "sprite_path": "res://assets/sprites/items/mut_trout.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1.0,
+      "stamina_cost": 0,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0
+    }
+  },
+  {
+    "id": "stock_silk",
+    "name": "沙蚕丝种群",
+    "category": "seed",
+    "base_price": 15,
+    "max_stack": 99,
+    "tags": [
+      "animal"
+    ],
+    "sprite_path": "res://assets/sprites/items/stock_silk.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1.0,
+      "stamina_cost": 0,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0
+    }
+  },
+  {
+    "id": "silk",
+    "name": "沙蚕丝",
+    "category": "material",
+    "base_price": 42,
+    "max_stack": 99,
+    "tags": [
+      "animal",
+      "produce"
+    ],
+    "sprite_path": "res://assets/sprites/items/silk.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1.0,
+      "stamina_cost": 0,
+      "hunger_restore": 7,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0
+    }
+  },
+  {
+    "id": "mut_silk",
+    "name": "异变沙蚕丝",
+    "category": "material",
+    "base_price": 90,
+    "max_stack": 99,
+    "tags": [
+      "animal",
+      "rare",
+      "produce"
+    ],
+    "sprite_path": "res://assets/sprites/items/mut_silk.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1.0,
+      "stamina_cost": 0,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0
+    }
+  },
+  {
+    "id": "stock_wool",
+    "name": "细羊毛种群",
+    "category": "seed",
+    "base_price": 15,
+    "max_stack": 99,
+    "tags": [
+      "animal"
+    ],
+    "sprite_path": "res://assets/sprites/items/stock_wool.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1.0,
+      "stamina_cost": 0,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0
+    }
+  },
+  {
+    "id": "wool",
+    "name": "细羊毛",
+    "category": "material",
+    "base_price": 43,
+    "max_stack": 99,
+    "tags": [
+      "animal",
+      "produce"
+    ],
+    "sprite_path": "res://assets/sprites/items/wool.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1.0,
+      "stamina_cost": 0,
+      "hunger_restore": 8,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0
+    }
+  },
+  {
+    "id": "mut_wool",
+    "name": "异变细羊毛",
+    "category": "material",
+    "base_price": 92,
+    "max_stack": 99,
+    "tags": [
+      "animal",
+      "rare",
+      "produce"
+    ],
+    "sprite_path": "res://assets/sprites/items/mut_wool.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1.0,
+      "stamina_cost": 0,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0
+    }
+  },
+  {
+    "id": "bar_bronze",
+    "name": "青铜锭",
+    "category": "material",
+    "base_price": 20,
+    "max_stack": 99,
+    "tags": [
+      "ore",
+      "material"
+    ],
+    "sprite_path": "res://assets/sprites/items/bar_bronze.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1.0,
+      "stamina_cost": 0,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0
+    }
+  },
+  {
+    "id": "bronze_sword",
+    "name": "青铜阔剑",
+    "category": "weapon",
+    "base_price": 38,
+    "max_stack": 1,
+    "tags": [
+      "melee",
+      "sword"
+    ],
+    "sprite_path": "res://assets/sprites/items/bronze_sword.png",
+    "stats": {
+      "damage": 27,
+      "attack_speed": 0.49,
+      "stamina_cost": 3,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0,
+      "range": 72,
+      "tier": 1
+    }
+  },
+  {
+    "id": "bronze_spear",
+    "name": "青铜长枪",
+    "category": "weapon",
+    "base_price": 38,
+    "max_stack": 1,
+    "tags": [
+      "melee",
+      "spear"
+    ],
+    "sprite_path": "res://assets/sprites/items/bronze_spear.png",
+    "stats": {
+      "damage": 22,
+      "attack_speed": 0.36,
+      "stamina_cost": 3,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0,
+      "range": 95,
+      "tier": 1
+    }
+  },
+  {
+    "id": "bronze_bow",
+    "name": "青铜反曲弓",
+    "category": "weapon",
+    "base_price": 38,
+    "max_stack": 1,
+    "tags": [
+      "ranged",
+      "bow"
+    ],
+    "sprite_path": "res://assets/sprites/items/bronze_bow.png",
+    "stats": {
+      "damage": 21,
+      "attack_speed": 0.59,
+      "stamina_cost": 3,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0,
+      "range": 360,
+      "tier": 1
+    }
+  },
+  {
+    "id": "bronze_crossbow",
+    "name": "青铜轻弩",
+    "category": "weapon",
+    "base_price": 38,
+    "max_stack": 1,
+    "tags": [
+      "ranged",
+      "crossbow"
+    ],
+    "sprite_path": "res://assets/sprites/items/bronze_crossbow.png",
+    "stats": {
+      "damage": 34,
+      "attack_speed": 0.94,
+      "stamina_cost": 3,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0,
+      "range": 360,
+      "tier": 1
+    }
+  },
+  {
+    "id": "bronze_staff",
+    "name": "青铜法杖",
+    "category": "weapon",
+    "base_price": 38,
+    "max_stack": 1,
+    "tags": [
+      "magic",
+      "staff"
+    ],
+    "sprite_path": "res://assets/sprites/items/bronze_staff.png",
+    "stats": {
+      "damage": 25,
+      "attack_speed": 0.68,
+      "stamina_cost": 3,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0,
+      "range": 250,
+      "tier": 1
+    }
+  },
+  {
+    "id": "bronze_hood",
+    "name": "青铜兜帽",
+    "category": "armor",
+    "base_price": 35,
+    "max_stack": 1,
+    "tags": [
+      "armor",
+      "hood"
+    ],
+    "sprite_path": "res://assets/sprites/items/bronze_hood.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1.0,
+      "stamina_cost": 0,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0,
+      "armor": 2,
+      "tier": 1
+    }
+  },
+  {
+    "id": "bronze_coat",
+    "name": "青铜护甲",
+    "category": "armor",
+    "base_price": 35,
+    "max_stack": 1,
+    "tags": [
+      "armor",
+      "coat"
+    ],
+    "sprite_path": "res://assets/sprites/items/bronze_coat.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1.0,
+      "stamina_cost": 0,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0,
+      "armor": 4,
+      "tier": 1
+    }
+  },
+  {
+    "id": "bronze_boots",
+    "name": "青铜行靴",
+    "category": "armor",
+    "base_price": 35,
+    "max_stack": 1,
+    "tags": [
+      "armor",
+      "boots"
+    ],
+    "sprite_path": "res://assets/sprites/items/bronze_boots.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1.0,
+      "stamina_cost": 0,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0,
+      "armor": 2,
+      "tier": 1
+    }
+  },
+  {
+    "id": "bronze_pick",
+    "name": "青铜矿镐",
+    "category": "tool",
+    "base_price": 29,
+    "max_stack": 1,
+    "tags": [
+      "pick"
+    ],
+    "sprite_path": "res://assets/sprites/items/bronze_pick.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1.0,
+      "stamina_cost": 4,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0,
+      "mining": 2,
+      "tier": 1
+    }
+  },
+  {
+    "id": "bronze_axe",
+    "name": "青铜斧",
+    "category": "tool",
+    "base_price": 29,
+    "max_stack": 1,
+    "tags": [
+      "axe"
+    ],
+    "sprite_path": "res://assets/sprites/items/bronze_axe.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1.0,
+      "stamina_cost": 3,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0,
+      "mining": 2,
+      "tier": 1
+    }
+  },
+  {
+    "id": "bronze_hoe",
+    "name": "青铜锄",
+    "category": "tool",
+    "base_price": 29,
+    "max_stack": 1,
+    "tags": [
+      "hoe"
+    ],
+    "sprite_path": "res://assets/sprites/items/bronze_hoe.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1.0,
+      "stamina_cost": 2,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0,
+      "mining": 2,
+      "tier": 1
+    }
+  },
+  {
+    "id": "bronze_can",
+    "name": "青铜水壶",
+    "category": "tool",
+    "base_price": 29,
+    "max_stack": 1,
+    "tags": [
+      "can"
+    ],
+    "sprite_path": "res://assets/sprites/items/bronze_can.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1.0,
+      "stamina_cost": 2,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0,
+      "mining": 2,
+      "tier": 1
+    }
+  },
+  {
+    "id": "bar_mycelium",
+    "name": "菌钢锭",
+    "category": "material",
+    "base_price": 31,
+    "max_stack": 99,
+    "tags": [
+      "ore",
+      "material"
+    ],
+    "sprite_path": "res://assets/sprites/items/bar_mycelium.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1.0,
+      "stamina_cost": 0,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0
+    }
+  },
+  {
+    "id": "mycelium_sword",
+    "name": "菌钢阔剑",
+    "category": "weapon",
+    "base_price": 72,
+    "max_stack": 1,
+    "tags": [
+      "melee",
+      "sword"
+    ],
+    "sprite_path": "res://assets/sprites/items/mycelium_sword.png",
+    "stats": {
+      "damage": 38,
+      "attack_speed": 0.472,
+      "stamina_cost": 3,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0,
+      "range": 72,
+      "tier": 2
+    }
+  },
+  {
+    "id": "mycelium_spear",
+    "name": "菌钢长枪",
+    "category": "weapon",
+    "base_price": 72,
+    "max_stack": 1,
+    "tags": [
+      "melee",
+      "spear"
+    ],
+    "sprite_path": "res://assets/sprites/items/mycelium_spear.png",
+    "stats": {
+      "damage": 33,
+      "attack_speed": 0.342,
+      "stamina_cost": 3,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0,
+      "range": 95,
+      "tier": 2
+    }
+  },
+  {
+    "id": "mycelium_bow",
+    "name": "菌钢反曲弓",
+    "category": "weapon",
+    "base_price": 72,
+    "max_stack": 1,
+    "tags": [
+      "ranged",
+      "bow"
+    ],
+    "sprite_path": "res://assets/sprites/items/mycelium_bow.png",
+    "stats": {
+      "damage": 32,
+      "attack_speed": 0.572,
+      "stamina_cost": 3,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0,
+      "range": 360,
+      "tier": 2
+    }
+  },
+  {
+    "id": "mycelium_crossbow",
+    "name": "菌钢轻弩",
+    "category": "weapon",
+    "base_price": 72,
+    "max_stack": 1,
+    "tags": [
+      "ranged",
+      "crossbow"
+    ],
+    "sprite_path": "res://assets/sprites/items/mycelium_crossbow.png",
+    "stats": {
+      "damage": 45,
+      "attack_speed": 0.922,
+      "stamina_cost": 3,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0,
+      "range": 360,
+      "tier": 2
+    }
+  },
+  {
+    "id": "mycelium_staff",
+    "name": "菌钢法杖",
+    "category": "weapon",
+    "base_price": 72,
+    "max_stack": 1,
+    "tags": [
+      "magic",
+      "staff"
+    ],
+    "sprite_path": "res://assets/sprites/items/mycelium_staff.png",
+    "stats": {
+      "damage": 36,
+      "attack_speed": 0.662,
+      "stamina_cost": 3,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0,
+      "range": 250,
+      "tier": 2
+    }
+  },
+  {
+    "id": "mycelium_hood",
+    "name": "菌钢兜帽",
+    "category": "armor",
+    "base_price": 57,
+    "max_stack": 1,
+    "tags": [
+      "armor",
+      "hood"
+    ],
+    "sprite_path": "res://assets/sprites/items/mycelium_hood.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1.0,
+      "stamina_cost": 0,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0,
+      "armor": 3,
+      "tier": 2
+    }
+  },
+  {
+    "id": "mycelium_coat",
+    "name": "菌钢护甲",
+    "category": "armor",
+    "base_price": 57,
+    "max_stack": 1,
+    "tags": [
+      "armor",
+      "coat"
+    ],
+    "sprite_path": "res://assets/sprites/items/mycelium_coat.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1.0,
+      "stamina_cost": 0,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0,
+      "armor": 6,
+      "tier": 2
+    }
+  },
+  {
+    "id": "mycelium_boots",
+    "name": "菌钢行靴",
+    "category": "armor",
+    "base_price": 57,
+    "max_stack": 1,
+    "tags": [
+      "armor",
+      "boots"
+    ],
+    "sprite_path": "res://assets/sprites/items/mycelium_boots.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1.0,
+      "stamina_cost": 0,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0,
+      "armor": 3,
+      "tier": 2
+    }
+  },
+  {
+    "id": "mycelium_pick",
+    "name": "菌钢矿镐",
+    "category": "tool",
+    "base_price": 48,
+    "max_stack": 1,
+    "tags": [
+      "pick"
+    ],
+    "sprite_path": "res://assets/sprites/items/mycelium_pick.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1.0,
+      "stamina_cost": 4,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0,
+      "mining": 3,
+      "tier": 2
+    }
+  },
+  {
+    "id": "mycelium_axe",
+    "name": "菌钢斧",
+    "category": "tool",
+    "base_price": 48,
+    "max_stack": 1,
+    "tags": [
+      "axe"
+    ],
+    "sprite_path": "res://assets/sprites/items/mycelium_axe.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1.0,
+      "stamina_cost": 3,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0,
+      "mining": 3,
+      "tier": 2
+    }
+  },
+  {
+    "id": "mycelium_hoe",
+    "name": "菌钢锄",
+    "category": "tool",
+    "base_price": 48,
+    "max_stack": 1,
+    "tags": [
+      "hoe"
+    ],
+    "sprite_path": "res://assets/sprites/items/mycelium_hoe.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1.0,
+      "stamina_cost": 2,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0,
+      "mining": 3,
+      "tier": 2
+    }
+  },
+  {
+    "id": "mycelium_can",
+    "name": "菌钢水壶",
+    "category": "tool",
+    "base_price": 48,
+    "max_stack": 1,
+    "tags": [
+      "can"
+    ],
+    "sprite_path": "res://assets/sprites/items/mycelium_can.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1.0,
+      "stamina_cost": 2,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0,
+      "mining": 3,
+      "tier": 2
+    }
+  },
+  {
+    "id": "bar_tidal",
+    "name": "潮铁锭",
+    "category": "material",
+    "base_price": 42,
+    "max_stack": 99,
+    "tags": [
+      "ore",
+      "material"
+    ],
+    "sprite_path": "res://assets/sprites/items/bar_tidal.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1.0,
+      "stamina_cost": 0,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0
+    }
+  },
+  {
+    "id": "tidal_sword",
+    "name": "潮铁阔剑",
+    "category": "weapon",
+    "base_price": 106,
+    "max_stack": 1,
+    "tags": [
+      "melee",
+      "sword"
+    ],
+    "sprite_path": "res://assets/sprites/items/tidal_sword.png",
+    "stats": {
+      "damage": 49,
+      "attack_speed": 0.454,
+      "stamina_cost": 4,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0,
+      "range": 72,
+      "tier": 3
+    }
+  },
+  {
+    "id": "tidal_spear",
+    "name": "潮铁长枪",
+    "category": "weapon",
+    "base_price": 106,
+    "max_stack": 1,
+    "tags": [
+      "melee",
+      "spear"
+    ],
+    "sprite_path": "res://assets/sprites/items/tidal_spear.png",
+    "stats": {
+      "damage": 44,
+      "attack_speed": 0.324,
+      "stamina_cost": 4,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0,
+      "range": 95,
+      "tier": 3
+    }
+  },
+  {
+    "id": "tidal_bow",
+    "name": "潮铁反曲弓",
+    "category": "weapon",
+    "base_price": 106,
+    "max_stack": 1,
+    "tags": [
+      "ranged",
+      "bow"
+    ],
+    "sprite_path": "res://assets/sprites/items/tidal_bow.png",
+    "stats": {
+      "damage": 43,
+      "attack_speed": 0.554,
+      "stamina_cost": 4,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0,
+      "range": 360,
+      "tier": 3
+    }
+  },
+  {
+    "id": "tidal_crossbow",
+    "name": "潮铁轻弩",
+    "category": "weapon",
+    "base_price": 106,
+    "max_stack": 1,
+    "tags": [
+      "ranged",
+      "crossbow"
+    ],
+    "sprite_path": "res://assets/sprites/items/tidal_crossbow.png",
+    "stats": {
+      "damage": 56,
+      "attack_speed": 0.904,
+      "stamina_cost": 4,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0,
+      "range": 360,
+      "tier": 3
+    }
+  },
+  {
+    "id": "tidal_staff",
+    "name": "潮铁法杖",
+    "category": "weapon",
+    "base_price": 106,
+    "max_stack": 1,
+    "tags": [
+      "magic",
+      "staff"
+    ],
+    "sprite_path": "res://assets/sprites/items/tidal_staff.png",
+    "stats": {
+      "damage": 47,
+      "attack_speed": 0.644,
+      "stamina_cost": 4,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0,
+      "range": 250,
+      "tier": 3
+    }
+  },
+  {
+    "id": "tidal_hood",
+    "name": "潮铁兜帽",
+    "category": "armor",
+    "base_price": 79,
+    "max_stack": 1,
+    "tags": [
+      "armor",
+      "hood"
+    ],
+    "sprite_path": "res://assets/sprites/items/tidal_hood.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1.0,
+      "stamina_cost": 0,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0,
+      "armor": 4,
+      "tier": 3
+    }
+  },
+  {
+    "id": "tidal_coat",
+    "name": "潮铁护甲",
+    "category": "armor",
+    "base_price": 79,
+    "max_stack": 1,
+    "tags": [
+      "armor",
+      "coat"
+    ],
+    "sprite_path": "res://assets/sprites/items/tidal_coat.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1.0,
+      "stamina_cost": 0,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0,
+      "armor": 8,
+      "tier": 3
+    }
+  },
+  {
+    "id": "tidal_boots",
+    "name": "潮铁行靴",
+    "category": "armor",
+    "base_price": 79,
+    "max_stack": 1,
+    "tags": [
+      "armor",
+      "boots"
+    ],
+    "sprite_path": "res://assets/sprites/items/tidal_boots.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1.0,
+      "stamina_cost": 0,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0,
+      "armor": 4,
+      "tier": 3
+    }
+  },
+  {
+    "id": "tidal_pick",
+    "name": "潮铁矿镐",
+    "category": "tool",
+    "base_price": 67,
+    "max_stack": 1,
+    "tags": [
+      "pick"
+    ],
+    "sprite_path": "res://assets/sprites/items/tidal_pick.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1.0,
+      "stamina_cost": 4,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0,
+      "mining": 4,
+      "tier": 3
+    }
+  },
+  {
+    "id": "tidal_axe",
+    "name": "潮铁斧",
+    "category": "tool",
+    "base_price": 67,
+    "max_stack": 1,
+    "tags": [
+      "axe"
+    ],
+    "sprite_path": "res://assets/sprites/items/tidal_axe.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1.0,
+      "stamina_cost": 3,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0,
+      "mining": 4,
+      "tier": 3
+    }
+  },
+  {
+    "id": "tidal_hoe",
+    "name": "潮铁锄",
+    "category": "tool",
+    "base_price": 67,
+    "max_stack": 1,
+    "tags": [
+      "hoe"
+    ],
+    "sprite_path": "res://assets/sprites/items/tidal_hoe.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1.0,
+      "stamina_cost": 2,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0,
+      "mining": 4,
+      "tier": 3
+    }
+  },
+  {
+    "id": "tidal_can",
+    "name": "潮铁水壶",
+    "category": "tool",
+    "base_price": 67,
+    "max_stack": 1,
+    "tags": [
+      "can"
+    ],
+    "sprite_path": "res://assets/sprites/items/tidal_can.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1.0,
+      "stamina_cost": 2,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0,
+      "mining": 4,
+      "tier": 3
+    }
+  },
+  {
+    "id": "bar_ember",
+    "name": "焰晶锭",
+    "category": "material",
+    "base_price": 53,
+    "max_stack": 99,
+    "tags": [
+      "ore",
+      "material"
+    ],
+    "sprite_path": "res://assets/sprites/items/bar_ember.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1.0,
+      "stamina_cost": 0,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0
+    }
+  },
+  {
+    "id": "ember_sword",
+    "name": "焰晶阔剑",
+    "category": "weapon",
+    "base_price": 140,
+    "max_stack": 1,
+    "tags": [
+      "melee",
+      "sword"
+    ],
+    "sprite_path": "res://assets/sprites/items/ember_sword.png",
+    "stats": {
+      "damage": 60,
+      "attack_speed": 0.436,
+      "stamina_cost": 4,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0,
+      "range": 72,
+      "tier": 4
+    }
+  },
+  {
+    "id": "ember_spear",
+    "name": "焰晶长枪",
+    "category": "weapon",
+    "base_price": 140,
+    "max_stack": 1,
+    "tags": [
+      "melee",
+      "spear"
+    ],
+    "sprite_path": "res://assets/sprites/items/ember_spear.png",
+    "stats": {
+      "damage": 55,
+      "attack_speed": 0.306,
+      "stamina_cost": 4,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0,
+      "range": 95,
+      "tier": 4
+    }
+  },
+  {
+    "id": "ember_bow",
+    "name": "焰晶反曲弓",
+    "category": "weapon",
+    "base_price": 140,
+    "max_stack": 1,
+    "tags": [
+      "ranged",
+      "bow"
+    ],
+    "sprite_path": "res://assets/sprites/items/ember_bow.png",
+    "stats": {
+      "damage": 54,
+      "attack_speed": 0.536,
+      "stamina_cost": 4,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0,
+      "range": 360,
+      "tier": 4
+    }
+  },
+  {
+    "id": "ember_crossbow",
+    "name": "焰晶轻弩",
+    "category": "weapon",
+    "base_price": 140,
+    "max_stack": 1,
+    "tags": [
+      "ranged",
+      "crossbow"
+    ],
+    "sprite_path": "res://assets/sprites/items/ember_crossbow.png",
+    "stats": {
+      "damage": 67,
+      "attack_speed": 0.886,
+      "stamina_cost": 4,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0,
+      "range": 360,
+      "tier": 4
+    }
+  },
+  {
+    "id": "ember_staff",
+    "name": "焰晶法杖",
+    "category": "weapon",
+    "base_price": 140,
+    "max_stack": 1,
+    "tags": [
+      "magic",
+      "staff"
+    ],
+    "sprite_path": "res://assets/sprites/items/ember_staff.png",
+    "stats": {
+      "damage": 58,
+      "attack_speed": 0.626,
+      "stamina_cost": 4,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0,
+      "range": 250,
+      "tier": 4
+    }
+  },
+  {
+    "id": "ember_hood",
+    "name": "焰晶兜帽",
+    "category": "armor",
+    "base_price": 101,
+    "max_stack": 1,
+    "tags": [
+      "armor",
+      "hood"
+    ],
+    "sprite_path": "res://assets/sprites/items/ember_hood.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1.0,
+      "stamina_cost": 0,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0,
+      "armor": 5,
+      "tier": 4
+    }
+  },
+  {
+    "id": "ember_coat",
+    "name": "焰晶护甲",
+    "category": "armor",
+    "base_price": 101,
+    "max_stack": 1,
+    "tags": [
+      "armor",
+      "coat"
+    ],
+    "sprite_path": "res://assets/sprites/items/ember_coat.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1.0,
+      "stamina_cost": 0,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0,
+      "armor": 10,
+      "tier": 4
+    }
+  },
+  {
+    "id": "ember_boots",
+    "name": "焰晶行靴",
+    "category": "armor",
+    "base_price": 101,
+    "max_stack": 1,
+    "tags": [
+      "armor",
+      "boots"
+    ],
+    "sprite_path": "res://assets/sprites/items/ember_boots.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1.0,
+      "stamina_cost": 0,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0,
+      "armor": 5,
+      "tier": 4
+    }
+  },
+  {
+    "id": "ember_pick",
+    "name": "焰晶矿镐",
+    "category": "tool",
+    "base_price": 86,
+    "max_stack": 1,
+    "tags": [
+      "pick"
+    ],
+    "sprite_path": "res://assets/sprites/items/ember_pick.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1.0,
+      "stamina_cost": 4,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0,
+      "mining": 5,
+      "tier": 4
+    }
+  },
+  {
+    "id": "ember_axe",
+    "name": "焰晶斧",
+    "category": "tool",
+    "base_price": 86,
+    "max_stack": 1,
+    "tags": [
+      "axe"
+    ],
+    "sprite_path": "res://assets/sprites/items/ember_axe.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1.0,
+      "stamina_cost": 3,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0,
+      "mining": 5,
+      "tier": 4
+    }
+  },
+  {
+    "id": "ember_hoe",
+    "name": "焰晶锄",
+    "category": "tool",
+    "base_price": 86,
+    "max_stack": 1,
+    "tags": [
+      "hoe"
+    ],
+    "sprite_path": "res://assets/sprites/items/ember_hoe.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1.0,
+      "stamina_cost": 2,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0,
+      "mining": 5,
+      "tier": 4
+    }
+  },
+  {
+    "id": "ember_can",
+    "name": "焰晶水壶",
+    "category": "tool",
+    "base_price": 86,
+    "max_stack": 1,
+    "tags": [
+      "can"
+    ],
+    "sprite_path": "res://assets/sprites/items/ember_can.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1.0,
+      "stamina_cost": 2,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0,
+      "mining": 5,
+      "tier": 4
+    }
+  },
+  {
+    "id": "bar_glacier",
+    "name": "霜银锭",
+    "category": "material",
+    "base_price": 64,
+    "max_stack": 99,
+    "tags": [
+      "ore",
+      "material"
+    ],
+    "sprite_path": "res://assets/sprites/items/bar_glacier.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1.0,
+      "stamina_cost": 0,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0
+    }
+  },
+  {
+    "id": "glacier_sword",
+    "name": "霜银阔剑",
+    "category": "weapon",
+    "base_price": 174,
+    "max_stack": 1,
+    "tags": [
+      "melee",
+      "sword"
+    ],
+    "sprite_path": "res://assets/sprites/items/glacier_sword.png",
+    "stats": {
+      "damage": 71,
+      "attack_speed": 0.418,
+      "stamina_cost": 5,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0,
+      "range": 72,
+      "tier": 5
+    }
+  },
+  {
+    "id": "glacier_spear",
+    "name": "霜银长枪",
+    "category": "weapon",
+    "base_price": 174,
+    "max_stack": 1,
+    "tags": [
+      "melee",
+      "spear"
+    ],
+    "sprite_path": "res://assets/sprites/items/glacier_spear.png",
+    "stats": {
+      "damage": 66,
+      "attack_speed": 0.288,
+      "stamina_cost": 5,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0,
+      "range": 95,
+      "tier": 5
+    }
+  },
+  {
+    "id": "glacier_bow",
+    "name": "霜银反曲弓",
+    "category": "weapon",
+    "base_price": 174,
+    "max_stack": 1,
+    "tags": [
+      "ranged",
+      "bow"
+    ],
+    "sprite_path": "res://assets/sprites/items/glacier_bow.png",
+    "stats": {
+      "damage": 65,
+      "attack_speed": 0.518,
+      "stamina_cost": 5,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0,
+      "range": 360,
+      "tier": 5
+    }
+  },
+  {
+    "id": "glacier_crossbow",
+    "name": "霜银轻弩",
+    "category": "weapon",
+    "base_price": 174,
+    "max_stack": 1,
+    "tags": [
+      "ranged",
+      "crossbow"
+    ],
+    "sprite_path": "res://assets/sprites/items/glacier_crossbow.png",
+    "stats": {
+      "damage": 78,
+      "attack_speed": 0.868,
+      "stamina_cost": 5,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0,
+      "range": 360,
+      "tier": 5
+    }
+  },
+  {
+    "id": "glacier_staff",
+    "name": "霜银法杖",
+    "category": "weapon",
+    "base_price": 174,
+    "max_stack": 1,
+    "tags": [
+      "magic",
+      "staff"
+    ],
+    "sprite_path": "res://assets/sprites/items/glacier_staff.png",
+    "stats": {
+      "damage": 69,
+      "attack_speed": 0.608,
+      "stamina_cost": 5,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0,
+      "range": 250,
+      "tier": 5
+    }
+  },
+  {
+    "id": "glacier_hood",
+    "name": "霜银兜帽",
+    "category": "armor",
+    "base_price": 123,
+    "max_stack": 1,
+    "tags": [
+      "armor",
+      "hood"
+    ],
+    "sprite_path": "res://assets/sprites/items/glacier_hood.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1.0,
+      "stamina_cost": 0,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0,
+      "armor": 6,
+      "tier": 5
+    }
+  },
+  {
+    "id": "glacier_coat",
+    "name": "霜银护甲",
+    "category": "armor",
+    "base_price": 123,
+    "max_stack": 1,
+    "tags": [
+      "armor",
+      "coat"
+    ],
+    "sprite_path": "res://assets/sprites/items/glacier_coat.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1.0,
+      "stamina_cost": 0,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0,
+      "armor": 12,
+      "tier": 5
+    }
+  },
+  {
+    "id": "glacier_boots",
+    "name": "霜银行靴",
+    "category": "armor",
+    "base_price": 123,
+    "max_stack": 1,
+    "tags": [
+      "armor",
+      "boots"
+    ],
+    "sprite_path": "res://assets/sprites/items/glacier_boots.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1.0,
+      "stamina_cost": 0,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0,
+      "armor": 6,
+      "tier": 5
+    }
+  },
+  {
+    "id": "glacier_pick",
+    "name": "霜银矿镐",
+    "category": "tool",
+    "base_price": 105,
+    "max_stack": 1,
+    "tags": [
+      "pick"
+    ],
+    "sprite_path": "res://assets/sprites/items/glacier_pick.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1.0,
+      "stamina_cost": 4,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0,
+      "mining": 6,
+      "tier": 5
+    }
+  },
+  {
+    "id": "glacier_axe",
+    "name": "霜银斧",
+    "category": "tool",
+    "base_price": 105,
+    "max_stack": 1,
+    "tags": [
+      "axe"
+    ],
+    "sprite_path": "res://assets/sprites/items/glacier_axe.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1.0,
+      "stamina_cost": 3,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0,
+      "mining": 6,
+      "tier": 5
+    }
+  },
+  {
+    "id": "glacier_hoe",
+    "name": "霜银锄",
+    "category": "tool",
+    "base_price": 105,
+    "max_stack": 1,
+    "tags": [
+      "hoe"
+    ],
+    "sprite_path": "res://assets/sprites/items/glacier_hoe.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1.0,
+      "stamina_cost": 2,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0,
+      "mining": 6,
+      "tier": 5
+    }
+  },
+  {
+    "id": "glacier_can",
+    "name": "霜银水壶",
+    "category": "tool",
+    "base_price": 105,
+    "max_stack": 1,
+    "tags": [
+      "can"
+    ],
+    "sprite_path": "res://assets/sprites/items/glacier_can.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1.0,
+      "stamina_cost": 2,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0,
+      "mining": 6,
+      "tier": 5
+    }
+  },
+  {
+    "id": "bar_astral",
+    "name": "星陨锭",
+    "category": "material",
+    "base_price": 75,
+    "max_stack": 99,
+    "tags": [
+      "ore",
+      "material"
+    ],
+    "sprite_path": "res://assets/sprites/items/bar_astral.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1.0,
+      "stamina_cost": 0,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0
+    }
+  },
+  {
+    "id": "astral_sword",
+    "name": "星陨阔剑",
+    "category": "weapon",
+    "base_price": 208,
+    "max_stack": 1,
+    "tags": [
+      "melee",
+      "sword"
+    ],
+    "sprite_path": "res://assets/sprites/items/astral_sword.png",
+    "stats": {
+      "damage": 82,
+      "attack_speed": 0.4,
+      "stamina_cost": 5,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0,
+      "range": 72,
+      "tier": 6
+    }
+  },
+  {
+    "id": "astral_spear",
+    "name": "星陨长枪",
+    "category": "weapon",
+    "base_price": 208,
+    "max_stack": 1,
+    "tags": [
+      "melee",
+      "spear"
+    ],
+    "sprite_path": "res://assets/sprites/items/astral_spear.png",
+    "stats": {
+      "damage": 77,
+      "attack_speed": 0.27,
+      "stamina_cost": 5,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0,
+      "range": 95,
+      "tier": 6
+    }
+  },
+  {
+    "id": "astral_bow",
+    "name": "星陨反曲弓",
+    "category": "weapon",
+    "base_price": 208,
+    "max_stack": 1,
+    "tags": [
+      "ranged",
+      "bow"
+    ],
+    "sprite_path": "res://assets/sprites/items/astral_bow.png",
+    "stats": {
+      "damage": 76,
+      "attack_speed": 0.5,
+      "stamina_cost": 5,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0,
+      "range": 360,
+      "tier": 6
+    }
+  },
+  {
+    "id": "astral_crossbow",
+    "name": "星陨轻弩",
+    "category": "weapon",
+    "base_price": 208,
+    "max_stack": 1,
+    "tags": [
+      "ranged",
+      "crossbow"
+    ],
+    "sprite_path": "res://assets/sprites/items/astral_crossbow.png",
+    "stats": {
+      "damage": 89,
+      "attack_speed": 0.85,
+      "stamina_cost": 5,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0,
+      "range": 360,
+      "tier": 6
+    }
+  },
+  {
+    "id": "astral_staff",
+    "name": "星陨法杖",
+    "category": "weapon",
+    "base_price": 208,
+    "max_stack": 1,
+    "tags": [
+      "magic",
+      "staff"
+    ],
+    "sprite_path": "res://assets/sprites/items/astral_staff.png",
+    "stats": {
+      "damage": 80,
+      "attack_speed": 0.59,
+      "stamina_cost": 5,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0,
+      "range": 250,
+      "tier": 6
+    }
+  },
+  {
+    "id": "astral_hood",
+    "name": "星陨兜帽",
+    "category": "armor",
+    "base_price": 145,
+    "max_stack": 1,
+    "tags": [
+      "armor",
+      "hood"
+    ],
+    "sprite_path": "res://assets/sprites/items/astral_hood.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1.0,
+      "stamina_cost": 0,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0,
+      "armor": 7,
+      "tier": 6
+    }
+  },
+  {
+    "id": "astral_coat",
+    "name": "星陨护甲",
+    "category": "armor",
+    "base_price": 145,
+    "max_stack": 1,
+    "tags": [
+      "armor",
+      "coat"
+    ],
+    "sprite_path": "res://assets/sprites/items/astral_coat.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1.0,
+      "stamina_cost": 0,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0,
+      "armor": 14,
+      "tier": 6
+    }
+  },
+  {
+    "id": "astral_boots",
+    "name": "星陨行靴",
+    "category": "armor",
+    "base_price": 145,
+    "max_stack": 1,
+    "tags": [
+      "armor",
+      "boots"
+    ],
+    "sprite_path": "res://assets/sprites/items/astral_boots.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1.0,
+      "stamina_cost": 0,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0,
+      "armor": 7,
+      "tier": 6
+    }
+  },
+  {
+    "id": "astral_pick",
+    "name": "星陨矿镐",
+    "category": "tool",
+    "base_price": 124,
+    "max_stack": 1,
+    "tags": [
+      "pick"
+    ],
+    "sprite_path": "res://assets/sprites/items/astral_pick.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1.0,
+      "stamina_cost": 4,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0,
+      "mining": 7,
+      "tier": 6
+    }
+  },
+  {
+    "id": "astral_axe",
+    "name": "星陨斧",
+    "category": "tool",
+    "base_price": 124,
+    "max_stack": 1,
+    "tags": [
+      "axe"
+    ],
+    "sprite_path": "res://assets/sprites/items/astral_axe.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1.0,
+      "stamina_cost": 3,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0,
+      "mining": 7,
+      "tier": 6
+    }
+  },
+  {
+    "id": "astral_hoe",
+    "name": "星陨锄",
+    "category": "tool",
+    "base_price": 124,
+    "max_stack": 1,
+    "tags": [
+      "hoe"
+    ],
+    "sprite_path": "res://assets/sprites/items/astral_hoe.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1.0,
+      "stamina_cost": 2,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0,
+      "mining": 7,
+      "tier": 6
+    }
+  },
+  {
+    "id": "astral_can",
+    "name": "星陨水壶",
+    "category": "tool",
+    "base_price": 124,
+    "max_stack": 1,
+    "tags": [
+      "can"
+    ],
+    "sprite_path": "res://assets/sprites/items/astral_can.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1.0,
+      "stamina_cost": 2,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0,
+      "mining": 7,
+      "tier": 6
+    }
+  },
+  {
+    "id": "stew",
+    "name": "田园炖菜",
+    "category": "consumable",
+    "base_price": 52,
+    "max_stack": 99,
+    "tags": [
+      "food",
+      "crafted"
+    ],
+    "sprite_path": "res://assets/sprites/items/stew.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1.0,
+      "stamina_cost": 0,
+      "hunger_restore": 35,
+      "hp_restore": 8,
+      "buff_id": "vitality",
+      "buff_duration": 120
+    }
+  },
+  {
+    "id": "bread",
+    "name": "炉烤麦饼",
+    "category": "consumable",
+    "base_price": 45,
+    "max_stack": 99,
+    "tags": [
+      "food",
+      "crafted"
+    ],
+    "sprite_path": "res://assets/sprites/items/bread.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1.0,
+      "stamina_cost": 0,
+      "hunger_restore": 28,
+      "hp_restore": 0,
+      "buff_id": "endurance",
+      "buff_duration": 120
+    }
+  },
+  {
+    "id": "jam",
+    "name": "野莓果酱",
+    "category": "consumable",
+    "base_price": 51,
+    "max_stack": 99,
+    "tags": [
+      "food",
+      "crafted"
+    ],
+    "sprite_path": "res://assets/sprites/items/jam.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1.0,
+      "stamina_cost": 0,
+      "hunger_restore": 34,
+      "hp_restore": 12,
+      "buff_id": "speed",
+      "buff_duration": 120
+    }
+  },
+  {
+    "id": "tonic",
+    "name": "薄荷醒神剂",
+    "category": "consumable",
+    "base_price": 32,
+    "max_stack": 99,
+    "tags": [
+      "food",
+      "crafted"
+    ],
+    "sprite_path": "res://assets/sprites/items/tonic.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1.0,
+      "stamina_cost": 0,
+      "hunger_restore": 15,
+      "hp_restore": 22,
+      "buff_id": "endurance",
+      "buff_duration": 120
+    }
+  },
+  {
+    "id": "broth",
+    "name": "霜鳟鱼汤",
+    "category": "consumable",
+    "base_price": 65,
+    "max_stack": 99,
+    "tags": [
+      "food",
+      "crafted"
+    ],
+    "sprite_path": "res://assets/sprites/items/broth.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1.0,
+      "stamina_cost": 0,
+      "hunger_restore": 48,
+      "hp_restore": 35,
+      "buff_id": "warmth",
+      "buff_duration": 120
+    }
+  },
+  {
+    "id": "tea_brew",
+    "name": "松火热茶",
+    "category": "consumable",
+    "base_price": 35,
+    "max_stack": 99,
+    "tags": [
+      "food",
+      "crafted"
+    ],
+    "sprite_path": "res://assets/sprites/items/tea_brew.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1.0,
+      "stamina_cost": 0,
+      "hunger_restore": 18,
+      "hp_restore": 7,
+      "buff_id": "warmth",
+      "buff_duration": 120
+    }
+  },
+  {
+    "id": "spore_antidote",
+    "name": "醒菌解毒剂",
+    "category": "consumable",
+    "base_price": 17,
+    "max_stack": 99,
+    "tags": [
+      "food",
+      "crafted"
+    ],
+    "sprite_path": "res://assets/sprites/items/spore_antidote.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1.0,
+      "stamina_cost": 0,
+      "hunger_restore": 0,
+      "hp_restore": 25,
+      "buff_id": "antidote",
+      "buff_duration": 120
+    }
+  },
+  {
+    "id": "astral_pie",
+    "name": "星莓馅饼",
+    "category": "consumable",
+    "base_price": 79,
+    "max_stack": 99,
+    "tags": [
+      "food",
+      "crafted"
+    ],
+    "sprite_path": "res://assets/sprites/items/astral_pie.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1.0,
+      "stamina_cost": 0,
+      "hunger_restore": 62,
+      "hp_restore": 45,
+      "buff_id": "vitality",
+      "buff_duration": 120
+    }
+  },
+  {
+    "id": "key_meadow",
+    "name": "幽暗菌林通行印",
+    "category": "material",
+    "base_price": 0,
+    "max_stack": 99,
+    "tags": [
+      "key",
+      "bound"
+    ],
+    "sprite_path": "res://assets/sprites/items/key_meadow.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1.0,
+      "stamina_cost": 0,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0
+    }
+  },
+  {
+    "id": "key_fungal",
+    "name": "沉没遗迹通行印",
+    "category": "material",
+    "base_price": 0,
+    "max_stack": 99,
+    "tags": [
+      "key",
+      "bound"
+    ],
+    "sprite_path": "res://assets/sprites/items/key_fungal.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1.0,
+      "stamina_cost": 0,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0
+    }
+  },
+  {
+    "id": "key_ruins",
+    "name": "焦热矿脉通行印",
+    "category": "material",
+    "base_price": 0,
+    "max_stack": 99,
+    "tags": [
+      "key",
+      "bound"
+    ],
+    "sprite_path": "res://assets/sprites/items/key_ruins.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1.0,
+      "stamina_cost": 0,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0
+    }
+  },
+  {
+    "id": "key_volcanic",
+    "name": "凛冬雪原通行印",
+    "category": "material",
+    "base_price": 0,
+    "max_stack": 99,
+    "tags": [
+      "key",
+      "bound"
+    ],
+    "sprite_path": "res://assets/sprites/items/key_volcanic.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1.0,
+      "stamina_cost": 0,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0
+    }
+  },
+  {
+    "id": "key_winter",
+    "name": "虚空裂隙通行印",
+    "category": "material",
+    "base_price": 0,
+    "max_stack": 99,
+    "tags": [
+      "key",
+      "bound"
+    ],
+    "sprite_path": "res://assets/sprites/items/key_winter.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1.0,
+      "stamina_cost": 0,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0
+    }
+  },
+  {
+    "id": "key_void",
+    "name": "星港核心",
+    "category": "material",
+    "base_price": 0,
+    "max_stack": 99,
+    "tags": [
+      "key",
+      "bound"
+    ],
+    "sprite_path": "res://assets/sprites/items/key_void.png",
+    "stats": {
+      "damage": 0,
+      "attack_speed": 1.0,
+      "stamina_cost": 0,
+      "hunger_restore": 0,
+      "hp_restore": 0,
+      "buff_id": "",
+      "buff_duration": 0
+    }
+  }
+]

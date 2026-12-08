@@ -1,0 +1,170 @@
+[
+  {
+    "id": "meadow",
+    "name": "微风草甸",
+    "tier": 1,
+    "tile_palette": [
+      "#588443",
+      "#77a54d",
+      "#b5bb76"
+    ],
+    "ambient_hazard": "none",
+    "ore_weights": {
+      "copper": 8,
+      "stone": 6,
+      "coal": 2
+    },
+    "enemy_pool": [
+      "slime",
+      "boar",
+      "hare",
+      "wasp",
+      "meadow_elite"
+    ],
+    "boss_id": "boss_meadow",
+    "unlock_key_item": null,
+    "width": 52,
+    "height": 42,
+    "feature": "glades"
+  },
+  {
+    "id": "fungal",
+    "name": "幽暗菌林",
+    "tier": 1,
+    "tile_palette": [
+      "#302d51",
+      "#51416e",
+      "#977398"
+    ],
+    "ambient_hazard": "poison",
+    "ore_weights": {
+      "tin": 8,
+      "stone": 6,
+      "coal": 2
+    },
+    "enemy_pool": [
+      "spore",
+      "mush",
+      "bat",
+      "crawler",
+      "fungal_elite"
+    ],
+    "boss_id": "boss_fungal",
+    "unlock_key_item": "key_meadow",
+    "width": 56,
+    "height": 44,
+    "feature": "spore_lanes"
+  },
+  {
+    "id": "ruins",
+    "name": "沉没遗迹",
+    "tier": 2,
+    "tile_palette": [
+      "#356c6d",
+      "#568b80",
+      "#9bad87"
+    ],
+    "ambient_hazard": "none",
+    "ore_weights": {
+      "iron": 8,
+      "stone": 6,
+      "coal": 2
+    },
+    "enemy_pool": [
+      "crab",
+      "eel",
+      "shade",
+      "coral",
+      "ruins_elite"
+    ],
+    "boss_id": "boss_ruins",
+    "unlock_key_item": "key_fungal",
+    "width": 60,
+    "height": 46,
+    "feature": "canals"
+  },
+  {
+    "id": "volcanic",
+    "name": "焦热矿脉",
+    "tier": 3,
+    "tile_palette": [
+      "#6a3732",
+      "#8f4840",
+      "#c67850"
+    ],
+    "ambient_hazard": "heat",
+    "ore_weights": {
+      "obsidian": 8,
+      "stone": 6,
+      "coal": 2
+    },
+    "enemy_pool": [
+      "sparker",
+      "golem",
+      "ram",
+      "salamander",
+      "volcanic_elite"
+    ],
+    "boss_id": "boss_volcanic",
+    "unlock_key_item": "key_ruins",
+    "width": 64,
+    "height": 48,
+    "feature": "lava_pockets"
+  },
+  {
+    "id": "winter",
+    "name": "凛冬雪原",
+    "tier": 3,
+    "tile_palette": [
+      "#688e9c",
+      "#abcdd1",
+      "#d5e4dc"
+    ],
+    "ambient_hazard": "cold",
+    "ore_weights": {
+      "silver": 8,
+      "stone": 6,
+      "coal": 2
+    },
+    "enemy_pool": [
+      "wolf",
+      "owl",
+      "mammoth",
+      "iceworm",
+      "winter_elite"
+    ],
+    "boss_id": "boss_winter",
+    "unlock_key_item": "key_volcanic",
+    "width": 68,
+    "height": 50,
+    "feature": "drifts"
+  },
+  {
+    "id": "void",
+    "name": "虚空裂隙",
+    "tier": 4,
+    "tile_palette": [
+      "#2d2547",
+      "#584376",
+      "#a485c3"
+    ],
+    "ambient_hazard": "none",
+    "ore_weights": {
+      "starstone": 8,
+      "stone": 6,
+      "coal": 2
+    },
+    "enemy_pool": [
+      "seeker",
+      "mote",
+      "oracle",
+      "shell",
+      "void_elite"
+    ],
+    "boss_id": "boss_void",
+    "unlock_key_item": "key_winter",
+    "width": 72,
+    "height": 52,
+    "feature": "islets"
+  }
+]

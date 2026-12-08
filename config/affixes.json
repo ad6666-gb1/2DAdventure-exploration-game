@@ -1,0 +1,146 @@
+[
+  {
+    "id": "steady",
+    "name": "沉着",
+    "target_type": "clerk",
+    "stat_modifiers": {
+      "persuasion": 0.14
+    }
+  },
+  {
+    "id": "swift",
+    "name": "手脚麻利",
+    "target_type": "clerk",
+    "stat_modifiers": {
+      "efficiency": 0.2
+    }
+  },
+  {
+    "id": "friendly",
+    "name": "熟络",
+    "target_type": "clerk",
+    "stat_modifiers": {
+      "attraction": 0.16
+    }
+  },
+  {
+    "id": "frugal",
+    "name": "节俭",
+    "target_type": "clerk",
+    "stat_modifiers": {
+      "wage": -0.18
+    }
+  },
+  {
+    "id": "learned",
+    "name": "见多识广",
+    "target_type": "clerk",
+    "stat_modifiers": {
+      "persuasion": 0.22
+    }
+  },
+  {
+    "id": "tidy",
+    "name": "爱整洁",
+    "target_type": "clerk",
+    "stat_modifiers": {
+      "efficiency": 0.26
+    }
+  },
+  {
+    "id": "weapon_0",
+    "name": "锋利",
+    "target_type": "weapon",
+    "stat_modifiers": {
+      "damage": 0.12
+    }
+  },
+  {
+    "id": "weapon_1",
+    "name": "迅捷",
+    "target_type": "weapon",
+    "stat_modifiers": {
+      "speed": 0.13
+    }
+  },
+  {
+    "id": "weapon_2",
+    "name": "轻握",
+    "target_type": "weapon",
+    "stat_modifiers": {
+      "cost": -0.16
+    }
+  },
+  {
+    "id": "weapon_3",
+    "name": "会心",
+    "target_type": "weapon",
+    "stat_modifiers": {
+      "crit": 0.11
+    }
+  },
+  {
+    "id": "armor_0",
+    "name": "扎实",
+    "target_type": "armor",
+    "stat_modifiers": {
+      "armor": 0.15
+    }
+  },
+  {
+    "id": "armor_1",
+    "name": "灵巧",
+    "target_type": "armor",
+    "stat_modifiers": {
+      "move": 0.09
+    }
+  },
+  {
+    "id": "armor_2",
+    "name": "持久",
+    "target_type": "armor",
+    "stat_modifiers": {
+      "stamina": 0.13
+    }
+  },
+  {
+    "id": "armor_3",
+    "name": "御寒",
+    "target_type": "armor",
+    "stat_modifiers": {
+      "resist": 0.2
+    }
+  },
+  {
+    "id": "tool_0",
+    "name": "高效",
+    "target_type": "tool",
+    "stat_modifiers": {
+      "yield": 0.2
+    }
+  },
+  {
+    "id": "tool_1",
+    "name": "轻巧",
+    "target_type": "tool",
+    "stat_modifiers": {
+      "cost": -0.2
+    }
+  },
+  {
+    "id": "tool_2",
+    "name": "精工",
+    "target_type": "tool",
+    "stat_modifiers": {
+      "quality": 0.17
+    }
+  },
+  {
+    "id": "tool_3",
+    "name": "顺手",
+    "target_type": "tool",
+    "stat_modifiers": {
+      "speed": 0.11
+    }
+  }
+]

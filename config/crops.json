@@ -1,0 +1,578 @@
+[
+  {
+    "id": "wheat",
+    "seed_item_id": "seed_wheat",
+    "harvest_item_id": "wheat",
+    "stages": 4,
+    "growth_hours": 6,
+    "water_consume_per_day": 0.82,
+    "preferred_biomes": [
+      "home_island"
+    ],
+    "base_yield_min": 2,
+    "base_yield_max": 4,
+    "mutant_item_id": "mut_wheat",
+    "mutant_chance": 0.018,
+    "preferred_season": "spring",
+    "husbandry": false,
+    "facility": ""
+  },
+  {
+    "id": "carrot",
+    "seed_item_id": "seed_carrot",
+    "harvest_item_id": "carrot",
+    "stages": 5,
+    "growth_hours": 8,
+    "water_consume_per_day": 0.9299999999999999,
+    "preferred_biomes": [
+      "home_island"
+    ],
+    "base_yield_min": 2,
+    "base_yield_max": 5,
+    "mutant_item_id": "mut_carrot",
+    "mutant_chance": 0.026,
+    "preferred_season": "spring",
+    "husbandry": false,
+    "facility": ""
+  },
+  {
+    "id": "turnip",
+    "seed_item_id": "seed_turnip",
+    "harvest_item_id": "turnip",
+    "stages": 4,
+    "growth_hours": 10,
+    "water_consume_per_day": 1.04,
+    "preferred_biomes": [
+      "home_island"
+    ],
+    "base_yield_min": 2,
+    "base_yield_max": 4,
+    "mutant_item_id": "mut_turnip",
+    "mutant_chance": 0.034,
+    "preferred_season": "spring",
+    "husbandry": false,
+    "facility": ""
+  },
+  {
+    "id": "potato",
+    "seed_item_id": "seed_potato",
+    "harvest_item_id": "potato",
+    "stages": 5,
+    "growth_hours": 12,
+    "water_consume_per_day": 1.15,
+    "preferred_biomes": [
+      "home_island"
+    ],
+    "base_yield_min": 2,
+    "base_yield_max": 5,
+    "mutant_item_id": "mut_potato",
+    "mutant_chance": 0.041999999999999996,
+    "preferred_season": "spring",
+    "husbandry": false,
+    "facility": ""
+  },
+  {
+    "id": "lettuce",
+    "seed_item_id": "seed_lettuce",
+    "harvest_item_id": "lettuce",
+    "stages": 4,
+    "growth_hours": 14,
+    "water_consume_per_day": 1.26,
+    "preferred_biomes": [
+      "home_island"
+    ],
+    "base_yield_min": 2,
+    "base_yield_max": 4,
+    "mutant_item_id": "mut_lettuce",
+    "mutant_chance": 0.05,
+    "preferred_season": "spring",
+    "husbandry": false,
+    "facility": ""
+  },
+  {
+    "id": "cabbage",
+    "seed_item_id": "seed_cabbage",
+    "harvest_item_id": "cabbage",
+    "stages": 5,
+    "growth_hours": 16,
+    "water_consume_per_day": 1.37,
+    "preferred_biomes": [
+      "home_island"
+    ],
+    "base_yield_min": 2,
+    "base_yield_max": 5,
+    "mutant_item_id": "mut_cabbage",
+    "mutant_chance": 0.057999999999999996,
+    "preferred_season": "spring",
+    "husbandry": false,
+    "facility": ""
+  },
+  {
+    "id": "corn",
+    "seed_item_id": "seed_corn",
+    "harvest_item_id": "corn",
+    "stages": 4,
+    "growth_hours": 18,
+    "water_consume_per_day": 0.82,
+    "preferred_biomes": [
+      "home_island"
+    ],
+    "base_yield_min": 2,
+    "base_yield_max": 4,
+    "mutant_item_id": "mut_corn",
+    "mutant_chance": 0.018,
+    "preferred_season": "summer",
+    "husbandry": false,
+    "facility": ""
+  },
+  {
+    "id": "onion",
+    "seed_item_id": "seed_onion",
+    "harvest_item_id": "onion",
+    "stages": 5,
+    "growth_hours": 7,
+    "water_consume_per_day": 0.9299999999999999,
+    "preferred_biomes": [
+      "home_island"
+    ],
+    "base_yield_min": 2,
+    "base_yield_max": 5,
+    "mutant_item_id": "mut_onion",
+    "mutant_chance": 0.026,
+    "preferred_season": "summer",
+    "husbandry": false,
+    "facility": ""
+  },
+  {
+    "id": "tomato",
+    "seed_item_id": "seed_tomato",
+    "harvest_item_id": "tomato",
+    "stages": 4,
+    "growth_hours": 9,
+    "water_consume_per_day": 1.04,
+    "preferred_biomes": [
+      "home_island"
+    ],
+    "base_yield_min": 2,
+    "base_yield_max": 4,
+    "mutant_item_id": "mut_tomato",
+    "mutant_chance": 0.034,
+    "preferred_season": "summer",
+    "husbandry": false,
+    "facility": ""
+  },
+  {
+    "id": "bean",
+    "seed_item_id": "seed_bean",
+    "harvest_item_id": "bean",
+    "stages": 5,
+    "growth_hours": 11,
+    "water_consume_per_day": 1.15,
+    "preferred_biomes": [
+      "home_island"
+    ],
+    "base_yield_min": 2,
+    "base_yield_max": 5,
+    "mutant_item_id": "mut_bean",
+    "mutant_chance": 0.041999999999999996,
+    "preferred_season": "summer",
+    "husbandry": false,
+    "facility": ""
+  },
+  {
+    "id": "beet",
+    "seed_item_id": "seed_beet",
+    "harvest_item_id": "beet",
+    "stages": 4,
+    "growth_hours": 13,
+    "water_consume_per_day": 1.26,
+    "preferred_biomes": [
+      "home_island"
+    ],
+    "base_yield_min": 2,
+    "base_yield_max": 4,
+    "mutant_item_id": "mut_beet",
+    "mutant_chance": 0.05,
+    "preferred_season": "summer",
+    "husbandry": false,
+    "facility": ""
+  },
+  {
+    "id": "pumpkin",
+    "seed_item_id": "seed_pumpkin",
+    "harvest_item_id": "pumpkin",
+    "stages": 5,
+    "growth_hours": 15,
+    "water_consume_per_day": 1.37,
+    "preferred_biomes": [
+      "home_island"
+    ],
+    "base_yield_min": 2,
+    "base_yield_max": 5,
+    "mutant_item_id": "mut_pumpkin",
+    "mutant_chance": 0.057999999999999996,
+    "preferred_season": "summer",
+    "husbandry": false,
+    "facility": ""
+  },
+  {
+    "id": "flax",
+    "seed_item_id": "seed_flax",
+    "harvest_item_id": "flax",
+    "stages": 4,
+    "growth_hours": 17,
+    "water_consume_per_day": 0.82,
+    "preferred_biomes": [
+      "home_island"
+    ],
+    "base_yield_min": 2,
+    "base_yield_max": 4,
+    "mutant_item_id": "mut_flax",
+    "mutant_chance": 0.018,
+    "preferred_season": "summer",
+    "husbandry": false,
+    "facility": ""
+  },
+  {
+    "id": "cotton",
+    "seed_item_id": "seed_cotton",
+    "harvest_item_id": "cotton",
+    "stages": 5,
+    "growth_hours": 19,
+    "water_consume_per_day": 0.9299999999999999,
+    "preferred_biomes": [
+      "home_island"
+    ],
+    "base_yield_min": 2,
+    "base_yield_max": 5,
+    "mutant_item_id": "mut_cotton",
+    "mutant_chance": 0.026,
+    "preferred_season": "summer",
+    "husbandry": false,
+    "facility": ""
+  },
+  {
+    "id": "hop",
+    "seed_item_id": "seed_hop",
+    "harvest_item_id": "hop",
+    "stages": 4,
+    "growth_hours": 8,
+    "water_consume_per_day": 1.04,
+    "preferred_biomes": [
+      "home_island"
+    ],
+    "base_yield_min": 2,
+    "base_yield_max": 4,
+    "mutant_item_id": "mut_hop",
+    "mutant_chance": 0.034,
+    "preferred_season": "summer",
+    "husbandry": false,
+    "facility": ""
+  },
+  {
+    "id": "tea",
+    "seed_item_id": "seed_tea",
+    "harvest_item_id": "tea",
+    "stages": 5,
+    "growth_hours": 10,
+    "water_consume_per_day": 1.15,
+    "preferred_biomes": [
+      "home_island"
+    ],
+    "base_yield_min": 2,
+    "base_yield_max": 5,
+    "mutant_item_id": "mut_tea",
+    "mutant_chance": 0.041999999999999996,
+    "preferred_season": "summer",
+    "husbandry": false,
+    "facility": ""
+  },
+  {
+    "id": "dye",
+    "seed_item_id": "seed_dye",
+    "harvest_item_id": "dye",
+    "stages": 4,
+    "growth_hours": 12,
+    "water_consume_per_day": 1.26,
+    "preferred_biomes": [
+      "home_island"
+    ],
+    "base_yield_min": 2,
+    "base_yield_max": 4,
+    "mutant_item_id": "mut_dye",
+    "mutant_chance": 0.05,
+    "preferred_season": "autumn",
+    "husbandry": false,
+    "facility": ""
+  },
+  {
+    "id": "mint",
+    "seed_item_id": "seed_mint",
+    "harvest_item_id": "mint",
+    "stages": 5,
+    "growth_hours": 14,
+    "water_consume_per_day": 1.37,
+    "preferred_biomes": [
+      "home_island"
+    ],
+    "base_yield_min": 2,
+    "base_yield_max": 5,
+    "mutant_item_id": "mut_mint",
+    "mutant_chance": 0.057999999999999996,
+    "preferred_season": "autumn",
+    "husbandry": false,
+    "facility": ""
+  },
+  {
+    "id": "sage",
+    "seed_item_id": "seed_sage",
+    "harvest_item_id": "sage",
+    "stages": 4,
+    "growth_hours": 16,
+    "water_consume_per_day": 0.82,
+    "preferred_biomes": [
+      "home_island"
+    ],
+    "base_yield_min": 2,
+    "base_yield_max": 4,
+    "mutant_item_id": "mut_sage",
+    "mutant_chance": 0.018,
+    "preferred_season": "autumn",
+    "husbandry": false,
+    "facility": ""
+  },
+  {
+    "id": "ginger",
+    "seed_item_id": "seed_ginger",
+    "harvest_item_id": "ginger",
+    "stages": 5,
+    "growth_hours": 18,
+    "water_consume_per_day": 0.9299999999999999,
+    "preferred_biomes": [
+      "home_island"
+    ],
+    "base_yield_min": 2,
+    "base_yield_max": 5,
+    "mutant_item_id": "mut_ginger",
+    "mutant_chance": 0.026,
+    "preferred_season": "autumn",
+    "husbandry": false,
+    "facility": ""
+  },
+  {
+    "id": "nightcap",
+    "seed_item_id": "seed_nightcap",
+    "harvest_item_id": "nightcap",
+    "stages": 4,
+    "growth_hours": 20,
+    "water_consume_per_day": 1.04,
+    "preferred_biomes": [
+      "fungal"
+    ],
+    "base_yield_min": 2,
+    "base_yield_max": 4,
+    "mutant_item_id": "mut_nightcap",
+    "mutant_chance": 0.034,
+    "preferred_season": "autumn",
+    "husbandry": false,
+    "facility": ""
+  },
+  {
+    "id": "kelp",
+    "seed_item_id": "seed_kelp",
+    "harvest_item_id": "kelp",
+    "stages": 5,
+    "growth_hours": 9,
+    "water_consume_per_day": 1.15,
+    "preferred_biomes": [
+      "ruins"
+    ],
+    "base_yield_min": 2,
+    "base_yield_max": 5,
+    "mutant_item_id": "mut_kelp",
+    "mutant_chance": 0.041999999999999996,
+    "preferred_season": "autumn",
+    "husbandry": false,
+    "facility": ""
+  },
+  {
+    "id": "emberroot",
+    "seed_item_id": "seed_emberroot",
+    "harvest_item_id": "emberroot",
+    "stages": 4,
+    "growth_hours": 11,
+    "water_consume_per_day": 1.26,
+    "preferred_biomes": [
+      "volcanic"
+    ],
+    "base_yield_min": 2,
+    "base_yield_max": 4,
+    "mutant_item_id": "mut_emberroot",
+    "mutant_chance": 0.05,
+    "preferred_season": "autumn",
+    "husbandry": false,
+    "facility": ""
+  },
+  {
+    "id": "frostbell",
+    "seed_item_id": "seed_frostbell",
+    "harvest_item_id": "frostbell",
+    "stages": 5,
+    "growth_hours": 13,
+    "water_consume_per_day": 1.37,
+    "preferred_biomes": [
+      "winter"
+    ],
+    "base_yield_min": 2,
+    "base_yield_max": 5,
+    "mutant_item_id": "mut_frostbell",
+    "mutant_chance": 0.057999999999999996,
+    "preferred_season": "winter",
+    "husbandry": false,
+    "facility": ""
+  },
+  {
+    "id": "starvine",
+    "seed_item_id": "seed_starvine",
+    "harvest_item_id": "starvine",
+    "stages": 4,
+    "growth_hours": 15,
+    "water_consume_per_day": 0.82,
+    "preferred_biomes": [
+      "void"
+    ],
+    "base_yield_min": 2,
+    "base_yield_max": 4,
+    "mutant_item_id": "mut_starvine",
+    "mutant_chance": 0.018,
+    "preferred_season": "winter",
+    "husbandry": false,
+    "facility": ""
+  },
+  {
+    "id": "moonberry",
+    "seed_item_id": "seed_moonberry",
+    "harvest_item_id": "moonberry",
+    "stages": 5,
+    "growth_hours": 17,
+    "water_consume_per_day": 0.9299999999999999,
+    "preferred_biomes": [
+      "home_island"
+    ],
+    "base_yield_min": 2,
+    "base_yield_max": 5,
+    "mutant_item_id": "mut_moonberry",
+    "mutant_chance": 0.026,
+    "preferred_season": "winter",
+    "husbandry": false,
+    "facility": ""
+  },
+  {
+    "id": "honey",
+    "seed_item_id": "stock_honey",
+    "harvest_item_id": "honey",
+    "stages": 4,
+    "growth_hours": 19,
+    "water_consume_per_day": 1.04,
+    "preferred_biomes": [
+      "home_island"
+    ],
+    "base_yield_min": 1,
+    "base_yield_max": 3,
+    "mutant_item_id": "mut_honey",
+    "mutant_chance": 0.034,
+    "preferred_season": "all",
+    "husbandry": true,
+    "facility": "apiary"
+  },
+  {
+    "id": "egg",
+    "seed_item_id": "stock_egg",
+    "harvest_item_id": "egg",
+    "stages": 5,
+    "growth_hours": 21,
+    "water_consume_per_day": 1.15,
+    "preferred_biomes": [
+      "home_island"
+    ],
+    "base_yield_min": 1,
+    "base_yield_max": 3,
+    "mutant_item_id": "mut_egg",
+    "mutant_chance": 0.041999999999999996,
+    "preferred_season": "all",
+    "husbandry": true,
+    "facility": "animal_pen"
+  },
+  {
+    "id": "milk",
+    "seed_item_id": "stock_milk",
+    "harvest_item_id": "milk",
+    "stages": 4,
+    "growth_hours": 10,
+    "water_consume_per_day": 1.26,
+    "preferred_biomes": [
+      "home_island"
+    ],
+    "base_yield_min": 1,
+    "base_yield_max": 3,
+    "mutant_item_id": "mut_milk",
+    "mutant_chance": 0.05,
+    "preferred_season": "all",
+    "husbandry": true,
+    "facility": "animal_pen"
+  },
+  {
+    "id": "trout",
+    "seed_item_id": "stock_trout",
+    "harvest_item_id": "trout",
+    "stages": 5,
+    "growth_hours": 12,
+    "water_consume_per_day": 1.37,
+    "preferred_biomes": [
+      "home_island"
+    ],
+    "base_yield_min": 1,
+    "base_yield_max": 3,
+    "mutant_item_id": "mut_trout",
+    "mutant_chance": 0.057999999999999996,
+    "preferred_season": "all",
+    "husbandry": true,
+    "facility": "fish_pond"
+  },
+  {
+    "id": "silk",
+    "seed_item_id": "stock_silk",
+    "harvest_item_id": "silk",
+    "stages": 4,
+    "growth_hours": 14,
+    "water_consume_per_day": 0.82,
+    "preferred_biomes": [
+      "home_island"
+    ],
+    "base_yield_min": 1,
+    "base_yield_max": 3,
+    "mutant_item_id": "mut_silk",
+    "mutant_chance": 0.018,
+    "preferred_season": "all",
+    "husbandry": true,
+    "facility": "silkworm_box"
+  },
+  {
+    "id": "wool",
+    "seed_item_id": "stock_wool",
+    "harvest_item_id": "wool",
+    "stages": 5,
+    "growth_hours": 16,
+    "water_consume_per_day": 0.9299999999999999,
+    "preferred_biomes": [
+      "home_island"
+    ],
+    "base_yield_min": 1,
+    "base_yield_max": 3,
+    "mutant_item_id": "mut_wool",
+    "mutant_chance": 0.026,
+    "preferred_season": "all",
+    "husbandry": true,
+    "facility": "animal_pen"
+  }
+]

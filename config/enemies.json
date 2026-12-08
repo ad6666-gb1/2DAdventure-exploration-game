@@ -1,0 +1,1430 @@
+[
+  {
+    "id": "slime",
+    "name": "草露团",
+    "is_boss": false,
+    "is_raider": false,
+    "max_hp": 32,
+    "move_speed": 62,
+    "attack_damage": 7,
+    "aggro_range": 216,
+    "attack_range": 37,
+    "phases": [],
+    "loot_table": [
+      {
+        "item_id": "gel",
+        "min": 1,
+        "max": 3,
+        "chance": 0.88,
+        "quality_bonus": 0
+      },
+      {
+        "item_id": "copper",
+        "min": 1,
+        "max": 2,
+        "chance": 0.38,
+        "quality_bonus": 0.0
+      }
+    ],
+    "behavior": "grazer",
+    "tier": 1,
+    "sprite_path": "res://assets/sprites/enemies/slime.png"
+  },
+  {
+    "id": "boar",
+    "name": "锯牙野猪",
+    "is_boss": false,
+    "is_raider": false,
+    "max_hp": 44,
+    "move_speed": 75,
+    "attack_damage": 9,
+    "aggro_range": 216,
+    "attack_range": 37,
+    "phases": [],
+    "loot_table": [
+      {
+        "item_id": "game_meat",
+        "min": 1,
+        "max": 3,
+        "chance": 1.0,
+        "quality_bonus": 0
+      },
+      {
+        "item_id": "hide",
+        "min": 1,
+        "max": 3,
+        "chance": 0.88,
+        "quality_bonus": 0
+      },
+      {
+        "item_id": "copper",
+        "min": 1,
+        "max": 2,
+        "chance": 0.38,
+        "quality_bonus": 0.0
+      }
+    ],
+    "behavior": "charge",
+    "tier": 1,
+    "sprite_path": "res://assets/sprites/enemies/boar.png"
+  },
+  {
+    "id": "hare",
+    "name": "尖耳草兔",
+    "is_boss": false,
+    "is_raider": false,
+    "max_hp": 56,
+    "move_speed": 88,
+    "attack_damage": 11,
+    "aggro_range": 216,
+    "attack_range": 37,
+    "phases": [],
+    "loot_table": [
+      {
+        "item_id": "game_meat",
+        "min": 1,
+        "max": 2,
+        "chance": 1.0,
+        "quality_bonus": 0
+      },
+      {
+        "item_id": "bone",
+        "min": 1,
+        "max": 3,
+        "chance": 0.88,
+        "quality_bonus": 0
+      },
+      {
+        "item_id": "copper",
+        "min": 1,
+        "max": 2,
+        "chance": 0.38,
+        "quality_bonus": 0.0
+      }
+    ],
+    "behavior": "skittish",
+    "tier": 1,
+    "sprite_path": "res://assets/sprites/enemies/hare.png"
+  },
+  {
+    "id": "wasp",
+    "name": "黄蜂信使",
+    "is_boss": false,
+    "is_raider": false,
+    "max_hp": 68,
+    "move_speed": 101,
+    "attack_damage": 13,
+    "aggro_range": 216,
+    "attack_range": 37,
+    "phases": [],
+    "loot_table": [
+      {
+        "item_id": "glow",
+        "min": 1,
+        "max": 3,
+        "chance": 0.88,
+        "quality_bonus": 0
+      },
+      {
+        "item_id": "copper",
+        "min": 1,
+        "max": 2,
+        "chance": 0.38,
+        "quality_bonus": 0.0
+      }
+    ],
+    "behavior": "swarm",
+    "tier": 1,
+    "sprite_path": "res://assets/sprites/enemies/wasp.png"
+  },
+  {
+    "id": "meadow_elite",
+    "name": "金角猎手",
+    "is_boss": false,
+    "is_raider": false,
+    "max_hp": 95,
+    "move_speed": 76,
+    "attack_damage": 14,
+    "aggro_range": 216,
+    "attack_range": 37,
+    "phases": [],
+    "loot_table": [
+      {
+        "item_id": "dust",
+        "min": 1,
+        "max": 3,
+        "chance": 1,
+        "quality_bonus": 0.3
+      },
+      {
+        "item_id": "copper",
+        "min": 2,
+        "max": 5,
+        "chance": 0.8,
+        "quality_bonus": 0.3
+      }
+    ],
+    "behavior": "charge",
+    "tier": 1,
+    "sprite_path": "res://assets/sprites/enemies/meadow_elite.png"
+  },
+  {
+    "id": "boss_meadow",
+    "name": "古角鹿王",
+    "is_boss": true,
+    "is_raider": false,
+    "max_hp": 280,
+    "move_speed": 60,
+    "attack_damage": 18,
+    "aggro_range": 216,
+    "attack_range": 37,
+    "phases": [
+      {
+        "threshold": 1,
+        "skill_id": "charge",
+        "windup": 0.92,
+        "radius": 60,
+        "damage_mult": 1.0
+      },
+      {
+        "threshold": 0.66,
+        "skill_id": "stomp",
+        "windup": 0.8,
+        "radius": 90,
+        "damage_mult": 1.33
+      },
+      {
+        "threshold": 0.33,
+        "skill_id": "stampede",
+        "windup": 0.68,
+        "radius": 120,
+        "damage_mult": 1.66
+      }
+    ],
+    "loot_table": [
+      {
+        "item_id": "key_meadow",
+        "min": 1,
+        "max": 1,
+        "chance": 1,
+        "quality_bonus": 1
+      },
+      {
+        "item_id": "copper",
+        "min": 5,
+        "max": 10,
+        "chance": 1,
+        "quality_bonus": 0.7
+      },
+      {
+        "item_id": "dust",
+        "min": 3,
+        "max": 7,
+        "chance": 1,
+        "quality_bonus": 1
+      }
+    ],
+    "behavior": "boss",
+    "tier": 1,
+    "sprite_path": "res://assets/sprites/enemies/boss_meadow.png"
+  },
+  {
+    "id": "spore",
+    "name": "孢囊虫",
+    "is_boss": false,
+    "is_raider": false,
+    "max_hp": 49,
+    "move_speed": 65,
+    "attack_damage": 10,
+    "aggro_range": 216,
+    "attack_range": 135,
+    "phases": [],
+    "loot_table": [
+      {
+        "item_id": "gel",
+        "min": 1,
+        "max": 3,
+        "chance": 0.88,
+        "quality_bonus": 0
+      },
+      {
+        "item_id": "tin",
+        "min": 1,
+        "max": 2,
+        "chance": 0.38,
+        "quality_bonus": 0.08
+      }
+    ],
+    "behavior": "ranged",
+    "tier": 1,
+    "sprite_path": "res://assets/sprites/enemies/spore.png"
+  },
+  {
+    "id": "mush",
+    "name": "蘑斗士",
+    "is_boss": false,
+    "is_raider": false,
+    "max_hp": 61,
+    "move_speed": 78,
+    "attack_damage": 12,
+    "aggro_range": 216,
+    "attack_range": 37,
+    "phases": [],
+    "loot_table": [
+      {
+        "item_id": "hide",
+        "min": 1,
+        "max": 3,
+        "chance": 0.88,
+        "quality_bonus": 0
+      },
+      {
+        "item_id": "tin",
+        "min": 1,
+        "max": 2,
+        "chance": 0.38,
+        "quality_bonus": 0.08
+      }
+    ],
+    "behavior": "grazer",
+    "tier": 1,
+    "sprite_path": "res://assets/sprites/enemies/mush.png"
+  },
+  {
+    "id": "bat",
+    "name": "匙鼻蝠",
+    "is_boss": false,
+    "is_raider": false,
+    "max_hp": 73,
+    "move_speed": 91,
+    "attack_damage": 14,
+    "aggro_range": 216,
+    "attack_range": 37,
+    "phases": [],
+    "loot_table": [
+      {
+        "item_id": "bone",
+        "min": 1,
+        "max": 3,
+        "chance": 0.88,
+        "quality_bonus": 0
+      },
+      {
+        "item_id": "tin",
+        "min": 1,
+        "max": 2,
+        "chance": 0.38,
+        "quality_bonus": 0.08
+      }
+    ],
+    "behavior": "swarm",
+    "tier": 1,
+    "sprite_path": "res://assets/sprites/enemies/bat.png"
+  },
+  {
+    "id": "crawler",
+    "name": "盲壳爬虫",
+    "is_boss": false,
+    "is_raider": false,
+    "max_hp": 85,
+    "move_speed": 104,
+    "attack_damage": 16,
+    "aggro_range": 216,
+    "attack_range": 37,
+    "phases": [],
+    "loot_table": [
+      {
+        "item_id": "glow",
+        "min": 1,
+        "max": 3,
+        "chance": 0.88,
+        "quality_bonus": 0
+      },
+      {
+        "item_id": "tin",
+        "min": 1,
+        "max": 2,
+        "chance": 0.38,
+        "quality_bonus": 0.08
+      }
+    ],
+    "behavior": "ambush",
+    "tier": 1,
+    "sprite_path": "res://assets/sprites/enemies/crawler.png"
+  },
+  {
+    "id": "fungal_elite",
+    "name": "菌帽领主",
+    "is_boss": false,
+    "is_raider": false,
+    "max_hp": 124,
+    "move_speed": 81,
+    "attack_damage": 20,
+    "aggro_range": 216,
+    "attack_range": 135,
+    "phases": [],
+    "loot_table": [
+      {
+        "item_id": "dust",
+        "min": 1,
+        "max": 3,
+        "chance": 1,
+        "quality_bonus": 0.3
+      },
+      {
+        "item_id": "tin",
+        "min": 2,
+        "max": 5,
+        "chance": 0.8,
+        "quality_bonus": 0.3
+      }
+    ],
+    "behavior": "ranged",
+    "tier": 1,
+    "sprite_path": "res://assets/sprites/enemies/fungal_elite.png"
+  },
+  {
+    "id": "boss_fungal",
+    "name": "孢子母巢",
+    "is_boss": true,
+    "is_raider": false,
+    "max_hp": 425,
+    "move_speed": 67,
+    "attack_damage": 24,
+    "aggro_range": 216,
+    "attack_range": 37,
+    "phases": [
+      {
+        "threshold": 1,
+        "skill_id": "poison",
+        "windup": 0.92,
+        "radius": 67,
+        "damage_mult": 1.0
+      },
+      {
+        "threshold": 0.66,
+        "skill_id": "brood",
+        "windup": 0.8,
+        "radius": 97,
+        "damage_mult": 1.33
+      },
+      {
+        "threshold": 0.33,
+        "skill_id": "spore_ring",
+        "windup": 0.68,
+        "radius": 127,
+        "damage_mult": 1.66
+      }
+    ],
+    "loot_table": [
+      {
+        "item_id": "key_fungal",
+        "min": 1,
+        "max": 1,
+        "chance": 1,
+        "quality_bonus": 1
+      },
+      {
+        "item_id": "tin",
+        "min": 6,
+        "max": 11,
+        "chance": 1,
+        "quality_bonus": 0.7
+      },
+      {
+        "item_id": "dust",
+        "min": 3,
+        "max": 7,
+        "chance": 1,
+        "quality_bonus": 1
+      }
+    ],
+    "behavior": "boss",
+    "tier": 1,
+    "sprite_path": "res://assets/sprites/enemies/boss_fungal.png"
+  },
+  {
+    "id": "crab",
+    "name": "锁潮蟹",
+    "is_boss": false,
+    "is_raider": false,
+    "max_hp": 66,
+    "move_speed": 68,
+    "attack_damage": 13,
+    "aggro_range": 232,
+    "attack_range": 40,
+    "phases": [],
+    "loot_table": [
+      {
+        "item_id": "gel",
+        "min": 1,
+        "max": 3,
+        "chance": 0.88,
+        "quality_bonus": 0
+      },
+      {
+        "item_id": "iron",
+        "min": 1,
+        "max": 2,
+        "chance": 0.38,
+        "quality_bonus": 0.16
+      }
+    ],
+    "behavior": "guard",
+    "tier": 2,
+    "sprite_path": "res://assets/sprites/enemies/crab.png"
+  },
+  {
+    "id": "eel",
+    "name": "蓝纹电鳗",
+    "is_boss": false,
+    "is_raider": false,
+    "max_hp": 78,
+    "move_speed": 81,
+    "attack_damage": 15,
+    "aggro_range": 232,
+    "attack_range": 40,
+    "phases": [],
+    "loot_table": [
+      {
+        "item_id": "hide",
+        "min": 1,
+        "max": 3,
+        "chance": 0.88,
+        "quality_bonus": 0
+      },
+      {
+        "item_id": "iron",
+        "min": 1,
+        "max": 2,
+        "chance": 0.38,
+        "quality_bonus": 0.16
+      }
+    ],
+    "behavior": "charge",
+    "tier": 2,
+    "sprite_path": "res://assets/sprites/enemies/eel.png"
+  },
+  {
+    "id": "shade",
+    "name": "沉灯残影",
+    "is_boss": false,
+    "is_raider": false,
+    "max_hp": 90,
+    "move_speed": 94,
+    "attack_damage": 17,
+    "aggro_range": 232,
+    "attack_range": 135,
+    "phases": [],
+    "loot_table": [
+      {
+        "item_id": "bone",
+        "min": 1,
+        "max": 3,
+        "chance": 0.88,
+        "quality_bonus": 0
+      },
+      {
+        "item_id": "iron",
+        "min": 1,
+        "max": 2,
+        "chance": 0.38,
+        "quality_bonus": 0.16
+      }
+    ],
+    "behavior": "ranged",
+    "tier": 2,
+    "sprite_path": "res://assets/sprites/enemies/shade.png"
+  },
+  {
+    "id": "coral",
+    "name": "珊瑚傀儡",
+    "is_boss": false,
+    "is_raider": false,
+    "max_hp": 102,
+    "move_speed": 107,
+    "attack_damage": 19,
+    "aggro_range": 232,
+    "attack_range": 40,
+    "phases": [],
+    "loot_table": [
+      {
+        "item_id": "glow",
+        "min": 1,
+        "max": 3,
+        "chance": 0.88,
+        "quality_bonus": 0
+      },
+      {
+        "item_id": "iron",
+        "min": 1,
+        "max": 2,
+        "chance": 0.38,
+        "quality_bonus": 0.16
+      }
+    ],
+    "behavior": "guard",
+    "tier": 2,
+    "sprite_path": "res://assets/sprites/enemies/coral.png"
+  },
+  {
+    "id": "ruins_elite",
+    "name": "遗迹武士",
+    "is_boss": false,
+    "is_raider": false,
+    "max_hp": 153,
+    "move_speed": 86,
+    "attack_damage": 26,
+    "aggro_range": 232,
+    "attack_range": 40,
+    "phases": [],
+    "loot_table": [
+      {
+        "item_id": "dust",
+        "min": 1,
+        "max": 3,
+        "chance": 1,
+        "quality_bonus": 0.3
+      },
+      {
+        "item_id": "iron",
+        "min": 2,
+        "max": 5,
+        "chance": 0.8,
+        "quality_bonus": 0.3
+      }
+    ],
+    "behavior": "guard",
+    "tier": 2,
+    "sprite_path": "res://assets/sprites/enemies/ruins_elite.png"
+  },
+  {
+    "id": "boss_ruins",
+    "name": "溺潮守卫",
+    "is_boss": true,
+    "is_raider": false,
+    "max_hp": 570,
+    "move_speed": 74,
+    "attack_damage": 30,
+    "aggro_range": 232,
+    "attack_range": 40,
+    "phases": [
+      {
+        "threshold": 1,
+        "skill_id": "tide",
+        "windup": 0.92,
+        "radius": 74,
+        "damage_mult": 1.0
+      },
+      {
+        "threshold": 0.66,
+        "skill_id": "guard",
+        "windup": 0.8,
+        "radius": 104,
+        "damage_mult": 1.33
+      },
+      {
+        "threshold": 0.33,
+        "skill_id": "ripple",
+        "windup": 0.68,
+        "radius": 134,
+        "damage_mult": 1.66
+      }
+    ],
+    "loot_table": [
+      {
+        "item_id": "key_ruins",
+        "min": 1,
+        "max": 1,
+        "chance": 1,
+        "quality_bonus": 1
+      },
+      {
+        "item_id": "iron",
+        "min": 7,
+        "max": 12,
+        "chance": 1,
+        "quality_bonus": 0.7
+      },
+      {
+        "item_id": "dust",
+        "min": 3,
+        "max": 7,
+        "chance": 1,
+        "quality_bonus": 1
+      }
+    ],
+    "behavior": "boss",
+    "tier": 2,
+    "sprite_path": "res://assets/sprites/enemies/boss_ruins.png"
+  },
+  {
+    "id": "sparker",
+    "name": "滚火灵",
+    "is_boss": false,
+    "is_raider": false,
+    "max_hp": 83,
+    "move_speed": 71,
+    "attack_damage": 16,
+    "aggro_range": 248,
+    "attack_range": 135,
+    "phases": [],
+    "loot_table": [
+      {
+        "item_id": "gel",
+        "min": 1,
+        "max": 3,
+        "chance": 0.88,
+        "quality_bonus": 0
+      },
+      {
+        "item_id": "obsidian",
+        "min": 1,
+        "max": 2,
+        "chance": 0.38,
+        "quality_bonus": 0.24
+      }
+    ],
+    "behavior": "ranged",
+    "tier": 3,
+    "sprite_path": "res://assets/sprites/enemies/sparker.png"
+  },
+  {
+    "id": "golem",
+    "name": "炭心石人",
+    "is_boss": false,
+    "is_raider": false,
+    "max_hp": 95,
+    "move_speed": 84,
+    "attack_damage": 18,
+    "aggro_range": 248,
+    "attack_range": 43,
+    "phases": [],
+    "loot_table": [
+      {
+        "item_id": "hide",
+        "min": 1,
+        "max": 3,
+        "chance": 0.88,
+        "quality_bonus": 0
+      },
+      {
+        "item_id": "obsidian",
+        "min": 1,
+        "max": 2,
+        "chance": 0.38,
+        "quality_bonus": 0.24
+      }
+    ],
+    "behavior": "guard",
+    "tier": 3,
+    "sprite_path": "res://assets/sprites/enemies/golem.png"
+  },
+  {
+    "id": "ram",
+    "name": "红角岩羊",
+    "is_boss": false,
+    "is_raider": false,
+    "max_hp": 107,
+    "move_speed": 97,
+    "attack_damage": 20,
+    "aggro_range": 248,
+    "attack_range": 43,
+    "phases": [],
+    "loot_table": [
+      {
+        "item_id": "bone",
+        "min": 1,
+        "max": 3,
+        "chance": 0.88,
+        "quality_bonus": 0
+      },
+      {
+        "item_id": "obsidian",
+        "min": 1,
+        "max": 2,
+        "chance": 0.38,
+        "quality_bonus": 0.24
+      }
+    ],
+    "behavior": "charge",
+    "tier": 3,
+    "sprite_path": "res://assets/sprites/enemies/ram.png"
+  },
+  {
+    "id": "salamander",
+    "name": "火鳃蜥",
+    "is_boss": false,
+    "is_raider": false,
+    "max_hp": 119,
+    "move_speed": 110,
+    "attack_damage": 22,
+    "aggro_range": 248,
+    "attack_range": 43,
+    "phases": [],
+    "loot_table": [
+      {
+        "item_id": "glow",
+        "min": 1,
+        "max": 3,
+        "chance": 0.88,
+        "quality_bonus": 0
+      },
+      {
+        "item_id": "obsidian",
+        "min": 1,
+        "max": 2,
+        "chance": 0.38,
+        "quality_bonus": 0.24
+      }
+    ],
+    "behavior": "grazer",
+    "tier": 3,
+    "sprite_path": "res://assets/sprites/enemies/salamander.png"
+  },
+  {
+    "id": "volcanic_elite",
+    "name": "赤岩监工",
+    "is_boss": false,
+    "is_raider": false,
+    "max_hp": 182,
+    "move_speed": 91,
+    "attack_damage": 32,
+    "aggro_range": 248,
+    "attack_range": 135,
+    "phases": [],
+    "loot_table": [
+      {
+        "item_id": "dust",
+        "min": 1,
+        "max": 3,
+        "chance": 1,
+        "quality_bonus": 0.3
+      },
+      {
+        "item_id": "obsidian",
+        "min": 2,
+        "max": 5,
+        "chance": 0.8,
+        "quality_bonus": 0.3
+      }
+    ],
+    "behavior": "ranged",
+    "tier": 3,
+    "sprite_path": "res://assets/sprites/enemies/volcanic_elite.png"
+  },
+  {
+    "id": "boss_volcanic",
+    "name": "熔脊巨兽",
+    "is_boss": true,
+    "is_raider": false,
+    "max_hp": 715,
+    "move_speed": 81,
+    "attack_damage": 36,
+    "aggro_range": 248,
+    "attack_range": 43,
+    "phases": [
+      {
+        "threshold": 1,
+        "skill_id": "fireline",
+        "windup": 0.92,
+        "radius": 81,
+        "damage_mult": 1.0
+      },
+      {
+        "threshold": 0.66,
+        "skill_id": "eruption",
+        "windup": 0.8,
+        "radius": 111,
+        "damage_mult": 1.33
+      },
+      {
+        "threshold": 0.33,
+        "skill_id": "inferno",
+        "windup": 0.68,
+        "radius": 141,
+        "damage_mult": 1.66
+      }
+    ],
+    "loot_table": [
+      {
+        "item_id": "key_volcanic",
+        "min": 1,
+        "max": 1,
+        "chance": 1,
+        "quality_bonus": 1
+      },
+      {
+        "item_id": "obsidian",
+        "min": 8,
+        "max": 13,
+        "chance": 1,
+        "quality_bonus": 0.7
+      },
+      {
+        "item_id": "dust",
+        "min": 3,
+        "max": 7,
+        "chance": 1,
+        "quality_bonus": 1
+      }
+    ],
+    "behavior": "boss",
+    "tier": 3,
+    "sprite_path": "res://assets/sprites/enemies/boss_volcanic.png"
+  },
+  {
+    "id": "wolf",
+    "name": "冰纹雪狼",
+    "is_boss": false,
+    "is_raider": false,
+    "max_hp": 100,
+    "move_speed": 74,
+    "attack_damage": 19,
+    "aggro_range": 248,
+    "attack_range": 43,
+    "phases": [],
+    "loot_table": [
+      {
+        "item_id": "gel",
+        "min": 1,
+        "max": 3,
+        "chance": 0.88,
+        "quality_bonus": 0
+      },
+      {
+        "item_id": "silver",
+        "min": 1,
+        "max": 2,
+        "chance": 0.38,
+        "quality_bonus": 0.32
+      }
+    ],
+    "behavior": "swarm",
+    "tier": 3,
+    "sprite_path": "res://assets/sprites/enemies/wolf.png"
+  },
+  {
+    "id": "owl",
+    "name": "雪耳鸮",
+    "is_boss": false,
+    "is_raider": false,
+    "max_hp": 112,
+    "move_speed": 87,
+    "attack_damage": 21,
+    "aggro_range": 248,
+    "attack_range": 43,
+    "phases": [],
+    "loot_table": [
+      {
+        "item_id": "hide",
+        "min": 1,
+        "max": 3,
+        "chance": 0.88,
+        "quality_bonus": 0
+      },
+      {
+        "item_id": "silver",
+        "min": 1,
+        "max": 2,
+        "chance": 0.38,
+        "quality_bonus": 0.32
+      }
+    ],
+    "behavior": "ambush",
+    "tier": 3,
+    "sprite_path": "res://assets/sprites/enemies/owl.png"
+  },
+  {
+    "id": "mammoth",
+    "name": "短牙雪象",
+    "is_boss": false,
+    "is_raider": false,
+    "max_hp": 124,
+    "move_speed": 100,
+    "attack_damage": 23,
+    "aggro_range": 248,
+    "attack_range": 43,
+    "phases": [],
+    "loot_table": [
+      {
+        "item_id": "bone",
+        "min": 1,
+        "max": 3,
+        "chance": 0.88,
+        "quality_bonus": 0
+      },
+      {
+        "item_id": "silver",
+        "min": 1,
+        "max": 2,
+        "chance": 0.38,
+        "quality_bonus": 0.32
+      }
+    ],
+    "behavior": "guard",
+    "tier": 3,
+    "sprite_path": "res://assets/sprites/enemies/mammoth.png"
+  },
+  {
+    "id": "iceworm",
+    "name": "穿冰虫",
+    "is_boss": false,
+    "is_raider": false,
+    "max_hp": 136,
+    "move_speed": 113,
+    "attack_damage": 25,
+    "aggro_range": 248,
+    "attack_range": 43,
+    "phases": [],
+    "loot_table": [
+      {
+        "item_id": "glow",
+        "min": 1,
+        "max": 3,
+        "chance": 0.88,
+        "quality_bonus": 0
+      },
+      {
+        "item_id": "silver",
+        "min": 1,
+        "max": 2,
+        "chance": 0.38,
+        "quality_bonus": 0.32
+      }
+    ],
+    "behavior": "charge",
+    "tier": 3,
+    "sprite_path": "res://assets/sprites/enemies/iceworm.png"
+  },
+  {
+    "id": "winter_elite",
+    "name": "盐霜追猎者",
+    "is_boss": false,
+    "is_raider": false,
+    "max_hp": 211,
+    "move_speed": 96,
+    "attack_damage": 38,
+    "aggro_range": 248,
+    "attack_range": 43,
+    "phases": [],
+    "loot_table": [
+      {
+        "item_id": "dust",
+        "min": 1,
+        "max": 3,
+        "chance": 1,
+        "quality_bonus": 0.3
+      },
+      {
+        "item_id": "silver",
+        "min": 2,
+        "max": 5,
+        "chance": 0.8,
+        "quality_bonus": 0.3
+      }
+    ],
+    "behavior": "swarm",
+    "tier": 3,
+    "sprite_path": "res://assets/sprites/enemies/winter_elite.png"
+  },
+  {
+    "id": "boss_winter",
+    "name": "霜翼鸮后",
+    "is_boss": true,
+    "is_raider": false,
+    "max_hp": 860,
+    "move_speed": 88,
+    "attack_damage": 42,
+    "aggro_range": 248,
+    "attack_range": 43,
+    "phases": [
+      {
+        "threshold": 1,
+        "skill_id": "gust",
+        "windup": 0.92,
+        "radius": 88,
+        "damage_mult": 1.0
+      },
+      {
+        "threshold": 0.66,
+        "skill_id": "freeze",
+        "windup": 0.8,
+        "radius": 118,
+        "damage_mult": 1.33
+      },
+      {
+        "threshold": 0.33,
+        "skill_id": "blizzard",
+        "windup": 0.68,
+        "radius": 148,
+        "damage_mult": 1.66
+      }
+    ],
+    "loot_table": [
+      {
+        "item_id": "key_winter",
+        "min": 1,
+        "max": 1,
+        "chance": 1,
+        "quality_bonus": 1
+      },
+      {
+        "item_id": "silver",
+        "min": 9,
+        "max": 14,
+        "chance": 1,
+        "quality_bonus": 0.7
+      },
+      {
+        "item_id": "dust",
+        "min": 3,
+        "max": 7,
+        "chance": 1,
+        "quality_bonus": 1
+      }
+    ],
+    "behavior": "boss",
+    "tier": 3,
+    "sprite_path": "res://assets/sprites/enemies/boss_winter.png"
+  },
+  {
+    "id": "seeker",
+    "name": "追星体",
+    "is_boss": false,
+    "is_raider": false,
+    "max_hp": 117,
+    "move_speed": 77,
+    "attack_damage": 22,
+    "aggro_range": 264,
+    "attack_range": 135,
+    "phases": [],
+    "loot_table": [
+      {
+        "item_id": "gel",
+        "min": 1,
+        "max": 3,
+        "chance": 0.88,
+        "quality_bonus": 0
+      },
+      {
+        "item_id": "starstone",
+        "min": 1,
+        "max": 2,
+        "chance": 0.38,
+        "quality_bonus": 0.4
+      }
+    ],
+    "behavior": "ranged",
+    "tier": 4,
+    "sprite_path": "res://assets/sprites/enemies/seeker.png"
+  },
+  {
+    "id": "mote",
+    "name": "幽光微灵",
+    "is_boss": false,
+    "is_raider": false,
+    "max_hp": 129,
+    "move_speed": 90,
+    "attack_damage": 24,
+    "aggro_range": 264,
+    "attack_range": 46,
+    "phases": [],
+    "loot_table": [
+      {
+        "item_id": "hide",
+        "min": 1,
+        "max": 3,
+        "chance": 0.88,
+        "quality_bonus": 0
+      },
+      {
+        "item_id": "starstone",
+        "min": 1,
+        "max": 2,
+        "chance": 0.38,
+        "quality_bonus": 0.4
+      }
+    ],
+    "behavior": "swarm",
+    "tier": 4,
+    "sprite_path": "res://assets/sprites/enemies/mote.png"
+  },
+  {
+    "id": "oracle",
+    "name": "悬浮织眼",
+    "is_boss": false,
+    "is_raider": false,
+    "max_hp": 141,
+    "move_speed": 103,
+    "attack_damage": 26,
+    "aggro_range": 264,
+    "attack_range": 46,
+    "phases": [],
+    "loot_table": [
+      {
+        "item_id": "bone",
+        "min": 1,
+        "max": 3,
+        "chance": 0.88,
+        "quality_bonus": 0
+      },
+      {
+        "item_id": "starstone",
+        "min": 1,
+        "max": 2,
+        "chance": 0.38,
+        "quality_bonus": 0.4
+      }
+    ],
+    "behavior": "ambush",
+    "tier": 4,
+    "sprite_path": "res://assets/sprites/enemies/oracle.png"
+  },
+  {
+    "id": "shell",
+    "name": "黑空甲壳",
+    "is_boss": false,
+    "is_raider": false,
+    "max_hp": 153,
+    "move_speed": 116,
+    "attack_damage": 28,
+    "aggro_range": 264,
+    "attack_range": 46,
+    "phases": [],
+    "loot_table": [
+      {
+        "item_id": "glow",
+        "min": 1,
+        "max": 3,
+        "chance": 0.88,
+        "quality_bonus": 0
+      },
+      {
+        "item_id": "starstone",
+        "min": 1,
+        "max": 2,
+        "chance": 0.38,
+        "quality_bonus": 0.4
+      }
+    ],
+    "behavior": "guard",
+    "tier": 4,
+    "sprite_path": "res://assets/sprites/enemies/shell.png"
+  },
+  {
+    "id": "void_elite",
+    "name": "裂隙传令者",
+    "is_boss": false,
+    "is_raider": false,
+    "max_hp": 240,
+    "move_speed": 101,
+    "attack_damage": 44,
+    "aggro_range": 264,
+    "attack_range": 46,
+    "phases": [],
+    "loot_table": [
+      {
+        "item_id": "dust",
+        "min": 1,
+        "max": 3,
+        "chance": 1,
+        "quality_bonus": 0.3
+      },
+      {
+        "item_id": "starstone",
+        "min": 2,
+        "max": 5,
+        "chance": 0.8,
+        "quality_bonus": 0.3
+      }
+    ],
+    "behavior": "ambush",
+    "tier": 4,
+    "sprite_path": "res://assets/sprites/enemies/void_elite.png"
+  },
+  {
+    "id": "boss_void",
+    "name": "星蚀之眼",
+    "is_boss": true,
+    "is_raider": false,
+    "max_hp": 1005,
+    "move_speed": 95,
+    "attack_damage": 48,
+    "aggro_range": 264,
+    "attack_range": 46,
+    "phases": [
+      {
+        "threshold": 1,
+        "skill_id": "warp",
+        "windup": 0.92,
+        "radius": 95,
+        "damage_mult": 1.0
+      },
+      {
+        "threshold": 0.66,
+        "skill_id": "orbit",
+        "windup": 0.8,
+        "radius": 125,
+        "damage_mult": 1.33
+      },
+      {
+        "threshold": 0.33,
+        "skill_id": "eclipse",
+        "windup": 0.68,
+        "radius": 155,
+        "damage_mult": 1.66
+      }
+    ],
+    "loot_table": [
+      {
+        "item_id": "key_void",
+        "min": 1,
+        "max": 1,
+        "chance": 1,
+        "quality_bonus": 1
+      },
+      {
+        "item_id": "starstone",
+        "min": 10,
+        "max": 15,
+        "chance": 1,
+        "quality_bonus": 0.7
+      },
+      {
+        "item_id": "dust",
+        "min": 3,
+        "max": 7,
+        "chance": 1,
+        "quality_bonus": 1
+      }
+    ],
+    "behavior": "boss",
+    "tier": 4,
+    "sprite_path": "res://assets/sprites/enemies/boss_void.png"
+  },
+  {
+    "id": "siege",
+    "name": "拆墙兽",
+    "is_boss": false,
+    "is_raider": true,
+    "max_hp": 58,
+    "move_speed": 72,
+    "attack_damage": 12,
+    "aggro_range": 216,
+    "attack_range": 37,
+    "phases": [],
+    "loot_table": [
+      {
+        "item_id": "hide",
+        "min": 1,
+        "max": 2,
+        "chance": 0.8,
+        "quality_bonus": 0
+      },
+      {
+        "item_id": "dust",
+        "min": 1,
+        "max": 1,
+        "chance": 0.6,
+        "quality_bonus": 0
+      }
+    ],
+    "behavior": "siege",
+    "tier": 1,
+    "sprite_path": "res://assets/sprites/enemies/siege.png"
+  },
+  {
+    "id": "looter",
+    "name": "掠架猴",
+    "is_boss": false,
+    "is_raider": true,
+    "max_hp": 84,
+    "move_speed": 85,
+    "attack_damage": 16,
+    "aggro_range": 216,
+    "attack_range": 37,
+    "phases": [],
+    "loot_table": [
+      {
+        "item_id": "hide",
+        "min": 1,
+        "max": 2,
+        "chance": 0.8,
+        "quality_bonus": 0
+      },
+      {
+        "item_id": "dust",
+        "min": 1,
+        "max": 1,
+        "chance": 0.6,
+        "quality_bonus": 0
+      }
+    ],
+    "behavior": "looter",
+    "tier": 1,
+    "sprite_path": "res://assets/sprites/enemies/looter.png"
+  },
+  {
+    "id": "raider_runner",
+    "name": "疾足劫掠者",
+    "is_boss": false,
+    "is_raider": true,
+    "max_hp": 110,
+    "move_speed": 98,
+    "attack_damage": 20,
+    "aggro_range": 216,
+    "attack_range": 37,
+    "phases": [],
+    "loot_table": [
+      {
+        "item_id": "hide",
+        "min": 1,
+        "max": 2,
+        "chance": 0.8,
+        "quality_bonus": 0
+      },
+      {
+        "item_id": "dust",
+        "min": 1,
+        "max": 1,
+        "chance": 0.6,
+        "quality_bonus": 0
+      }
+    ],
+    "behavior": "charge",
+    "tier": 1,
+    "sprite_path": "res://assets/sprites/enemies/raider_runner.png"
+  },
+  {
+    "id": "raider_hex",
+    "name": "袭营术士",
+    "is_boss": false,
+    "is_raider": true,
+    "max_hp": 136,
+    "move_speed": 111,
+    "attack_damage": 24,
+    "aggro_range": 216,
+    "attack_range": 135,
+    "phases": [],
+    "loot_table": [
+      {
+        "item_id": "hide",
+        "min": 1,
+        "max": 2,
+        "chance": 0.8,
+        "quality_bonus": 0
+      },
+      {
+        "item_id": "dust",
+        "min": 1,
+        "max": 1,
+        "chance": 0.6,
+        "quality_bonus": 0
+      }
+    ],
+    "behavior": "ranged",
+    "tier": 1,
+    "sprite_path": "res://assets/sprites/enemies/raider_hex.png"
+  }
+]
