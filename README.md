@@ -14,7 +14,7 @@
 - **局域网合作**　可独自游玩，也可由一位玩家开房，最多 8 人同房。房主保存世界和玩家进度。
 - **家园与街坊**　可在标题和暂停菜单管理多个档位，进入城镇建筑接委托或采购。居民按职业生产并经营自己的货架。
 
-**开发中。** 当前公开版本为 **1.18.0**。新世界最高可选原默认地图面积的 100 倍。[更新记录](CHANGELOG.md)
+**开发中。** 当前公开版本为 **1.18.1**。新世界最高可选原默认地图面积的 100 倍。[更新记录](CHANGELOG.md)
 
 ### 下载与开发
 
@@ -34,7 +34,7 @@
 - **Play solo or over LAN.** A player can host a room for up to eight people. The host saves the world and player progress.
 - **Manage worlds and visit the town.** Switch between save slots from the title or pause menu, enter town buildings for commissions and supplies, and buy goods that residents produce and stock.
 
-**In active development.** The current public version is **1.18.0**. New worlds can be up to 100 times the previous default map area. [Changelog](CHANGELOG.md)
+**In active development.** The current public version is **1.18.1**. New worlds can be up to 100 times the previous default map area. [Changelog](CHANGELOG.md)
 
 ### Download and development
 

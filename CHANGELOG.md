@@ -1,5 +1,9 @@
 # 更新记录 · Changelog
 
+## 1.18.1 · 存档归档修复 / Save Archive Fix
+
+- 修复归档目录无法创建时的旧档删除失败。原档和备份可转移到存档目录中的独立归档文件，界面显示实际归档位置。 / Save deletion can now archive the original and its backups in the save directory when the normal archive folder cannot be created. The game displays the resulting location.
+
 ## 1.18.0 · 界面与潮汐城 / Interface and Tidemark
 
 - **界面 / Interface**　统一低纹理纸面、标题层级及按钮焦点、按下和禁用状态。打开的面板会随窗口调整，减少动态设置同样适用于界面过渡。 / Refined parchment panels, heading hierarchy and button states. Open panels adapt as the window changes, and reduced motion also applies to transitions.

@@ -637,13 +637,13 @@ func _saved_game_action(action: String,args: Dictionary) -> void:
 		"save_delete":
 			var result: Error = SaveManager.archive_slot(id)
 			if result!=OK:
-				ui.message("删除失败 · "+error_string(result))
+				ui.message("找不到此存档" if result==ERR_DOES_NOT_EXIST else "归档失败，请确认存档可写且没有被另一份游戏占用")
 				return
 			if id==ui.current_save and session.running:
 				session.running = false
 				_return()
 			ui.open_saves(args.get("host_options",{}))
-			ui.message("已移至 deleted-saves")
+			ui.message("已归档 · "+SaveManager.archive_location)
 
 func _use() -> void:
 	if target.is_empty() or not ui.panel.is_empty():

@@ -21,13 +21,25 @@ try {
         if ($LASTEXITCODE -ne 0 -or $results -match "SCRIPT ERROR|^ERROR:|^FAIL") { exit 1 }
     }
 
+    $mainProfile = $env:APPDATA
+    $env:APPDATA = Join-Path $mainProfile ([IO.Path]::GetRandomFileName())
+    [void][IO.Directory]::CreateDirectory($env:APPDATA)
+    try {
+        $results = & $engine --headless --path . --script tests/save_slots.gd -- --legacy-archive 2>&1
+        $results
+        if ($LASTEXITCODE -ne 0 -or $results -match "SCRIPT ERROR|^ERROR:|^FAIL") { exit 1 }
+    }
+    finally {
+        $env:APPDATA = $mainProfile
+    }
+
     foreach ($mode in @("", "--smoke-play")) {
         if ($mode) { $results = & $engine --headless --path . --quit-after 70 -- $mode 2>&1 }
         else { $results = & $engine --headless --path . --quit-after 10 2>&1 }
         $results
         if ($LASTEXITCODE -ne 0 -or $results -match "SCRIPT ERROR|^ERROR:|^WARNING:") { exit 1 }
     }
-    Write-Output "PASS $($suite.Count) validation scripts and two startup smoke checks"
+    Write-Output "PASS $($suite.Count) validation scripts, legacy archive fallback, and two startup smoke checks"
 }
 finally {
     Pop-Location

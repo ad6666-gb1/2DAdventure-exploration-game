@@ -9,6 +9,7 @@ const MAX_REVISIONS: int = 6
 var waiting: Dictionary = {}
 var writer: Thread
 var writing_path: String = ""
+var archive_location: String = ""
 
 signal write_failed(path: String, status: int)
 
@@ -69,28 +70,38 @@ func directory_path() -> String:
 	return ProjectSettings.globalize_path("user://")
 
 func archive_slot(id: String) -> Error:
+	archive_location = ""
 	var path: String = slot_path(id)
 	if path.is_empty():
 		return ERR_INVALID_PARAMETER
 	flush_queued_writes()
 	if not _exists(path):
 		return ERR_DOES_NOT_EXIST
-	var folder: String = ARCHIVE_DIRECTORY.path_join("%s-%s" % [id,Crypto.new().generate_random_bytes(6).hex_encode()])
-	var status: Error = DirAccess.make_dir_recursive_absolute(folder)
-	if status!=OK:
-		return status
+	var archive_id: String = "%s-%s" % [id,Crypto.new().generate_random_bytes(8).hex_encode()]
+	var folder: String = ARCHIVE_DIRECTORY.path_join(archive_id)
+	if not DirAccess.dir_exists_absolute(ARCHIVE_DIRECTORY):
+		DirAccess.make_dir_absolute(ARCHIVE_DIRECTORY)
+	var archive_prefix: String = ""
+	if not DirAccess.dir_exists_absolute(ARCHIVE_DIRECTORY) or DirAccess.make_dir_absolute(folder)!=OK:
+		# Keep a recoverable archive even when the profile cannot create subdirectories.
+		folder = "user://"
+		archive_prefix = "deleted-%s-" % archive_id
 	var moved: Dictionary = {}
-	for suffix: String in ["",".bak",".recovery",".info",".tmp",".bak.tmp",".recovery.tmp",".info.tmp"]:
+	for suffix: String in [".info.tmp",".bak.tmp",".recovery.tmp",".tmp",".info",".bak",".recovery",""]:
 		var source: String = path+suffix
 		if not FileAccess.file_exists(source):
 			continue
-		var destination: String = folder.path_join(source.get_file())
-		status = DirAccess.rename_absolute(source,destination)
+		var destination: String = folder.path_join(archive_prefix+source.get_file())
+		var status: Error = ERR_ALREADY_EXISTS if FileAccess.file_exists(destination) or DirAccess.dir_exists_absolute(destination) else DirAccess.rename_absolute(source,destination)
 		if status!=OK:
 			for prior: String in moved:
-				DirAccess.rename_absolute(moved[prior],prior)
+				if FileAccess.file_exists(prior) or DirAccess.rename_absolute(moved[prior],prior)!=OK:
+					push_warning("Could not restore %s from %s" % [prior,moved[prior]])
+			if archive_prefix.is_empty():
+				DirAccess.remove_absolute(folder)
 			return status
 		moved[source] = destination
+	archive_location = folder.trim_prefix("user://")+"/" if archive_prefix.is_empty() else archive_prefix+"*"
 	return OK
 
 func _process(_delta: float) -> void:

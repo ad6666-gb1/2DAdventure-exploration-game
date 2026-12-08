@@ -1705,7 +1705,7 @@ func _delete_save_dialog(record: Dictionary,host_options: Dictionary) -> void:
 	panel = "save_delete"
 	var body: VBoxContainer = _modal("删除家园存档",590,250)
 	var consequence: String = " 当前世界也会返回标题。" if record.id==current_save else ""
-	body.add_child(_label("将「%s」移到存档目录的 deleted-saves 文件夹。%s" % [record.title,consequence],17,INK,true))
+	body.add_child(_label("将「%s」从列表移除。原档和备份会保留在存档目录的归档位置。%s" % [record.title,consequence],17,INK,true))
 	footer.add_child(_button("取消",func() -> void: open_saves(host_options),38))
 	var confirm_erase: Button = _button("删除存档",func() -> void:
 		_emit("save_delete",{"slot":record.id,"host_options":host_options}),38)
